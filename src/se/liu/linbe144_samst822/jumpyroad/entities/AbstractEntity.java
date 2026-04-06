@@ -1,0 +1,32 @@
+package se.liu.linbe144_samst822.jumpyroad.entities;
+
+import se.liu.linbe144_samst822.jumpyroad.Direction;
+
+import java.awt.*;
+
+public abstract class AbstractEntity implements Movable
+{
+    protected int x, y, width, height, speed;
+    protected Direction direction;
+    protected Rectangle hitbox;
+
+    protected AbstractEntity(final int x, final int y, final int speed) {
+	this.x = x;
+	this.y = y;
+	this.speed = speed;
+    }
+
+    public abstract void update();
+
+    public abstract void draw(Graphics g);
+
+    public abstract void move(Direction dir);
+
+    public int getX() {
+	return x;
+    }
+
+    public int getY() {
+	return y;
+    }
+}

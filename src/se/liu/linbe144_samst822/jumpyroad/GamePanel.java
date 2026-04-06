@@ -1,7 +1,12 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
+import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
+import se.liu.linbe144_samst822.jumpyroad.entities.Player;
+
 import javax.swing.JPanel;
 import java.awt.*;
+import java.util.ArrayList;
+import java.util.List;
 
 public class GamePanel extends JPanel implements Runnable
 {
@@ -15,15 +20,25 @@ public class GamePanel extends JPanel implements Runnable
     public static final int MAX_SCREEN_COL = 7;
     public static final int MAX_SCREEN_ROW = 12;
 
+    public static final int FPS = 60;
 
-    private int tileScale;
+
+    private static int tileScale = 0;
+
+    private List<AbstractEntity> entities = new ArrayList<>();
 
     Thread gameTread = null;
 
 
     public GamePanel() {
+	getPreferredSize();
 	this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
+
+	Player duckee = new Player(getTileScale(), getTileScale(), 3);
+	entities.add(duckee);
+
+	KeyHandler keyHandler = new KeyHandler(this, duckee);
     }
 
     public void startGameTread(){
@@ -33,7 +48,10 @@ public class GamePanel extends JPanel implements Runnable
     }
 
     @Override public Dimension getPreferredSize() {
-	// Calculate the scaled size that GamePanel should be desplayed at
+	/*
+	Calculate the scaled size that GamePanel should be desplayed at
+	 */
+
 	Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
 	// comments on pixels are for a 2560 * 1440 screen
@@ -51,31 +69,47 @@ public class GamePanel extends JPanel implements Runnable
 	return new Dimension(scaledWidth, scaledHeight);
     }
 
-    public int getTileScale() {
+    public static int getTileScale() {
 	return tileScale;
     }
 
     @Override public void run() {
+	double drawInterval = (double) 1000000000 / FPS;
+	double delta = 0;
+	long currentTime;
+	long lastTime = System.nanoTime();
 
-	// To be implemented:
-	// 1 UPDATE: update information such as character position and collission
-	update();
-	// 2 DRAW: draw the screen with the updated information
-	repaint();
+	while (gameTread != null){
+
+	    currentTime = System.nanoTime();
+	    delta += (currentTime - lastTime) / drawInterval;
+	    lastTime = currentTime;
+
+	    if (delta >= 1){
+		// update information such as character position and collission
+		update();
+		//  draw the screen with the updated information
+		repaint();
+		delta--;
+	    }
+
+	}
     }
 
     public void update(){
 	// Update all logic inside GamePanel
+	for (AbstractEntity entity : entities){
+	    entity.update();
+	}
     }
 
     @Override protected void paintComponent(final Graphics g) {
 	super.paintComponent(g);
+	Toolkit.getDefaultToolkit().sync();
+	for (AbstractEntity entity : entities){
+	    entity.draw(g);
+	}
 
-	Graphics2D g2 = (Graphics2D) g;
-	g2.setColor(Color.YELLOW);
-	g2.fillRect(10, 10, 100, 100);
-
-	g2.dispose();
     }
 
 
