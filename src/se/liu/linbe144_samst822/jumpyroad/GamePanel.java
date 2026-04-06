@@ -16,6 +16,8 @@ public class GamePanel extends JPanel implements Runnable
     public static final int MAX_SCREEN_ROW = 12;
 
 
+    private int tileScale;
+
     Thread gameTread = null;
 
 
@@ -42,11 +44,15 @@ public class GamePanel extends JPanel implements Runnable
 	int widthScale = usableScreenWidth / MAX_SCREEN_COL; // 329 pixels
 	int heightScale = usableScreenHeight / MAX_SCREEN_ROW; // 64 pixels
 
-	int scale = Integer.min(widthScale, heightScale);
-	int scaledWidth = scale * MAX_SCREEN_COL;
-	int scaledHeight = scale * MAX_SCREEN_ROW;
+	tileScale = Integer.min(widthScale, heightScale);
+	int scaledWidth = tileScale * MAX_SCREEN_COL;
+	int scaledHeight = tileScale * MAX_SCREEN_ROW;
 
 	return new Dimension(scaledWidth, scaledHeight);
+    }
+
+    public int getTileScale() {
+	return tileScale;
     }
 
     @Override public void run() {
