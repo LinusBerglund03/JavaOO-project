@@ -17,7 +17,7 @@ public class GamePanel extends JPanel
 
     public GamePanel() {
 	this.setPreferredSize(new Dimension(SCREEN_WIDTH, SCREEN_HEIGHT));
-	this.setBackground(Color.GREEN);
+	this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
     }
 
