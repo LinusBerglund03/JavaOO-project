@@ -80,12 +80,11 @@ public class GamePanel extends JPanel implements Runnable
     @Override public void run() {
 	double drawInterval = (double) 1000000000 / FPS;
 	double delta = 0;
-	long currentTime;
 	long lastTime = System.nanoTime();
 
 	while (gameTread != null){
 
-	    currentTime = System.nanoTime();
+	    long currentTime = System.nanoTime();
 	    delta += (currentTime - lastTime) / drawInterval;
 	    lastTime = currentTime;
 
