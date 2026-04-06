@@ -34,20 +34,18 @@ public class GamePanel extends JPanel implements Runnable
 	// Calculate the scaled size that GamePanel should be desplayed at
 	Dimension screenSize = Toolkit.getDefaultToolkit().getScreenSize();
 
+	// comments on pixels are for a 2560 * 1440 screen
 	final double usablePercentage = 0.9;
 	int usableScreenWidth = (int) (screenSize.width * usablePercentage); // 2304 pixels
 	int usableScreenHeight = (int) (screenSize.height * usablePercentage); // 1296 pixels
 
-	int widthScale = usableScreenWidth / MAX_SCREEN_COL; //329
-	int heightScale = usableScreenHeight / MAX_SCREEN_ROW; // 64
+	int widthScale = usableScreenWidth / MAX_SCREEN_COL; // 329 pixels
+	int heightScale = usableScreenHeight / MAX_SCREEN_ROW; // 64 pixels
 
 	int scale = Integer.min(widthScale, heightScale);
 	int scaledWidth = scale * MAX_SCREEN_COL;
 	int scaledHeight = scale * MAX_SCREEN_ROW;
 
-	System.out.println("Scale: " + scale +
-			   "\nScreen width, original: " + scaledWidth + ", " +  usableScreenWidth +
-			   "\nScreen height, original: " + scaledHeight + ", " + usableScreenHeight);
 	return new Dimension(scaledWidth, scaledHeight);
     }
 
