@@ -23,6 +23,10 @@ public class GamePanel extends JPanel implements Runnable
     public static final int FPS = 60;
 
 
+    public static void setTileScale(final int tileScale) {
+	GamePanel.tileScale = tileScale;
+    }
+
     private static int tileScale = 0;
 
     private List<AbstractEntity> entities = new ArrayList<>();
@@ -62,7 +66,7 @@ public class GamePanel extends JPanel implements Runnable
 	int widthScale = usableScreenWidth / MAX_SCREEN_COL; // 329 pixels
 	int heightScale = usableScreenHeight / MAX_SCREEN_ROW; // 64 pixels
 
-	tileScale = Integer.min(widthScale, heightScale);
+	setTileScale(Integer.min(widthScale, heightScale));
 	int scaledWidth = tileScale * MAX_SCREEN_COL;
 	int scaledHeight = tileScale * MAX_SCREEN_ROW;
 

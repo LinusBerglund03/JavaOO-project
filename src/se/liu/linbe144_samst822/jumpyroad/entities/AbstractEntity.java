@@ -22,8 +22,6 @@ public abstract class AbstractEntity implements Movable
 
     public abstract void draw(Graphics g);
 
-    public abstract void move(Direction dir);
-
     public int getX() {
 	return x;
     }
