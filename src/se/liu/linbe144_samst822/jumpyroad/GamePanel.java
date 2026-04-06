@@ -35,7 +35,7 @@ public class GamePanel extends JPanel implements Runnable
 	this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
 
-	Player duckee = new Player(getTileScale(), getTileScale(), 3);
+	Player duckee = new Player(getTileScale(), getTileScale(), getTileScale(), getTileScale(), 3);
 	entities.add(duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);

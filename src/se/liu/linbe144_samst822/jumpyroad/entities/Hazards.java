@@ -6,13 +6,14 @@ import java.awt.*;
 
 public class Hazards extends AbstractEntity
 {
+
     /*
     Dangers like the trucks and cars
     Can only move from side to side
      */
 
-    protected Hazards(final int x, final int y, final int speed) {
-	super(x, y, speed);
+    protected Hazards(final int x, final int y, final int width, final int height, final int speed) {
+        super(x, y, width, height, speed);
     }
 
     @Override public void update() {

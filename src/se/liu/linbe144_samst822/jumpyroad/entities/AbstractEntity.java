@@ -7,12 +7,14 @@ import java.awt.*;
 public abstract class AbstractEntity implements Movable
 {
     protected int x, y, width, height, speed;
-    protected Direction direction;
+    protected Direction direction; // To be used later for player direction when drawing
     protected Rectangle hitbox;
 
-    protected AbstractEntity(final int x, final int y, final int speed) {
+    protected AbstractEntity(final int x, final int y, final int width, final int height, final int speed) {
 	this.x = x;
 	this.y = y;
+	this.width = width;
+	this.height = height;
 	this.speed = speed;
     }
 

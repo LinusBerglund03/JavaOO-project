@@ -5,8 +5,6 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.awt.*;
 
-import static java.lang.Math.abs;
-
 public class Player extends AbstractEntity
 {
     /*
@@ -19,9 +17,9 @@ public class Player extends AbstractEntity
 
     private int tileScale = GamePanel.getTileScale();
 
-    public Player(final int x, final int y, final int speed) {
-	super(x, y, speed);
-	this.hitbox = new Rectangle(x, y, tileScale, tileScale);
+    public Player(final int x, final int y, final int width, final int height, final int speed) {
+	super(x, y, width, height, speed);
+	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
     }
 
 
