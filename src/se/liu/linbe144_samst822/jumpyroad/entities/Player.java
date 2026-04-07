@@ -1,0 +1,84 @@
+package se.liu.linbe144_samst822.jumpyroad.entities;
+
+import se.liu.linbe144_samst822.jumpyroad.Direction;
+import se.liu.linbe144_samst822.jumpyroad.GamePanel;
+
+import java.awt.*;
+
+public class Player extends AbstractEntity
+{
+    /*
+    Should be able to move in all directions
+     */
+
+    private boolean isJumping = false;
+    private int targetX, targetY;
+    private int spriteCounter = 0;
+
+    private int tileScale = GamePanel.getTileScale();
+
+    public Player(final int x, final int y, final int width, final int height, final int speed) {
+	super(x, y, width, height, speed);
+	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
+    }
+
+
+    public void draw(final Graphics g) {
+	g.fillRect(x, y, tileScale, tileScale);
+    }
+
+    @Override public void update() {
+	// Movement animation
+	if (isJumping){
+	    System.out.println("Jump: ");
+	    if (Math.abs(y - targetY) <= speed && Math.abs(x - targetX) <= speed){
+		System.out.println("yes");
+		y = targetY;
+		x = targetX;
+		isJumping = false;
+	    }
+	    if (y > targetY) { y -= speed; } // Left
+	    if (y < targetY) { y += speed; } // Right
+	    if (x > targetX) { x -= speed; } // Up
+	    if (x < targetX) { x += speed; } // Down
+
+
+
+
+	    System.out.println(x + " " + targetX + "\n" + y + " " + targetY);
+
+	}
+
+	hitbox.x = this.x;
+	hitbox.y = this.y;
+
+
+    }
+
+    @Override public void move(final Direction dir) {
+	// Initiate movment and start the jump to that tile,
+	// calls update to smoothly move it there
+	if (isJumping) {return;}
+	isJumping = true;
+	switch (dir){
+	    case LEFT:
+		targetX = x - tileScale;
+		targetY = y;
+		break;
+	    case RIGHT:
+		targetX = x + tileScale;
+		targetY = y;
+		break;
+	    case UP:
+		targetY = y - tileScale;
+		targetX = x;
+		break;
+	    case DOWN:
+		targetY = y + tileScale;
+		targetX = x;
+		break;
+	}
+	System.out.println(dir + " " + x + " " + targetX + "\n" + y + " " + targetY);
+
+    }
+}
