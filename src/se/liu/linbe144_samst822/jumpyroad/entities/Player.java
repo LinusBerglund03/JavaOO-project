@@ -52,7 +52,17 @@ public class Player extends AbstractEntity
 	hitbox.x = this.x;
 	hitbox.y = this.y;
 
-
+	if (!isJumping && ((x % tileScale != 0) || (y % tileScale != 0))){
+	    System.out.println("Bugg");
+	    System.out.println("tileScale = " + tileScale);
+	    System.out.println("isJumping = " + isJumping);
+	    System.out.println("x = " + x);
+	    System.out.println("targetX = " + targetX);
+	    System.out.println("y = " + y);
+	    System.out.println("targetY = " + targetY);
+	    System.out.println("speed = " + speed);
+	    System.exit(1);
+	}
     }
 
     @Override public void move(final Direction dir) {
@@ -79,6 +89,5 @@ public class Player extends AbstractEntity
 		break;
 	}
 	System.out.println(dir + " " + x + " " + targetX + "\n" + y + " " + targetY);
-
     }
 }
