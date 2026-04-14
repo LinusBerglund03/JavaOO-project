@@ -23,11 +23,11 @@ public class GamePanel extends JPanel implements Runnable
     public static final int FPS = 60;
 
 
-    public static void setTileScale(final int tileScale) {
-	GamePanel.tileScale = tileScale;
+    public static void setTileSize(final int tileSize) {
+	GamePanel.tileSize = tileSize;
     }
 
-    private static int tileScale = 0;
+    private static int tileSize = 0;
 
     private List<AbstractEntity> entities = new ArrayList<>();
 
@@ -39,7 +39,7 @@ public class GamePanel extends JPanel implements Runnable
 	this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
 
-	Player duckee = new Player(getTileScale(), getTileScale(), getTileScale(), getTileScale(), 12);
+	Player duckee = new Player(getTileSize(), getTileSize(), getTileSize(), getTileSize(), 12);
 	entities.add(duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
@@ -66,15 +66,21 @@ public class GamePanel extends JPanel implements Runnable
 	int widthScale = usableScreenWidth / MAX_SCREEN_COL; // 329 pixels
 	int heightScale = usableScreenHeight / MAX_SCREEN_ROW; // 64 pixels
 
-	setTileScale(Integer.min(widthScale, heightScale));
-	int scaledWidth = tileScale * MAX_SCREEN_COL;
-	int scaledHeight = tileScale * MAX_SCREEN_ROW;
+	// Calculate to be multiple of 16 for correct scaling
+
+	int correctScale = Integer.min(widthScale, heightScale);
+	System.out.println("Scale = " + (correctScale / ORIGINAL_TILE_SIZE));
+	setTileSize((correctScale / ORIGINAL_TILE_SIZE) * ORIGINAL_TILE_SIZE);
+	int scaledWidth = tileSize * MAX_SCREEN_COL;
+	int scaledHeight = tileSize * MAX_SCREEN_ROW;
+
+
 
 	return new Dimension(scaledWidth, scaledHeight);
     }
 
-    public static int getTileScale() {
-	return tileScale;
+    public static int getTileSize() {
+	return tileSize;
     }
 
     @Override public void run() {

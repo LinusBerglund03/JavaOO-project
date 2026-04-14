@@ -15,12 +15,14 @@ public class Player extends AbstractEntity
     private int targetX, targetY;
     private int spriteCounter = 0;
 
-    private int tileScale = GamePanel.getTileScale();
+    private int tileScale = GamePanel.getTileSize();
 
     public Player(final int x, final int y, final int width, final int height, final int speed) {
 	super(x, y, width, height, speed);
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
     }
+
+
 
 
     public void draw(final Graphics g) {
