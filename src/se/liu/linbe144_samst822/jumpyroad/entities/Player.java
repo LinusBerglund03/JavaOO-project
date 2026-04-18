@@ -3,30 +3,45 @@ package se.liu.linbe144_samst822.jumpyroad.entities;
 import se.liu.linbe144_samst822.jumpyroad.Direction;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
+import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
 
 public class Player extends AbstractEntity
 {
     /*
     Should be able to move in all directions
      */
-
+    private BufferedImage idleDuck;
     private boolean isJumping = false;
     private int targetX, targetY;
     private int spriteCounter = 0;
+    private Direction direction;
 
     private int tileScale = GamePanel.getTileSize();
 
     public Player(final int x, final int y, final int width, final int height, final int speed) {
 	super(x, y, width, height, speed);
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
+
+	getPlayerImage();
     }
 
+    public void getPlayerImage() {
 
+	try {
 
+	    idleDuck = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+
+	} catch(IOException e) {
+	    e.printStackTrace();
+	}
+    }
 
     public void draw(final Graphics g) {
-	g.fillRect(x, y, tileScale, tileScale);
+	// g.fillRect(x, y, tileScale, tileScale);
+	g.drawImage(idleDuck, x, y, tileScale * 2, tileScale * 2, null);
     }
 
     @Override public void update() {
@@ -39,10 +54,10 @@ public class Player extends AbstractEntity
 		x = targetX;
 		isJumping = false;
 	    }
-	    if (y > targetY) { y -= speed; } // Left
-	    if (y < targetY) { y += speed; } // Right
-	    if (x > targetX) { x -= speed; } // Up
-	    if (x < targetX) { x += speed; } // Down
+	    if (y > targetY) { y -= speed; } // Up
+	    if (y < targetY) { y += speed; } // Down
+	    if (x > targetX) { x -= speed; } // Left
+	    if (x < targetX) { x += speed; } // Right
 
 
 
@@ -72,6 +87,7 @@ public class Player extends AbstractEntity
 	// calls update to smoothly move it there
 	if (isJumping) {return;}
 	isJumping = true;
+	this.direction = dir;
 	switch (dir){
 	    case LEFT:
 		targetX = x - tileScale;
