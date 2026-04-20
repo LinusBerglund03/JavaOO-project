@@ -5,6 +5,7 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
+import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
@@ -18,6 +19,7 @@ public class Player extends AbstractEntity
     private int targetX, targetY;
     private int spriteCounter = 0;
     private Direction direction;
+    private boolean facingRight = true;
 
     private int tileScale = GamePanel.getTileSize();
 
@@ -39,9 +41,22 @@ public class Player extends AbstractEntity
 	}
     }
 
-    public void draw(final Graphics g) {
+    public void draw(Graphics g) {
 	// g.fillRect(x, y, tileScale, tileScale);
-	g.drawImage(idleDuck, x, y, tileScale * 2, tileScale * 2, null);
+	Graphics2D g2 = (Graphics2D) g;
+
+	AffineTransform oldTransform = g2.getTransform();
+
+	if(!facingRight) {
+	    g2.translate(x + (tileScale / 2), y + (tileScale / 2));
+	    g2.scale(-1, 1);
+	    g2.drawImage(idleDuck, -tileScale / 2, -tileScale / 2, tileScale, tileScale, null);
+	}
+	else {
+	    g2.drawImage(idleDuck, x, y, tileScale, tileScale, null);
+	}
+
+	g2.setTransform(oldTransform);
     }
 
     @Override public void update() {
@@ -90,10 +105,12 @@ public class Player extends AbstractEntity
 	this.direction = dir;
 	switch (dir){
 	    case LEFT:
+		facingRight = false;
 		targetX = x - tileScale;
 		targetY = y;
 		break;
 	    case RIGHT:
+		facingRight = true;
 		targetX = x + tileScale;
 		targetY = y;
 		break;
