@@ -74,9 +74,7 @@ public class Player extends AbstractEntity
     @Override public void update() {
 	// Movement animation
 	if (isJumping){
-	    System.out.println("Jump: ");
 	    if (Math.abs(y - targetY) <= speed && Math.abs(x - targetX) <= speed){
-		System.out.println("yes");
 		y = targetY;
 		x = targetX;
 		isJumping = false;
@@ -85,11 +83,6 @@ public class Player extends AbstractEntity
 	    if (y < targetY) { y += speed; } // Down
 	    if (x > targetX) { x -= speed; } // Left
 	    if (x < targetX) { x += speed; } // Right
-
-
-
-
-	    System.out.println(x + " " + targetX + "\n" + y + " " + targetY);
 
 	}
 
@@ -133,6 +126,5 @@ public class Player extends AbstractEntity
 		targetX = x;
 		break;
 	}
-	System.out.println(dir + " " + x + " " + targetX + "\n" + y + " " + targetY);
     }
 }
