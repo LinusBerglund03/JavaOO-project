@@ -8,4 +8,5 @@ public interface Tile
     int getY();
 
     void draw(Graphics g);
+    void getTileImage();
 }

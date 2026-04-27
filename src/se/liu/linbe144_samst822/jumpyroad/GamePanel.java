@@ -2,6 +2,7 @@ package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
+import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -26,6 +27,7 @@ public class GamePanel extends JPanel implements Runnable
     private static int tileSize = 0;
 
     private List<AbstractEntity> entities = new ArrayList<>();
+    private Board board = new Board(this);
 
     Thread gameTread = null;
 
@@ -115,5 +117,8 @@ public class GamePanel extends JPanel implements Runnable
 	for (AbstractEntity entity : entities){
 	    entity.draw(g);
 	}
+	board.draw(g);
     }
+
+
 }
