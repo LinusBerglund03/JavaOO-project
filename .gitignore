@@ -180,7 +180,7 @@ cmake-build-*/
 *.iws
 
 # IntelliJ
-out/
+out/production/JavaOO/se
 
 # mpeltonen/sbt-idea plugin
 .idea_modules/
