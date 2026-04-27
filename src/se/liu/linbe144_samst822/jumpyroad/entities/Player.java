@@ -5,7 +5,6 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.geom.AffineTransform;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
@@ -14,17 +13,19 @@ public class Player extends AbstractEntity
     /*
     Should be able to move in all directions
      */
-    private BufferedImage idleDuck;
+    private BufferedImage currentImage;
     private boolean isJumping = false;
     private int targetX, targetY;
     private int spriteCounter = 0;
-    private Direction direction;
-    private boolean facingRight = true;
+
+
 
     private int tileScale = GamePanel.getTileSize();
 
     public Player(final int x, final int y, final int width, final int height, final int speed) {
 	super(x, y, width, height, speed);
+
+	this.direction = Direction.RIGHT;
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
 
 	getPlayerImage();
@@ -34,7 +35,15 @@ public class Player extends AbstractEntity
 
 	try {
 
-	    idleDuck = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    up1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    up2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    down1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    down2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    right1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    right2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    left1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+	    left2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
+
 
 	} catch(IOException e) {
 	    e.printStackTrace();
@@ -44,19 +53,22 @@ public class Player extends AbstractEntity
     public void draw(Graphics g) {
 	// g.fillRect(x, y, tileScale, tileScale);
 	Graphics2D g2 = (Graphics2D) g;
-
-	AffineTransform oldTransform = g2.getTransform();
-
-	if(!facingRight) {
-	    g2.translate(x + (tileScale / 2), y + (tileScale / 2));
-	    g2.scale(-1, 1);
-	    g2.drawImage(idleDuck, -tileScale / 2, -tileScale / 2, tileScale, tileScale, null);
+	switch(direction){
+	    case UP:
+		currentImage = up1;
+		break;
+	    case DOWN:
+		currentImage = down1;
+		break;
+	    case RIGHT:
+		currentImage = right1;
+		break;
+	    case LEFT:
+		currentImage = left1;
+		break;
 	}
-	else {
-	    g2.drawImage(idleDuck, x, y, tileScale, tileScale, null);
-	}
 
-	g2.setTransform(oldTransform);
+	g2.drawImage(currentImage, x, y, tileScale, tileScale, null);
     }
 
     @Override public void update() {
@@ -105,12 +117,10 @@ public class Player extends AbstractEntity
 	this.direction = dir;
 	switch (dir){
 	    case LEFT:
-		facingRight = false;
 		targetX = x - tileScale;
 		targetY = y;
 		break;
 	    case RIGHT:
-		facingRight = true;
 		targetX = x + tileScale;
 		targetY = y;
 		break;

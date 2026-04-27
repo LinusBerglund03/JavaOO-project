@@ -3,12 +3,14 @@ package se.liu.linbe144_samst822.jumpyroad.entities;
 import se.liu.linbe144_samst822.jumpyroad.Direction;
 
 import java.awt.*;
+ import java.awt.image.BufferedImage;
 
 public abstract class AbstractEntity implements Movable
 {
     protected int x, y, width, height, speed;
-    protected Direction direction; // To be used later for player direction when drawing
+    protected Direction direction ; // To be used later for player direction when drawing
     protected Rectangle hitbox;
+    public BufferedImage up1, up2, down1, down2, right1, right2, left1, left2;
 
     protected AbstractEntity(final int x, final int y, final int width, final int height, final int speed) {
 	this.x = x;
@@ -16,6 +18,7 @@ public abstract class AbstractEntity implements Movable
 	this.width = width;
 	this.height = height;
 	this.speed = speed;
+	this.direction = Direction.RIGHT;
     }
 
     public abstract void update();

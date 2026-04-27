@@ -23,10 +23,6 @@ public class GamePanel extends JPanel implements Runnable
     public static final int FPS = 60;
 
 
-    public static void setTileSize(final int tileSize) {
-	GamePanel.tileSize = tileSize;
-    }
-
     private static int tileSize = 0;
 
     private List<AbstractEntity> entities = new ArrayList<>();
@@ -74,9 +70,11 @@ public class GamePanel extends JPanel implements Runnable
 	int scaledWidth = tileSize * MAX_SCREEN_COL;
 	int scaledHeight = tileSize * MAX_SCREEN_ROW;
 
-
-
 	return new Dimension(scaledWidth, scaledHeight);
+    }
+
+    public static void setTileSize(final int tileSize) {
+	GamePanel.tileSize = tileSize;
     }
 
     public static int getTileSize() {
@@ -101,7 +99,6 @@ public class GamePanel extends JPanel implements Runnable
 		repaint();
 		delta--;
 	    }
-
 	}
     }
 
@@ -118,8 +115,5 @@ public class GamePanel extends JPanel implements Runnable
 	for (AbstractEntity entity : entities){
 	    entity.draw(g);
 	}
-
     }
-
-
 }
