@@ -11,7 +11,7 @@ public class Board
 {
     GamePanel gamePanel;
     private AbstractTile[][] board;
-    private int tileScale = GamePanel.getTileSize();
+    private int tileScale = gamePanel.getTileSize();
 
     public Board(GamePanel gamePanel) {
 	this.gamePanel = gamePanel;
@@ -23,12 +23,10 @@ public class Board
 	for (int row = 0; row < GamePanel.MAX_SCREEN_ROW; row++) {
 	    for (int col = 0; col < GamePanel.MAX_SCREEN_COL; col++) {
 		board[col][row] = new Grass(false, col * tileScale, row * tileScale);
+		System.out.println(tileScale);
+		System.out.println(board[col][row] + " x: " + col * tileScale + " y: " + row * tileScale);
 	    }
 	}
-    }
-
-    public AbstractTile getTile(int x, int y){
-	return board[x][y];
     }
 
     public void draw(Graphics g){

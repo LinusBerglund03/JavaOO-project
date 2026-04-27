@@ -30,6 +30,4 @@ public class Grass extends AbstractTile
             e.printStackTrace();
         }
     }
-
-
 }

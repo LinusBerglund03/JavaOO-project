@@ -19,11 +19,12 @@ public class Player extends AbstractEntity
     private int spriteCounter = 0;
 
 
+    private GamePanel gamePanel;
+    private int tileScale = gamePanel.getTileSize();
 
-    private int tileScale = GamePanel.getTileSize();
-
-    public Player(final int x, final int y, final int width, final int height, final int speed) {
+    public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
 	super(x, y, width, height, speed);
+	this.gamePanel = gamePanel;
 
 	this.direction = Direction.RIGHT;
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented

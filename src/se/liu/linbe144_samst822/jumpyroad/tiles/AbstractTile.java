@@ -11,6 +11,8 @@ public abstract class AbstractTile implements Tile
 
     protected AbstractTile(final boolean collision, final int x, final int y) {
 	this.collision = collision;
+	this.x = x;
+	this.y = y;
     }
 
     @Override public int getX() {

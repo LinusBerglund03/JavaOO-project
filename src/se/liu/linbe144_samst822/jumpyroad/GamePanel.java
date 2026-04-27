@@ -3,6 +3,7 @@ package se.liu.linbe144_samst822.jumpyroad;
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
+import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -16,7 +17,7 @@ public class GamePanel extends JPanel implements Runnable
      */
 
     // SCREEN SETTINGS
-    public static final int ORIGINAL_TILE_SIZE = 16; // 16x16 tile
+    public static final int ORIGINAL_TILE_SIZE = 32; // 16x16 tile
 
     public static final int MAX_SCREEN_COL = 7;
     public static final int MAX_SCREEN_ROW = 12;
@@ -24,23 +25,26 @@ public class GamePanel extends JPanel implements Runnable
     public static final int FPS = 60;
 
 
-    private static int tileSize = 0;
+    private static int tileSize = 96;
 
     private List<AbstractEntity> entities = new ArrayList<>();
     private Board board = new Board(this);
 
     Thread gameTread = null;
 
+    Grass grass;
+
 
     public GamePanel() {
 	getPreferredSize();
-	this.setBackground(Color.pink);
+	//this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
 
-	Player duckee = new Player(getTileSize(), getTileSize(), getTileSize(), getTileSize(), 12);
+	Player duckee = new Player(this, getTileSize(), getTileSize(), getTileSize(), getTileSize(), 12);
 	entities.add(duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
+	grass = new Grass(false, 0, 0);
     }
 
     public void startGameTread(){
@@ -80,6 +84,7 @@ public class GamePanel extends JPanel implements Runnable
     }
 
     public static int getTileSize() {
+
 	return tileSize;
     }
 
@@ -114,10 +119,14 @@ public class GamePanel extends JPanel implements Runnable
     @Override protected void paintComponent(final Graphics g) {
 	super.paintComponent(g);
 	Toolkit.getDefaultToolkit().sync();
+
+	board.draw(g);
+
 	for (AbstractEntity entity : entities){
 	    entity.draw(g);
 	}
-	board.draw(g);
+
+
     }
 
 
