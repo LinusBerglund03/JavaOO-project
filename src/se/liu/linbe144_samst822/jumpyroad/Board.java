@@ -32,8 +32,6 @@ public class Board
 	for (int row = 0; row < GamePanel.MAX_SCREEN_ROW; row++) {
 	    for (int col = 0; col < GamePanel.MAX_SCREEN_COL; col++) {
 		board[col][row] = new Grass(gamePanel,false, col * tileScale, row * tileScale);
-		System.out.println(tileScale);
-		System.out.println(board[col][row] + " x: " + col * tileScale + " y: " + row * tileScale);
 	    }
 	}
     }

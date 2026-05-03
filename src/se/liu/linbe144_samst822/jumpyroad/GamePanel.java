@@ -33,7 +33,6 @@ public class GamePanel extends JPanel implements Runnable
     /** The target Frames Per Second (and logic updates per second) for the game loop. */
     public static final int FPS = 60;
 
-    // The dynamically calculated size of a tile after scaling to the user's display
     private int tileSize;
 
     private List<AbstractEntity> entities = new ArrayList<>();
@@ -87,7 +86,6 @@ public class GamePanel extends JPanel implements Runnable
 	// Calculate to be multiple of 16 for correct scaling
 
 	int correctScale = Integer.min(widthScale, heightScale);
-	System.out.println("Scale = " + (correctScale / ORIGINAL_TILE_SIZE));
 
 	tileSize = (correctScale / ORIGINAL_TILE_SIZE) * ORIGINAL_TILE_SIZE;
 	int scaledWidth = tileSize * MAX_SCREEN_COL;
