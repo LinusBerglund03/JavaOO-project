@@ -39,6 +39,10 @@ public class Player extends AbstractEntity implements Movable
 	getPlayerImage();
     }
 
+    /**
+     * Loads the visual sprites (images) for all directional movement states
+     * from the project's resource folder.
+     */
     public void getPlayerImage() {
 
 	try {
@@ -52,13 +56,20 @@ public class Player extends AbstractEntity implements Movable
 	    left1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
 	    left2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
 
-
 	} catch(IOException e) {
 	    e.printStackTrace();
 	}
     }
-
-    public void draw(Graphics g) {
+    /**
+     * {@inheritDoc}
+     * <p>
+     * For the Player, this method selects and draws the appropriate
+     * sprite based on the current facing direction.
+     * </p>
+     *
+     * @param g {@inheritDoc}
+     */
+    @Override public void draw(Graphics g) {
 	// g.fillRect(x, y, tileScale, tileScale);
 	Graphics2D g2 = (Graphics2D) g;
 	switch(direction){
@@ -78,25 +89,40 @@ public class Player extends AbstractEntity implements Movable
 
 	g2.drawImage(currentImage, x, y, tileScale, tileScale, null);
     }
-
+    /**
+     * {@inheritDoc}
+     * <p>
+     * The Player's update cycle manages the smooth sliding animation
+     * between grid tiles during a jump. It also synchronizes the hitbox
+     * and includes a fail-safe to prevent grid misalignment.
+     * </p>
+     */
     @Override public void update() {
 	// Movement animation
 	if (isJumping){
+	    // Check if we are close enough to snap to the target grid coordinates
 	    if (Math.abs(y - targetY) <= speed && Math.abs(x - targetX) <= speed){
 		y = targetY;
 		x = targetX;
 		isJumping = false;
 	    }
-	    if (y > targetY) { y -= speed; } // Up
-	    if (y < targetY) { y += speed; } // Down
-	    if (x > targetX) { x -= speed; } // Left
-	    if (x < targetX) { x += speed; } // Right
-
+	    // Otherwise move as normal
+	    else{
+		switch (direction){
+		    case UP 	-> y -= speed;
+		    case DOWN 	-> y += speed;
+		    case LEFT 	-> x -= speed;
+		    case RIGHT 	-> x += speed;
+		    case null, default -> System.out.println("Error: player.update.switch");
+		}
+	    }
 	}
 
+	// Keeping hitbox at players location
 	hitbox.x = this.x;
 	hitbox.y = this.y;
 
+	// Incase a bug appears
 	if (!isJumping && ((x % tileScale != 0) || (y % tileScale != 0))){
 	    System.out.println("Bugg");
 	    System.out.println("tileScale = " + tileScale);
@@ -109,7 +135,16 @@ public class Player extends AbstractEntity implements Movable
 	    System.exit(1);
 	}
     }
-
+    /**
+     * {@inheritDoc}
+     * <p>
+     * For the Player, this method triggers a grid-based jump animation in update().
+     * It calculates the target X and Y coordinates. Input is ignored
+     * if the player is already mid-jump.
+     * </p>
+     *
+     * @param dir {@inheritDoc}
+     */
     @Override public void move(final Direction dir) {
 	// Initiate movment and start the jump to that tile,
 	// calls update to smoothly move it there
