@@ -5,8 +5,10 @@ import java.awt.*;
 
 public class Main
 {
-    /*
-    The main file where the Frame and the Thread are created
+    /**
+     * The primary entry point for the application.
+     * Responsible for creating the host operating system window (JFrame)
+     * and initializing the core GamePanel.
      */
     public static void main(String[] args) {
 

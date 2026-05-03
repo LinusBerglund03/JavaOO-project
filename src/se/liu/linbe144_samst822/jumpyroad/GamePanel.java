@@ -9,6 +9,11 @@ import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
 
+/**
+ * The core engine and main display component of the game.
+ * Handles the main Delta-time game loop, dynamic screen scaling,
+ * graphics rendering, and the management of all active game entities.
+ */
 public class GamePanel extends JPanel implements Runnable
 {
     /*
@@ -16,23 +21,24 @@ public class GamePanel extends JPanel implements Runnable
      */
 
     // SCREEN SETTINGS
+    /** The native pixel size of a single grid tile before scaling. */
     public static final int ORIGINAL_TILE_SIZE = 32; // 16x16 tile
 
+    /** The maximum number of tiles visible horizontally across the screen. */
     public static final int MAX_SCREEN_COL = 7;
+
+    /** The maximum number of tiles visible vertically across the screen. */
     public static final int MAX_SCREEN_ROW = 12;
 
+    /** The target Frames Per Second (and logic updates per second) for the game loop. */
     public static final int FPS = 60;
 
-
+    // The dynamically calculated size of a tile after scaling to the user's display
     private static int tileSize = 96;
 
     private List<AbstractEntity> entities = new ArrayList<>();
     private Board board = new Board(this);
-
     Thread gameTread = null;
-
-    Grass grass;
-
 
     public GamePanel() {
 	getPreferredSize();
@@ -43,15 +49,23 @@ public class GamePanel extends JPanel implements Runnable
 	entities.add(duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
-	grass = new Grass(this, false, 0, 0);
     }
 
+    /**
+     * Instantiates and starts the main game loop thread.
+     */
     public void startGameTread(){
 	gameTread = new Thread(this);
 	gameTread.start();
 	System.out.println("Started thread fome GamePanel");
     }
 
+    /**
+     * Calculates the optimal window dimensions based on the user's physical screen size.
+     * Applies integer scaling to ensure pixel art remains perfectly square and undistorted.
+     *
+     * @return The calculated dimensions for the game window.
+     */
     @Override public Dimension getPreferredSize() {
 	/*
 	Calculate the scaled size that GamePanel should be desplayed at
@@ -87,6 +101,11 @@ public class GamePanel extends JPanel implements Runnable
 	return tileSize;
     }
 
+    /**
+     * The core game loop utilizing a Delta Accumulator approach.
+     * Ensures that the physics and game logic (`update`) run consistently
+     * at the target FPS, independent of rendering delays.
+     */
     @Override public void run() {
 	double drawInterval = (double) 1000000000 / FPS;
 	double delta = 0;
@@ -108,25 +127,36 @@ public class GamePanel extends JPanel implements Runnable
 	}
     }
 
+    /**
+     * Updates the internal logic, position, and physics of all entities.
+     * Called strictly by the game loop prior to rendering.
+     */
     public void update(){
-	// Update all logic inside GamePanel
 	for (AbstractEntity entity : entities){
 	    entity.update();
 	}
     }
 
+    /**
+     * Draws the current state of the game environment and all entities to the screen.
+     * Employs nearest-neighbor interpolation to preserve sharp pixel art edges.
+     *
+     * @param g The graphics context to paint onto.
+     */
     @Override protected void paintComponent(final Graphics g) {
 	super.paintComponent(g);
-	Toolkit.getDefaultToolkit().sync();
+	Graphics2D g2 = (Graphics2D) g;
+	// Ensure scaled pixel art remains crisp instead of becoming blurry
+	g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-	board.draw(g);
+	board.draw(g2);
 
 	for (AbstractEntity entity : entities){
-	    entity.draw(g);
+	    entity.draw(g2);
 	}
 
-
+	Toolkit.getDefaultToolkit().sync();
+	g2.dispose();
     }
-
 
 }
