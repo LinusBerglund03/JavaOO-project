@@ -8,7 +8,13 @@ import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 
-public class Player extends AbstractEntity
+
+/**
+ * Represents the player-controlled character in the game.
+ * Handles the logic for grid-based movement (jumping), hitbox
+ * management, and rendering the correct directional sprites.
+ */
+public class Player extends AbstractEntity implements Movable
 {
     /*
     Should be able to move in all directions

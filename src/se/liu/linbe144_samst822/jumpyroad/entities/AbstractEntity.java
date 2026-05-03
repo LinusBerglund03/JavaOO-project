@@ -3,9 +3,13 @@ package se.liu.linbe144_samst822.jumpyroad.entities;
 import se.liu.linbe144_samst822.jumpyroad.Direction;
 
 import java.awt.*;
- import java.awt.image.BufferedImage;
-
-public abstract class AbstractEntity implements Movable
+import java.awt.image.BufferedImage;
+/**
+ * The base class for all physical and movable objects in the game.
+ * Provides shared fields such as coordinates, dimensions, speed, and
+ * sprite animations to be inherited by all specific entities.
+ */
+public abstract class AbstractEntity
 {
     protected int x, y, width, height, speed;
     protected Direction direction ; // To be used later for player direction when drawing

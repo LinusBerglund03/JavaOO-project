@@ -24,7 +24,4 @@ public class Hazards extends AbstractEntity
 
     }
 
-    @Override public void move(final Direction dir) {
-
-    }
 }
