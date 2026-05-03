@@ -2,6 +2,11 @@ package se.liu.linbe144_samst822.jumpyroad.tiles;
 
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
+/**
+ * The base class for all environment tiles in the game.
+ * Provides shared properties such as coordinates, collision state,
+ * and scaling metrics used by all specific tile types.
+ */
 public abstract class AbstractTile implements Tile
 {
     protected boolean collision;
@@ -19,11 +24,19 @@ public abstract class AbstractTile implements Tile
 	this.y = y;
     }
 
-    @Override public int getX() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getX() {
 	return x;
     }
 
-    @Override public int getY() {
+    /**
+     * {@inheritDoc}
+     */
+    @Override
+    public int getY() {
 	return y;
     }
 }
