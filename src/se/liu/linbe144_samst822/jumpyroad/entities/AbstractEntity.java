@@ -12,8 +12,8 @@ import java.awt.image.BufferedImage;
 public abstract class AbstractEntity
 {
     protected int x, y, width, height, speed;
-    protected Direction direction ; // To be used later for player direction when drawing
-    protected Rectangle hitbox;
+    protected Direction direction;
+    protected Rectangle hitbox = null;
     public BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
 	    right1 = null, right2 = null, left1 = null, left2 = null;
 
