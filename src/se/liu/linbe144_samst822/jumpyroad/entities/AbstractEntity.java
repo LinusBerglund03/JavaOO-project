@@ -14,7 +14,8 @@ public abstract class AbstractEntity
     protected int x, y, width, height, speed;
     protected Direction direction ; // To be used later for player direction when drawing
     protected Rectangle hitbox;
-    public BufferedImage up1, up2, down1, down2, right1, right2, left1, left2;
+    public BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
+	    right1 = null, right2 = null, left1 = null, left2 = null;
 
     /**
      * Initializes the fundamental attributes shared by all entities.

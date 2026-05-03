@@ -1,7 +1,5 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
-import se.liu.linbe144_samst822.jumpyroad.Direction;
-
 import java.awt.*;
 
 public class Hazards extends AbstractEntity

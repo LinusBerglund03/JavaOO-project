@@ -19,18 +19,16 @@ public class Player extends AbstractEntity implements Movable
     /*
     Should be able to move in all directions
      */
-    private BufferedImage currentImage;
+    private BufferedImage currentImage = null;
     private boolean isJumping = false;
     private int targetX, targetY;
     private int spriteCounter = 0;
 
 
-    private GamePanel gamePanel;
     private int tileScale;
 
     public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
 	super(x, y, width, height, speed);
-	this.gamePanel = gamePanel;
 	tileScale = gamePanel.getTileSize();
 
 	this.direction = Direction.RIGHT;

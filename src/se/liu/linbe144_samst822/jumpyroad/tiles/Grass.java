@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class Grass extends AbstractTile
 {
-    private BufferedImage grassImage1;
+    private BufferedImage grassImage1 = null;
 
     public Grass(final GamePanel gamePanel, final boolean collision, final int x, final int y) {
         super(gamePanel, collision, x, y);
