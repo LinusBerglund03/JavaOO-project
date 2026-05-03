@@ -7,9 +7,13 @@ public abstract class AbstractTile implements Tile
     protected boolean collision;
     protected int x;
     protected int y;
-    protected int tileScale = GamePanel.getTileSize();
 
-    protected AbstractTile(final boolean collision, final int x, final int y) {
+    protected GamePanel gamePanel;
+    protected int tileScale;
+
+    protected AbstractTile(GamePanel gamePanel, final boolean collision, final int x, final int y) {
+	this.gamePanel = gamePanel;
+	this.tileScale = gamePanel.getTileSize();
 	this.collision = collision;
 	this.x = x;
 	this.y = y;

@@ -2,7 +2,6 @@ package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
-import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
 
 import javax.swing.JPanel;
@@ -44,7 +43,7 @@ public class GamePanel extends JPanel implements Runnable
 	entities.add(duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
-	grass = new Grass(false, 0, 0);
+	grass = new Grass(this, false, 0, 0);
     }
 
     public void startGameTread(){
@@ -83,7 +82,7 @@ public class GamePanel extends JPanel implements Runnable
 	GamePanel.tileSize = tileSize;
     }
 
-    public static int getTileSize() {
+    public int getTileSize() {
 
 	return tileSize;
     }
