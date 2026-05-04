@@ -25,8 +25,8 @@ public class Board
 	this.gamePanel = gamePanel;
 	tileScale = gamePanel.getTileSize();
 
-	board = new AbstractTile[GamePanel.MAX_SCREEN_COL][GamePanel.MAX_SCREEN_ROW];
-	boardLayout = new TileTypes[GamePanel.MAX_SCREEN_COL][GamePanel.MAX_SCREEN_ROW];
+	board = new AbstractTile[GamePanel.MAX_SCREEN_ROW][GamePanel.MAX_SCREEN_COL];
+	boardLayout = new TileTypes[GamePanel.MAX_SCREEN_ROW][GamePanel.MAX_SCREEN_COL];
 
 	StartSegment start = new StartSegment(gamePanel);
 	boardLayout = start.generateSegment();
@@ -35,15 +35,31 @@ public class Board
 	layoutToBoard(boardLayout);
 	System.out.println(start);
     }
-    
+
+    /**
+     * Appends the layout to the boards layout
+     */
     public void appendLayout(TileTypes[][] layout){
+	// To be implemented!!
+	// For now only copys layout to boardlayout
 	boardLayout = layout;
     }
-    
+
+    /**
+     * Convers board layout to the board (AbstractTile[][])
+     * <p>
+     * Essentialy reads the board layout and places the ccorrect tile at that coordinate
+     */
     public void layoutToBoard(TileTypes[][] boardLayout){
 	for (int row = 0; row < boardLayout.length; row++) {
 	    for (int col = 0; col < boardLayout[row].length; col++) {
-		board[col][row] = new Grass(gamePanel, false, col * tileScale, row * tileScale);
+		switch (boardLayout[row][col]){
+		    case GRASS -> board[row][col] = new Grass(gamePanel, false, col * tileScale, row * tileScale);
+		    case WATER -> System.out.println("Water"); // Placeholder
+		    case ASPHALT -> System.out.println("Asphlat"); // Placeholder
+		    case null, default -> System.out.println("default/null"); // Placeholder
+		}
+
 	    }
 	}
     }
@@ -57,7 +73,7 @@ public class Board
 	Graphics2D g2 = (Graphics2D) g;
 	for (int row = 0; row < GamePanel.MAX_SCREEN_ROW; row++) {
 	    for (int col = 0; col < GamePanel.MAX_SCREEN_COL; col++) {
-		board[col][row].draw(g2, cameraY);
+		board[row][col].draw(g2, cameraY);
 	    }
 	}
     }
