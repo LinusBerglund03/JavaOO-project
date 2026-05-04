@@ -2,8 +2,6 @@ package se.liu.linbe144_samst822.jumpyroad.tiles;
 
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
-import java.awt.*;
-
 
 /**
  * Represents a safe, walkable grass tile in the game environment.
