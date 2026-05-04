@@ -1,6 +1,7 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
 import se.liu.linbe144_samst822.jumpyroad.Direction;
+import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
@@ -11,22 +12,30 @@ import java.awt.image.BufferedImage;
  */
 public abstract class AbstractEntity
 {
-    protected int x, y, width, height, speed;
+    protected int x, worldY, screenY, width, height, speed, tileScale;
+
     protected Direction direction;
+
     protected Rectangle hitbox = null;
+
     public BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
 	    right1 = null, right2 = null, left1 = null, left2 = null;
+
+    private BufferedImage currentImage = null;
+
+
 
     /**
      * Initializes the fundamental attributes shared by all entities.
      */
-    protected AbstractEntity(final int x, final int y, final int width, final int height, final int speed) {
+    protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height, final int speed) {
 	this.x = x;
-	this.y = y;
+	this.worldY = worldY;
 	this.width = width;
 	this.height = height;
 	this.speed = speed;
 	this.direction = Direction.RIGHT;
+	tileScale = gamePanel.getTileSize();
     }
 
     /**
@@ -40,7 +49,27 @@ public abstract class AbstractEntity
      *
      * @param g The Graphics object used to draw to the panel.
      */
-    public abstract void draw(Graphics g);
+    public void draw(Graphics g, int cameraY){
+	Graphics2D g2 = (Graphics2D) g;
+	switch(direction){
+	    case UP:
+		currentImage = up1;
+		break;
+	    case DOWN:
+		currentImage = down1;
+		break;
+	    case RIGHT:
+		currentImage = right1;
+		break;
+	    case LEFT:
+		currentImage = left1;
+		break;
+	}
+
+	screenY = worldY + cameraY;
+
+	g2.drawImage(currentImage, x, screenY, tileScale, tileScale, null);
+    }
 
     /**
      * Retrieves the current X-coordinate of the entity.
@@ -56,7 +85,7 @@ public abstract class AbstractEntity
      *
      * @return The Y-coordinate in pixels.
      */
-    public int getY() {
-	return y;
+    public int getWorldY() {
+	return worldY;
     }
 }

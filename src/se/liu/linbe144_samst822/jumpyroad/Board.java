@@ -41,11 +41,11 @@ public class Board
      *
      * @param g The Graphics object used for drawing.
      */
-    public void draw(Graphics g){
+    public void draw(Graphics g, int cameraY){
 	Graphics2D g2 = (Graphics2D) g;
 	for (int row = 0; row < GamePanel.MAX_SCREEN_ROW; row++) {
 	    for (int col = 0; col < GamePanel.MAX_SCREEN_COL; col++) {
-		board[col][row].draw(g2);
+		board[col][row].draw(g2, cameraY);
 	    }
 	}
     }

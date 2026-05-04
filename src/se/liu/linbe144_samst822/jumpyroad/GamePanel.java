@@ -2,7 +2,6 @@ package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
-import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -35,9 +34,15 @@ public class GamePanel extends JPanel implements Runnable
 
     private int tileSize;
 
+    /** Cameras Y value relative to the screen <i>(0 is bottom of screen)</i>, used in camera movement */
+    private int cameraOffset = 0;
+
+    /** Cameras vertical speed, pixels per frame */
+    private int cameraSpeed = 1;
+
     private List<AbstractEntity> entities = new ArrayList<>();
     private Board board;
-    Thread gameTread = null;
+    volatile Thread gameTread = null;
 
     public GamePanel() {
 	getPreferredSize();
@@ -130,6 +135,7 @@ public class GamePanel extends JPanel implements Runnable
      * Called strictly by the game loop prior to rendering.
      */
     public void update(){
+	cameraOffset += cameraSpeed;
 	for (AbstractEntity entity : entities){
 	    entity.update();
 	}
@@ -147,14 +153,22 @@ public class GamePanel extends JPanel implements Runnable
 	// Ensure scaled pixel art remains crisp instead of becoming blurry
 	g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-	board.draw(g2);
+	board.draw(g2, cameraOffset);
 
 	for (AbstractEntity entity : entities){
-	    entity.draw(g2);
+	    entity.draw(g2, cameraOffset);
 	}
 
 	Toolkit.getDefaultToolkit().sync();
 	g2.dispose();
     }
 
+    public int getCameraSpeed() {
+	return cameraSpeed;
+    }
+
+    public int getCameraOffset() {
+	return cameraOffset;
+    }
 }
+

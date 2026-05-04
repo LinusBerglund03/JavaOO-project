@@ -2,6 +2,11 @@ package se.liu.linbe144_samst822.jumpyroad.tiles;
 
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
+import javax.imageio.ImageIO;
+import java.awt.*;
+import java.awt.image.BufferedImage;
+import java.io.IOException;
+
 /**
  * The base class for all environment tiles in the game.
  * Provides shared properties such as coordinates, collision state,
@@ -11,17 +16,38 @@ public abstract class AbstractTile implements Tile
 {
     protected boolean collision;
     protected int x;
-    protected int y;
+    protected int worldY;
+    protected int screenY;
 
     protected GamePanel gamePanel;
     protected int tileScale;
 
-    protected AbstractTile(GamePanel gamePanel, final boolean collision, final int x, final int y) {
+    protected BufferedImage tileImage1 = null;
+
+    protected AbstractTile(GamePanel gamePanel, final boolean collision, final int x, final int worldY) {
 	this.gamePanel = gamePanel;
 	this.tileScale = gamePanel.getTileSize();
 	this.collision = collision;
 	this.x = x;
-	this.y = y;
+	this.worldY = worldY;
+    }
+
+    @Override public void draw(final Graphics g, final int cameraY) {
+	Graphics2D g2 = (Graphics2D) g;
+
+	screenY = worldY + cameraY;
+
+	g2.drawImage(tileImage1, x, screenY, tileScale, tileScale, null);
+    }
+
+    @Override public BufferedImage getTileImage(String filePath) {
+	BufferedImage image = null;
+	try {
+	    image = ImageIO.read(getClass().getResourceAsStream(filePath));
+	} catch(IOException e) {
+	    e.printStackTrace();
+	}
+	return image;
     }
 
     /**
@@ -36,7 +62,7 @@ public abstract class AbstractTile implements Tile
      * {@inheritDoc}
      */
     @Override
-    public int getY() {
-	return y;
+    public int getWorldY() {
+	return worldY;
     }
 }

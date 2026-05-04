@@ -19,17 +19,14 @@ public class Player extends AbstractEntity implements Movable
     /*
     Should be able to move in all directions
      */
-    private BufferedImage currentImage = null;
+
     private boolean isJumping = false;
     private int targetX, targetY;
     private int spriteCounter = 0;
 
 
-    private int tileScale;
-
     public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
-	super(x, y, width, height, speed);
-	tileScale = gamePanel.getTileSize();
+	super(gamePanel, x, y, width, height, speed);
 
 	this.direction = Direction.RIGHT;
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
@@ -58,35 +55,7 @@ public class Player extends AbstractEntity implements Movable
 	    e.printStackTrace();
 	}
     }
-    /**
-     * {@inheritDoc}
-     * <p>
-     * For the Player, this method selects and draws the appropriate
-     * sprite based on the current facing direction.
-     * </p>
-     *
-     * @param g {@inheritDoc}
-     */
-    @Override public void draw(Graphics g) {
-	// g.fillRect(x, y, tileScale, tileScale);
-	Graphics2D g2 = (Graphics2D) g;
-	switch(direction){
-	    case UP:
-		currentImage = up1;
-		break;
-	    case DOWN:
-		currentImage = down1;
-		break;
-	    case RIGHT:
-		currentImage = right1;
-		break;
-	    case LEFT:
-		currentImage = left1;
-		break;
-	}
 
-	g2.drawImage(currentImage, x, y, tileScale, tileScale, null);
-    }
     /**
      * {@inheritDoc}
      * <p>
@@ -99,16 +68,16 @@ public class Player extends AbstractEntity implements Movable
 	// Movement animation
 	if (isJumping){
 	    // Check if we are close enough to snap to the target grid coordinates
-	    if (Math.abs(y - targetY) <= speed && Math.abs(x - targetX) <= speed){
-		y = targetY;
+	    if (Math.abs(worldY - targetY) <= speed && Math.abs(x - targetX) <= speed){
+		worldY = targetY;
 		x = targetX;
 		isJumping = false;
 	    }
 	    // Otherwise move as normal
 	    else{
 		switch (direction){
-		    case UP 	-> y -= speed;
-		    case DOWN 	-> y += speed;
+		    case UP 	-> worldY -= speed;
+		    case DOWN 	-> worldY += speed;
 		    case LEFT 	-> x -= speed;
 		    case RIGHT 	-> x += speed;
 		    case null, default -> System.out.println("Error: player.update.switch");
@@ -118,16 +87,16 @@ public class Player extends AbstractEntity implements Movable
 
 	// Keeping hitbox at players location
 	hitbox.x = this.x;
-	hitbox.y = this.y;
+	hitbox.y = this.worldY;
 
 	// Incase a bug appears
-	if (!isJumping && ((x % tileScale != 0) || (y % tileScale != 0))){
+	if (!isJumping && ((x % tileScale != 0) || (worldY % tileScale != 0))){
 	    System.out.println("Bugg");
 	    System.out.println("tileScale = " + tileScale);
 	    System.out.println("isJumping = " + isJumping);
 	    System.out.println("x = " + x);
 	    System.out.println("targetX = " + targetX);
-	    System.out.println("y = " + y);
+	    System.out.println("y = " + worldY);
 	    System.out.println("targetY = " + targetY);
 	    System.out.println("speed = " + speed);
 	    System.exit(1);
@@ -152,18 +121,18 @@ public class Player extends AbstractEntity implements Movable
 	switch (dir){
 	    case LEFT:
 		targetX = x - tileScale;
-		targetY = y;
+		targetY = worldY;
 		break;
 	    case RIGHT:
 		targetX = x + tileScale;
-		targetY = y;
+		targetY = worldY;
 		break;
 	    case UP:
-		targetY = y - tileScale;
+		targetY = worldY - tileScale;
 		targetX = x;
 		break;
 	    case DOWN:
-		targetY = y + tileScale;
+		targetY = worldY + tileScale;
 		targetX = x;
 		break;
 	}

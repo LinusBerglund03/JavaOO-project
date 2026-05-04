@@ -1,6 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
-import java.awt.*;
+import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 public class Hazards extends AbstractEntity
 {
@@ -11,8 +11,8 @@ public class Hazards extends AbstractEntity
      * and cause the player to lose upon collision.
      */
 
-    protected Hazards(final int x, final int y, final int width, final int height, final int speed) {
-        super(x, y, width, height, speed);
+    protected Hazards(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
+        super(gamePanel, x, y, width, height, speed);
     }
 
     /**
@@ -25,17 +25,4 @@ public class Hazards extends AbstractEntity
     @Override public void update() {
 
     }
-
-    /**
-     * {@inheritDoc}
-     * <p>
-     * Renders the specific vehicle sprite based on its movement direction.
-     * </p>
-     *
-     * @param g {@inheritDoc}
-     */
-    @Override public void draw(final Graphics g) {
-
-    }
-
 }

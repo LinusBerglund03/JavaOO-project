@@ -2,10 +2,8 @@ package se.liu.linbe144_samst822.jumpyroad.tiles;
 
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.image.BufferedImage;
-import java.io.IOException;
+
 
 /**
  * Represents a safe, walkable grass tile in the game environment.
@@ -13,11 +11,11 @@ import java.io.IOException;
  */
 public class Grass extends AbstractTile
 {
-    private BufferedImage grassImage1 = null;
 
-    public Grass(final GamePanel gamePanel, final boolean collision, final int x, final int y) {
-        super(gamePanel, collision, x, y);
-        getTileImage();
+
+    public Grass(final GamePanel gamePanel, final boolean collision, final int x, final int worldY) {
+        super(gamePanel, collision, x, worldY);
+        tileImage1 = getTileImage("/images/tiles/Grass_V2.png");
     }
 
     /**
@@ -29,10 +27,12 @@ public class Grass extends AbstractTile
      *
      * @param g {@inheritDoc}
      */
-    @Override public void draw(final Graphics g) {
+    @Override public void draw(final Graphics g, int cameraY) {
         Graphics2D g2 = (Graphics2D) g;
 
-        g2.drawImage(grassImage1, x, y, tileScale, tileScale, null);
+        screenY = worldY + cameraY;
+
+        g2.drawImage(tileImage1, x, screenY, tileScale, tileScale, null);
     }
 
 
@@ -42,11 +42,5 @@ public class Grass extends AbstractTile
      * Specifically loads the "Grass_V2.png" sprite from the resource directory.
      * </p>
      */
-    @Override public void getTileImage() {
-        try {
-            grassImage1 = ImageIO.read(getClass().getResourceAsStream("/images/tiles/Grass_V2.png"));
-        } catch(IOException e) {
-            e.printStackTrace();
-        }
-    }
+
 }
