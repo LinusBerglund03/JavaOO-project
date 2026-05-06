@@ -83,4 +83,15 @@ public class Board
     }
 
 
+
+    public boolean isTileBlocked(int targetX, int targetY){
+	int col = targetX / tileScale;
+	int row = targetY / tileScale;
+
+	if ( col < 0 || col >= GamePanel.MAX_SCREEN_COL || row < 0 || row >= GamePanel.MAX_SCREEN_ROW){
+	    return true;
+	}
+
+	return board[row][col].isCollision();
+    }
 }

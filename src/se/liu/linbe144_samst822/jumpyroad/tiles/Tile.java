@@ -38,5 +38,5 @@ public interface Tile
      */
     BufferedImage getTileImage(String filePath);
 
-
+    boolean isCollision();
 }

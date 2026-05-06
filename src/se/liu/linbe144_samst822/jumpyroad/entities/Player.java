@@ -25,7 +25,7 @@ public class Player extends AbstractEntity implements Movable
     private int spriteCounter = 0;
 
 
-    public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
+	public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
 	super(gamePanel, x, y, width, height, speed);
 
 	this.direction = Direction.RIGHT;
@@ -116,25 +116,25 @@ public class Player extends AbstractEntity implements Movable
 	// Initiate movment and start the jump to that tile,
 	// calls update to smoothly move it there
 	if (isJumping) {return;}
-	isJumping = true;
-	this.direction = dir;
+
+	int nextX = x;
+	int nextY = worldY;
+
 	switch (dir){
-	    case LEFT:
-		targetX = x - tileScale;
-		targetY = worldY;
-		break;
-	    case RIGHT:
-		targetX = x + tileScale;
-		targetY = worldY;
-		break;
-	    case UP:
-		targetY = worldY - tileScale;
-		targetX = x;
-		break;
-	    case DOWN:
-		targetY = worldY + tileScale;
-		targetX = x;
-		break;
+	    case LEFT -> nextX = x - tileScale;
+	    case RIGHT -> nextX = x + tileScale;
+	    case UP -> nextY = worldY - tileScale;
+	    case DOWN -> nextY = worldY + tileScale;
+	}
+
+	// Tile is blocked
+	if (gamePanel.getBoard().isTileBlocked(nextX,nextY)){
+	    this.direction = dir;
+	} else{
+	    targetX = nextX;
+	    targetY = nextY;
+	    this.direction = dir;
+	    isJumping = true;
 	}
     }
 }

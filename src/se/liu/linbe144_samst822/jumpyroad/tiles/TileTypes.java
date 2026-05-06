@@ -26,4 +26,8 @@ public enum TileTypes
     TileTypes(final boolean collision) {
         this.collision = collision;
     }
+
+    public boolean isCollision() {
+        return collision;
+    }
 }

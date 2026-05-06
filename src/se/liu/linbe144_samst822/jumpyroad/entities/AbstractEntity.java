@@ -18,12 +18,12 @@ public abstract class AbstractEntity
 
     protected Rectangle hitbox = null;
 
-    public BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
+    protected BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
 	    right1 = null, right2 = null, left1 = null, left2 = null;
 
-    private BufferedImage currentImage = null;
+    protected BufferedImage currentImage = null;
 
-
+    protected GamePanel gamePanel;
 
     /**
      * Initializes the fundamental attributes shared by all entities.
@@ -35,6 +35,7 @@ public abstract class AbstractEntity
 	this.height = height;
 	this.speed = speed;
 	this.direction = Direction.RIGHT;
+	this.gamePanel = gamePanel;
 	tileScale = gamePanel.getTileSize();
     }
 

@@ -68,4 +68,8 @@ public abstract class AbstractTile implements Tile
     @Override public TileTypes getTileType() {
 	return tileType;
     }
+
+    @Override public boolean isCollision() {
+	return tileType.isCollision();
+    }
 }
