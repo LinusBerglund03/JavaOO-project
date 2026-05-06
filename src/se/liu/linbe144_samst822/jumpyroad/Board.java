@@ -1,5 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
+import se.liu.linbe144_samst822.jumpyroad.segments.Forrest;
 import se.liu.linbe144_samst822.jumpyroad.segments.StartSegment;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Asphalt;
@@ -17,6 +18,9 @@ import java.awt.*;
  */
 public class Board
 {
+
+    private final int MAX_BOARD_LENGTH = 60;
+
     GamePanel gamePanel;
     private int tileScale;
 
@@ -32,9 +36,10 @@ public class Board
 	boardLayout = new TileTypes[GamePanel.MAX_SCREEN_ROW][GamePanel.MAX_SCREEN_COL];
 
 	StartSegment start = new StartSegment(gamePanel);
-	boardLayout = start.generateSegment();
+	boardLayout = start.getSegment();
 
 	appendLayout(start.getSegment());
+
 	layoutToBoard(boardLayout);
 	System.out.println(start);
     }

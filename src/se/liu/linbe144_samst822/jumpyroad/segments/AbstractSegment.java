@@ -40,7 +40,7 @@ public abstract class AbstractSegment
 	segment = new TileTypes[segmentLenght][segmentWidth];
     }
 
-    public abstract TileTypes[][] generateSegment();
+    public abstract void generateSegment();
 
     public TileTypes[][] getSegment() {
 	return segment;
@@ -63,4 +63,6 @@ public abstract class AbstractSegment
 	}
 	return builder.toString();
     }
+
+
 }

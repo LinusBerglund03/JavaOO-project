@@ -11,7 +11,7 @@ public enum SegmentTypes
 
     START(GamePanel.MAX_SCREEN_ROW, GamePanel.MAX_SCREEN_ROW),
 
-    FOREST(4, 10),
+    FOREST(GamePanel.MAX_SCREEN_ROW, GamePanel.MAX_SCREEN_ROW),
 
     RIVER(3, 7),
 
@@ -22,5 +22,13 @@ public enum SegmentTypes
     SegmentTypes(final int minLength, final int maxLenth) {
 	this.minLength = minLength;
 	this.maxLenth = maxLenth;
+    }
+
+    public int getMinLength() {
+	return minLength;
+    }
+
+    public int getMaxLenth() {
+	return maxLenth;
     }
 }

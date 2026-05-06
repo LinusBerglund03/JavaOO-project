@@ -7,7 +7,7 @@ public class StartSegment extends AbstractSegment
 {
     public StartSegment(final GamePanel gamePanel) {
 	super(gamePanel, SegmentTypes.START);
-	this.segment = generateSegment();
+	generateSegment();
     }
 
     private void fillStartWithTiles(){
@@ -38,9 +38,11 @@ public class StartSegment extends AbstractSegment
 	}
     }
 
-    @Override public TileTypes[][] generateSegment() {
+    @Override public void generateSegment() {
 	fillStartWithTiles();
-	return segment;
+
     }
+
+
 
 }
