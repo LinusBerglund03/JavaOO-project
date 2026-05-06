@@ -14,7 +14,6 @@ import java.io.IOException;
  */
 public abstract class AbstractTile implements Tile
 {
-    protected boolean collision;
     protected int x;
     protected int worldY;
     protected int screenY;
@@ -22,12 +21,12 @@ public abstract class AbstractTile implements Tile
     protected GamePanel gamePanel;
     protected int tileScale;
 
+    protected TileTypes tileType;
     protected BufferedImage tileImage1 = null;
 
-    protected AbstractTile(GamePanel gamePanel, final boolean collision, final int x, final int worldY) {
+    protected AbstractTile(GamePanel gamePanel, final int x, final int worldY) {
 	this.gamePanel = gamePanel;
 	this.tileScale = gamePanel.getTileSize();
-	this.collision = collision;
 	this.x = x;
 	this.worldY = worldY;
     }
@@ -64,5 +63,9 @@ public abstract class AbstractTile implements Tile
     @Override
     public int getWorldY() {
 	return worldY;
+    }
+
+    @Override public TileTypes getTileType() {
+	return tileType;
     }
 }

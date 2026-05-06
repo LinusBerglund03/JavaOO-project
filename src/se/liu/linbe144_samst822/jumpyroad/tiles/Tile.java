@@ -30,9 +30,13 @@ public interface Tile
      */
     void draw(Graphics g, int cameraY);
 
+    TileTypes getTileType();
+
     /**
      * Loads the specific image or sprite required to render this tile.
      * This should typically be called during the tile's initialization.
      */
     BufferedImage getTileImage(String filePath);
+
+
 }

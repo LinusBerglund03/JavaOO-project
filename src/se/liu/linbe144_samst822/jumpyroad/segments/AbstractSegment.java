@@ -53,6 +53,7 @@ public abstract class AbstractSegment
 	    for (int i = 0; i < segmentWidth; i++) {
 		switch (segment[row][i]){
 		    case GRASS -> builder.append("G ");
+		    case TREE -> builder.append("T ");
 		    case WATER -> builder.append("W ");
 		    case ASPHALT -> builder.append("A ");
 		    case null, default -> builder.append("#");

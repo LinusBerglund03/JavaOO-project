@@ -17,6 +17,25 @@ public class StartSegment extends AbstractSegment
 		segment[row][col] = TileTypes.GRASS;
 	    }
 	}
+
+	for (int row = 0; row < segmentLenght; row++) {
+	    segment[row][0] = TileTypes.TREE;
+	    segment[row][segmentWidth-1] = TileTypes.TREE;
+	}
+
+
+
+	for (int row = segmentLenght-5; row < segmentLenght-3; row++) {
+	    for (int col = 2; col < segmentWidth-2; col++) {
+		segment[row][col] = TileTypes.WATER;
+	    }
+	}
+
+	for (int row = segmentLenght-2; row < segmentLenght; row++) {
+	    for (int col = 0; col < segmentWidth; col++) {
+		segment[row][col] = TileTypes.ASPHALT;
+	    }
+	}
     }
 
     @Override public TileTypes[][] generateSegment() {

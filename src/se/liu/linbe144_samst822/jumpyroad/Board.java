@@ -2,8 +2,11 @@ package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.segments.StartSegment;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
+import se.liu.linbe144_samst822.jumpyroad.tiles.Asphalt;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
+import se.liu.linbe144_samst822.jumpyroad.tiles.Tree;
+import se.liu.linbe144_samst822.jumpyroad.tiles.Water;
 
 import java.awt.*;
 
@@ -54,9 +57,10 @@ public class Board
 	for (int row = 0; row < boardLayout.length; row++) {
 	    for (int col = 0; col < boardLayout[row].length; col++) {
 		switch (boardLayout[row][col]){
-		    case GRASS -> board[row][col] = new Grass(gamePanel, false, col * tileScale, row * tileScale);
-		    case WATER -> System.out.println("Water"); // Placeholder
-		    case ASPHALT -> System.out.println("Asphlat"); // Placeholder
+		    case GRASS -> board[row][col] = new Grass(gamePanel, col * tileScale, row * tileScale);
+		    case TREE -> board[row][col] = new Tree(gamePanel, col * tileScale, row * tileScale);
+		    case WATER -> board[row][col] = new Water(gamePanel, col * tileScale, row * tileScale);
+		    case ASPHALT -> board[row][col] = new Asphalt(gamePanel, col * tileScale, row * tileScale);
 		    case null, default -> System.out.println("default/null"); // Placeholder
 		}
 
