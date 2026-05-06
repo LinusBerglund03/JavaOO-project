@@ -35,13 +35,16 @@ public class Board
 	board = new AbstractTile[GamePanel.MAX_SCREEN_ROW][GamePanel.MAX_SCREEN_COL];
 	boardLayout = new TileTypes[GamePanel.MAX_SCREEN_ROW][GamePanel.MAX_SCREEN_COL];
 
+	// Segment creation
 	StartSegment start = new StartSegment(gamePanel);
 	boardLayout = start.getSegment();
 
-	appendLayout(start.getSegment());
+	Forrest forrest = new Forrest(gamePanel);
+
+	appendLayout(forrest.getSegment());
 
 	layoutToBoard(boardLayout);
-	System.out.println(start);
+	System.out.println(forrest);
     }
 
     /**

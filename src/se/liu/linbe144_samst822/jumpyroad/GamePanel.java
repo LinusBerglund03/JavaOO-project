@@ -51,8 +51,11 @@ public class GamePanel extends JPanel implements Runnable
 
 	board = new Board(this);
 
-	Player duckee = new Player(this, getTileSize(), getTileSize(), getTileSize(), getTileSize(), 12);
+	Player duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
+				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 12);
 	entities.add(duckee);
+
+
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
     }
