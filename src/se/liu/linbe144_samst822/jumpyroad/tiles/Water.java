@@ -7,9 +7,8 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 public class Water extends AbstractTile
 {
     public Water(final GamePanel gamePanel, final int x, final int worldY) {
-	super(gamePanel, x, worldY);
+	super(gamePanel, x, worldY, TileTypes.WATER);
 
-	this.tileType = TileTypes.WATER;
 	tileImage1 = getTileImage("/images/tiles/Water.png");
     }
 }

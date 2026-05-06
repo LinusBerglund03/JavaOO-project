@@ -24,11 +24,12 @@ public abstract class AbstractTile implements Tile
     protected TileTypes tileType;
     protected BufferedImage tileImage1 = null;
 
-    protected AbstractTile(GamePanel gamePanel, final int x, final int worldY) {
+    protected AbstractTile(GamePanel gamePanel, final int x, final int worldY, TileTypes tileType) {
 	this.gamePanel = gamePanel;
 	this.tileScale = gamePanel.getTileSize();
 	this.x = x;
 	this.worldY = worldY;
+	this.tileType = tileType;
     }
 
     @Override public void draw(final Graphics g, final int cameraY) {

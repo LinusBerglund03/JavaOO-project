@@ -2,7 +2,6 @@ package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
-import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 
 import javax.swing.JPanel;
 import java.awt.*;

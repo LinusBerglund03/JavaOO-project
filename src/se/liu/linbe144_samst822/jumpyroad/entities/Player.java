@@ -5,7 +5,6 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
-import java.awt.image.BufferedImage;
 import java.io.IOException;
 
 
@@ -28,7 +27,6 @@ public class Player extends AbstractEntity implements Movable
 	public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
 	super(gamePanel, x, y, width, height, speed);
 
-	this.direction = Direction.RIGHT;
 	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
 
 	getPlayerImage();
