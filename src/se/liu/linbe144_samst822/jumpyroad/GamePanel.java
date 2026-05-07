@@ -47,7 +47,7 @@ public class GamePanel extends JPanel implements Runnable
     volatile Thread gameTread = null;
 
     public GamePanel() {
-	getPreferredSize();
+	calculateScreenSettings();
 	//this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
 
@@ -79,6 +79,14 @@ public class GamePanel extends JPanel implements Runnable
      * @return The calculated dimensions for the game window.
      */
     @Override public Dimension getPreferredSize() {
+
+	int scaledWidth = tileSize * MAX_SCREEN_COL;
+	int scaledHeight = tileSize * MAX_SCREEN_ROW;
+
+	return new Dimension(scaledWidth, scaledHeight);
+    }
+
+    private void calculateScreenSettings(){
 	/*
 	Calculate the scaled size that GamePanel should be desplayed at
 	 */
@@ -98,10 +106,6 @@ public class GamePanel extends JPanel implements Runnable
 	int correctScale = Integer.min(widthScale, heightScale);
 
 	tileSize = (correctScale / ORIGINAL_TILE_SIZE) * ORIGINAL_TILE_SIZE;
-	int scaledWidth = tileSize * MAX_SCREEN_COL;
-	int scaledHeight = tileSize * MAX_SCREEN_ROW;
-
-	return new Dimension(scaledWidth, scaledHeight);
     }
 
 

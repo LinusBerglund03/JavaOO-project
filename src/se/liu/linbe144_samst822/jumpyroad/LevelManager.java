@@ -31,7 +31,6 @@ public class LevelManager
     private Deque<AbstractTile[]> buffredBoard = new ArrayDeque<>();
 
     private SegmentGenerator segmentGenerator;
-    private TileTypes[][] segmentBlueprint;
 
     public LevelManager(GamePanel gamePanel) {
 	this.gamePanel = gamePanel;

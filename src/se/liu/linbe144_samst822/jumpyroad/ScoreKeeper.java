@@ -6,6 +6,7 @@ import java.awt.*;
 
 public class ScoreKeeper
 {
+    // TEXT SETTINGS
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int TEXT_SIZE = 20;
     private static final String TEXT_FONT_NAME = "Arial";
@@ -15,15 +16,13 @@ public class ScoreKeeper
     private GamePanel gamePanel;
     private Player player;
 
-    private int tileSize;
-
     private int score = 0;
 
     public ScoreKeeper(final GamePanel gamePanel, final Player player) {
 	this.gamePanel = gamePanel;
 	this.player = player;
 
-	tileSize = gamePanel.getTileSize();
+	final int tileSize = gamePanel.getTileSize();
 	score = player.getWorldY() / tileSize;
     }
 

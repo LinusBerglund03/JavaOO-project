@@ -1,13 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
-import se.liu.linbe144_samst822.jumpyroad.segments.Forrest;
-import se.liu.linbe144_samst822.jumpyroad.segments.StartSegment;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
-import se.liu.linbe144_samst822.jumpyroad.tiles.Asphalt;
-import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
-import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
-import se.liu.linbe144_samst822.jumpyroad.tiles.Tree;
-import se.liu.linbe144_samst822.jumpyroad.tiles.Water;
 
 import java.awt.*;
 import java.util.ArrayDeque;
