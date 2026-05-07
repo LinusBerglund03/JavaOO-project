@@ -21,15 +21,11 @@ import java.util.Deque;
 public class Board
 {
     GamePanel gamePanel;
-    private int tileScale;
-
     private Deque<AbstractTile[][]> board = new ArrayDeque<>();
 
     public Board(GamePanel gamePanel) {
 	this.gamePanel = gamePanel;
-	tileScale = gamePanel.getTileSize();
     }
-
 
     /**
      * Renders all active tiles in the 2D grid onto the screen.
@@ -37,10 +33,10 @@ public class Board
      * @param g The Graphics object used for drawing.
      */
     public void draw(Graphics2D g2, AbstractTile[][] visibleTiles, int cameraY) {
-	for (int row = 0; row < visibleTiles.length; row++) {
-	    for (int col = 0; col < visibleTiles[row].length; col++) {
-		if (visibleTiles[row][col] != null) {
-		    visibleTiles[row][col].draw(g2, cameraY);
+	for (final AbstractTile[] visibleTile : visibleTiles) {
+	    for (final AbstractTile abstractTile : visibleTile) {
+		if (abstractTile != null) {
+		    abstractTile.draw(g2, cameraY);
 		}
 	    }
 	}

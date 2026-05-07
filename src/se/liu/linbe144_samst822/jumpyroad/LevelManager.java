@@ -53,7 +53,6 @@ public class LevelManager
 	// Camera has moved one tile (remove and generate new)
 	if (pixelsScrolledSinceLastRow >= tileSize){
 	    pixelsScrolledSinceLastRow = 0;
-	    System.out.println("New Row!");
 	    buffredBoard.removeFirst();
 
 	    if (buffredBoard.size() < SCREEN_ROWS + 3){
@@ -114,12 +113,18 @@ public class LevelManager
 
     public boolean isTileBlocked(int targetX, int targetY){
 	int col = targetX / tileSize;
-	int row = targetY / tileSize;
 
-	if ( col < 0 || col >= GamePanel.MAX_SCREEN_COL || row < 0 || row >= GamePanel.MAX_SCREEN_ROW){
+	// Outside the map
+	if (col < 0 || col >= GamePanel.MAX_SCREEN_COL) {
 	    return true;
 	}
 
-	return viewableBoard[row][col].isCollision();
+	for (final AbstractTile[] abstractTiles : viewableBoard) {
+	    if (abstractTiles[0] != null && abstractTiles[0].getWorldY() == targetY) {
+		return abstractTiles[col].isCollision();
+	    }
+	}
+
+	return true; // Player is jumping off screen
     }
 }

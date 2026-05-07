@@ -23,9 +23,10 @@ public class SegmentGenerator
 
     /** Generates a random segment */
     public AbstractSegment generateSegmentLayout(){
-	switch (SegmentTypes.values()[random.nextInt(SegmentTypes.values().length)]){
-	    case START, RIVER, ROAD -> segment = new StartSegment(gamePanel);
-	    case FORREST -> segment = new Forrest(gamePanel);
+	int randomIndex = random.nextInt(SegmentTypes.values().length);
+	switch (SegmentTypes.values()[randomIndex]){
+	    case START -> segment = new StartSegment(gamePanel);
+	    case FORREST, RIVER, ROAD -> segment = new Forrest(gamePanel);
 	    case null, default -> {
 		System.out.println("Error generate segment layout switch");
 		System.exit(2);
