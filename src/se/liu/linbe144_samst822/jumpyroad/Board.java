@@ -3,8 +3,6 @@ package se.liu.linbe144_samst822.jumpyroad;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 
 import java.awt.*;
-import java.util.ArrayDeque;
-import java.util.Deque;
 
 /**
  * The rendering layer for the environment.
