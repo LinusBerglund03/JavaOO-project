@@ -11,10 +11,6 @@ public class Grass extends AbstractTile
 {
 
     public Grass(final GamePanel gamePanel, final int x, final int worldY) {
-        super(gamePanel, x, worldY, TileTypes.GRASS);
-
-        tileImage1 = getTileImage("/images/tiles/Grass.png");
-
+        super(gamePanel, x, worldY, TileTypes.GRASS, "/images/tiles/Grass.png");
     }
-
 }

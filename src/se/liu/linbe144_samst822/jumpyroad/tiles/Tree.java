@@ -10,8 +10,6 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 public class Tree extends AbstractTile
 {
     public Tree(final GamePanel gamePanel, final int x, final int worldY) {
-	super(gamePanel, x, worldY, TileTypes.TREE);
-
-	tileImage1 = getTileImage("/images/tiles/Tree.png");
+	super(gamePanel, x, worldY, TileTypes.TREE, "/images/tiles/Tree.png");
     }
 }
