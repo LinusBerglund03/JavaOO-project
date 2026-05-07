@@ -38,9 +38,10 @@ public class GamePanel extends JPanel implements Runnable
     private int cameraOffset = 0;
 
     /** Cameras vertical speed, pixels per frame */
-    private int cameraSpeed = 1;
+    private int cameraSpeed = 3;
 
     private List<AbstractEntity> entities = new ArrayList<>();
+    private ScoreKeeper scoreKeeper;
 
     private LevelManager levelManager;
     volatile Thread gameTread = null;
@@ -56,7 +57,7 @@ public class GamePanel extends JPanel implements Runnable
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 12);
 	entities.add(duckee);
 
-
+	scoreKeeper = new ScoreKeeper(this, duckee);
 
 	KeyHandler keyHandler = new KeyHandler(this, duckee);
     }
@@ -140,11 +141,14 @@ public class GamePanel extends JPanel implements Runnable
      */
     public void update(){
 	cameraOffset += cameraSpeed;
+
 	levelManager.update();
+
 	for (AbstractEntity entity : entities){
 	    entity.update();
 	}
 
+	scoreKeeper.update();
     }
 
     /**
@@ -164,6 +168,8 @@ public class GamePanel extends JPanel implements Runnable
 	for (AbstractEntity entity : entities){
 	    entity.draw(g2, cameraOffset);
 	}
+
+	scoreKeeper.draw(g);
 
 	Toolkit.getDefaultToolkit().sync();
 	g2.dispose();

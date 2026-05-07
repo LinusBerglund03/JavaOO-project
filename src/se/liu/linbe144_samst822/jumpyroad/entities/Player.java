@@ -23,11 +23,16 @@ public class Player extends AbstractEntity implements Movable
     private int targetX, targetY;
     private int spriteCounter = 0;
 
+    // For counting highscore
+    private int highestRow = 0;
+    private int startingY; // Y value where player is spawned
 
-	public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
+
+    public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
 	super(gamePanel, x, y, width, height, speed);
+	startingY = y;
 
-	this.hitbox = new Rectangle(x, y, tileScale, tileScale); // temporary untill hitbox handling is implemented
+	this.hitbox = new Rectangle(x, y, tileSize, tileSize); // temporary untill hitbox handling is implemented
 
 	getPlayerImage();
     }
@@ -87,10 +92,16 @@ public class Player extends AbstractEntity implements Movable
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
 
+	// Keep scoring system updated
+	final int currentRow = Math.abs((worldY - startingY)) / tileSize;
+	if (currentRow >= highestRow) {
+	    highestRow = currentRow;
+	}
+
 	// Incase a bug appears
-	if (!isJumping && ((x % tileScale != 0) || (worldY % tileScale != 0))){
+	if (!isJumping && ((x % tileSize != 0) || (worldY % tileSize != 0))){
 	    System.out.println("Bugg");
-	    System.out.println("tileScale = " + tileScale);
+	    System.out.println("tileScale = " + tileSize);
 	    System.out.println("isJumping = " + isJumping);
 	    System.out.println("x = " + x);
 	    System.out.println("targetX = " + targetX);
@@ -119,10 +130,23 @@ public class Player extends AbstractEntity implements Movable
 	int nextY = worldY;
 
 	switch (dir){
-	    case LEFT -> nextX = x - tileScale;
-	    case RIGHT -> nextX = x + tileScale;
-	    case UP -> nextY = worldY - tileScale;
-	    case DOWN -> nextY = worldY + tileScale;
+
+	    case LEFT:{
+		nextX = x - tileSize;
+		break;
+	    }
+	    case RIGHT: {
+		nextX = x + tileSize;
+		break;
+	    }
+	    case UP: {
+		nextY = worldY - tileSize;
+		break;
+	    }
+	    case DOWN: {
+		nextY = worldY + tileSize;
+		break;
+	    }
 	}
 
 	// Tile is blocked
@@ -134,5 +158,9 @@ public class Player extends AbstractEntity implements Movable
 	    this.direction = dir;
 	    isJumping = true;
 	}
+    }
+
+    public int getHighestRow() {
+	return highestRow;
     }
 }
