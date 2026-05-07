@@ -6,9 +6,8 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 
 /**
- * Manages all keyboard input for the game using Swing KeyBindings.
- * Binds specific keystrokes to actions, routing movement commands
- * directly to the player entity and handling system inputs like exiting.
+ * Maps keyboard input to in-game actions using Swing KeyBindings.
+ * Decouples physical key presses from the logic of movement and system commands.
  */
 public class KeyHandler
 {

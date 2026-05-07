@@ -12,23 +12,34 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 import java.util.Random;
 
+/**
+ * The controller responsible for managing the procedural generation of the world.
+ * It handles the conversion of blueprints into physical tiles, maintains the
+ * active tile buffer, and provides collision detection services.
+ */
 public class LevelManager
 {
     private static final int SCREEN_ROWS = GamePanel.MAX_SCREEN_ROW;
     private static final int SCREEN_COLS = GamePanel.MAX_SCREEN_COL;
 
+    /** A 2D array of instantiated tiles currently eligible for rendering. */
+    private AbstractTile[][] viewableBoard = new AbstractTile[SCREEN_ROWS + 2][SCREEN_COLS];
+
+    /** A sliding window buffer containing upcoming rows for the infinite map. */
+    private Deque<AbstractTile[]> buffredBoard = new ArrayDeque<>();
+
+    /** The Y-coordinate for the next row to be generated in world-space. */
+    private int nextRowY;
+
+    /** Tracks vertical movement to determine when a new row should be added to the buffer. */
+    private int pixelsScrolledSinceLastRow = 0;
+
     private GamePanel gamePanel;
     private Board board;
 
     private int tileSize;
-    private int nextRowY;
-    private int pixelsScrolledSinceLastRow = 0;
 
     Random random = new Random();
-
-    /** A 2D array of tiles sent to Board to draw */
-    private AbstractTile[][] viewableBoard = new AbstractTile[SCREEN_ROWS + 2][SCREEN_COLS];
-    private Deque<AbstractTile[]> buffredBoard = new ArrayDeque<>();
 
     private SegmentGenerator segmentGenerator;
 
@@ -45,6 +56,10 @@ public class LevelManager
 	updateViewableBoard();
     }
 
+    /**
+     * Triggers the logic to remove off-screen rows and generate new ones
+     * when the camera has scrolled past a tile's worth of distance.
+     */
     public void update(){
 	int cameraY = gamePanel.getCameraOffset();
 
@@ -70,8 +85,11 @@ public class LevelManager
     }
 
     /**
-     * Generates a row of tiles based on a row layout of tile types
-     * */
+     * Translates a blueprint row of {@link TileTypes} into instantiated {@link AbstractTile} objects.
+     * Assigns absolute world coordinates to each tile during instantiation.
+     * @param rowLayout An array of tile types defining the row's structure.
+     * @return An array of physical Tile objects.
+     */
     public AbstractTile[] blueprintRowToBoard(TileTypes[] rowLayout){
 	AbstractTile[] row = new AbstractTile[SCREEN_COLS];
 
@@ -110,6 +128,12 @@ public class LevelManager
 	}
     }
 
+    /**
+     * Validates if a specific world-space coordinate is blocked by a solid tile.
+     * @param targetX The target horizontal pixel coordinate.
+     * @param targetY The target vertical pixel coordinate.
+     * @return True if the destination tile has collision enabled.
+     */
     public boolean isTileBlocked(int targetX, int targetY){
 	int col = targetX / tileSize;
 

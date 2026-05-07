@@ -7,23 +7,23 @@ import java.util.ArrayDeque;
 import java.util.Deque;
 
 /**
- * Manages the static environment grid for the game.
- * Responsible for generating, storing, and rendering the 2D array
- * of tiles that make up the background and physical map.
+ * The rendering layer for the environment.
+ * Responsible for receiving the active window of tiles from the LevelManager
+ * and drawing them onto the screen.
  */
 public class Board
 {
     GamePanel gamePanel;
-    private Deque<AbstractTile[][]> board = new ArrayDeque<>();
 
     public Board(GamePanel gamePanel) {
 	this.gamePanel = gamePanel;
     }
 
     /**
-     * Renders all active tiles in the 2D grid onto the screen.
-     *
-     * @param g The Graphics object used for drawing.
+     * Iterates through the provided tiles and calls their individual draw methods.
+     * @param g2           The graphics context.
+     * @param visibleTiles The current window of tiles to render.
+     * @param cameraY      The global camera offset for coordinate translation.
      */
     public void draw(Graphics2D g2, AbstractTile[][] visibleTiles, int cameraY) {
 	for (final AbstractTile[] visibleTile : visibleTiles) {

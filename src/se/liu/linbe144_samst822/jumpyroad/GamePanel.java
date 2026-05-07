@@ -9,19 +9,16 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The core engine and main display component of the game.
- * Handles the main Delta-time game loop, dynamic screen scaling,
- * graphics rendering, and the management of all active game entities.
+ * The central engine and primary display component of the game.
+ * Manages the main game loop thread, screen scaling logic, graphics rendering,
+ * and orchestrates updates between the LevelManager, Player, and ScoreKeeper.
  */
 public class GamePanel extends JPanel implements Runnable
 {
-    /*
-    Contains game loop and is the window where the game is displayed
-     */
 
     // SCREEN SETTINGS
     /** The native pixel size of a single grid tile before scaling. */
-    public static final int ORIGINAL_TILE_SIZE = 32; // 16x16 tile
+    public static final int ORIGINAL_TILE_SIZE = 32;
 
     /** The maximum number of tiles visible horizontally across the screen. */
     public static final int MAX_SCREEN_COL = 7;
@@ -29,23 +26,35 @@ public class GamePanel extends JPanel implements Runnable
     /** The maximum number of tiles visible vertically across the screen. */
     public static final int MAX_SCREEN_ROW = 12;
 
-    /** The target Frames Per Second (and logic updates per second) for the game loop. */
+    /** The target Frames Per Second and logic updates per second. */
     public static final int FPS = 60;
 
+    /** The current scaled size of a tile in pixels, calculated based on screen resolution. */
     private int tileSize;
 
-    /** Cameras Y value relative to the screen <i>(0 is bottom of screen)</i>, used in camera movement */
+    /** The camera's vertical offset in world-space. Used to calculate relative screen positions. */
     private int cameraOffset = 0;
 
-    /** Cameras vertical speed, pixels per frame */
+    /** The vertical scrolling speed in pixels per frame. */
     private int cameraSpeed = 3;
 
+    /** List of all active dynamic entities (Player, Hazards, etc.) in the game. */
     private List<AbstractEntity> entities = new ArrayList<>();
+
+    /** Manages the calculation and visual display of the player's score. */
     private ScoreKeeper scoreKeeper;
 
+    /** The controller responsible for world generation and spatial logic. */
     private LevelManager levelManager;
+
+    /** The primary execution thread for the game loop. */
     volatile Thread gameTread = null;
 
+
+    /**
+     * Initializes the panel settings, calculates screen scaling, and
+     * instantiates core game components and entities.
+     */
     public GamePanel() {
 	calculateScreenSettings();
 	//this.setBackground(Color.pink);
@@ -86,6 +95,10 @@ public class GamePanel extends JPanel implements Runnable
 	return new Dimension(scaledWidth, scaledHeight);
     }
 
+    /**
+     * Calculates the optimal tileSize based on the user's monitor resolution
+     * to ensure the game occupies a consistent portion of the screen.
+     */
     private void calculateScreenSettings(){
 	/*
 	Calculate the scaled size that GamePanel should be desplayed at
@@ -115,8 +128,7 @@ public class GamePanel extends JPanel implements Runnable
 
     /**
      * The core game loop utilizing a Delta Accumulator approach.
-     * Ensures that the physics and game logic (`update`) run consistently
-     * at the target FPS, independent of rendering delays.
+     * Ensures physics and logic (update) run at a consistent speed regardless of frame rate.
      */
     @Override public void run() {
 	double drawInterval = (double) 1000000000 / FPS;
@@ -140,8 +152,8 @@ public class GamePanel extends JPanel implements Runnable
     }
 
     /**
-     * Updates the internal logic, position, and physics of all entities.
-     * Called strictly by the game loop prior to rendering.
+     * Updates the internal logic of the game, including camera progression,
+     * level generation, entity states, and score tracking.
      */
     public void update(){
 	cameraOffset += cameraSpeed;
@@ -156,9 +168,8 @@ public class GamePanel extends JPanel implements Runnable
     }
 
     /**
-     * Draws the current state of the game environment and all entities to the screen.
-     * Employs nearest-neighbor interpolation to preserve sharp pixel art edges.
-     *
+     * Renders the game world and all entities.
+     * Uses nearest-neighbor interpolation to maintain crisp pixel art visuals.
      * @param g The graphics context to paint onto.
      */
     @Override protected void paintComponent(final Graphics g) {

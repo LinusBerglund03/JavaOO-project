@@ -3,6 +3,10 @@ package se.liu.linbe144_samst822.jumpyroad;
 import javax.swing.JFrame;
 import java.awt.*;
 
+/**
+ * The entry point for the Java application.
+ * Sets up the JFrame and initializes the GamePanel.
+ */
 public class Main
 {
     /**
