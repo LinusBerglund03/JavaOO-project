@@ -8,7 +8,7 @@ public class Forrest extends AbstractSegment
 
 
     public Forrest(GamePanel gamePanel) {
-	super(gamePanel, SegmentTypes.FOREST);
+	super(gamePanel, SegmentTypes.FORREST);
 	generateSegment();
     }
 

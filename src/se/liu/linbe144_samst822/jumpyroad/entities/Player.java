@@ -126,7 +126,7 @@ public class Player extends AbstractEntity implements Movable
 	}
 
 	// Tile is blocked
-	if (gamePanel.getBoard().isTileBlocked(nextX,nextY)){
+	if (gamePanel.getLevelManager().isTileBlocked(nextX,nextY)){
 	    this.direction = dir;
 	} else{
 	    targetX = nextX;

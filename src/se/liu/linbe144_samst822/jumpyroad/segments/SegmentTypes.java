@@ -9,9 +9,9 @@ public enum SegmentTypes
      *
      */
 
-    START(GamePanel.MAX_SCREEN_ROW, GamePanel.MAX_SCREEN_ROW),
+    START(GamePanel.MAX_SCREEN_ROW + 2, GamePanel.MAX_SCREEN_ROW + 2),
 
-    FOREST(GamePanel.MAX_SCREEN_ROW, GamePanel.MAX_SCREEN_ROW),
+    FORREST(3,7),
 
     RIVER(3, 7),
 

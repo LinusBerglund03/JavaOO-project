@@ -41,7 +41,8 @@ public class GamePanel extends JPanel implements Runnable
     private int cameraSpeed = 1;
 
     private List<AbstractEntity> entities = new ArrayList<>();
-    private Board board;
+
+    private LevelManager levelManager;
     volatile Thread gameTread = null;
 
     public GamePanel() {
@@ -49,7 +50,7 @@ public class GamePanel extends JPanel implements Runnable
 	//this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
 
-	board = new Board(this);
+	levelManager = new LevelManager(this);
 
 	Player duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 12);
@@ -139,9 +140,11 @@ public class GamePanel extends JPanel implements Runnable
      */
     public void update(){
 	cameraOffset += cameraSpeed;
+	levelManager.update();
 	for (AbstractEntity entity : entities){
 	    entity.update();
 	}
+
     }
 
     /**
@@ -156,7 +159,7 @@ public class GamePanel extends JPanel implements Runnable
 	// Ensure scaled pixel art remains crisp instead of becoming blurry
 	g2.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
 
-	board.draw(g2, cameraOffset);
+	levelManager.draw(g2, cameraOffset);
 
 	for (AbstractEntity entity : entities){
 	    entity.draw(g2, cameraOffset);
@@ -174,8 +177,8 @@ public class GamePanel extends JPanel implements Runnable
 	return cameraOffset;
     }
 
-    public Board getBoard() {
-	return board;
+    public LevelManager getLevelManager() {
+	return levelManager;
     }
 }
 

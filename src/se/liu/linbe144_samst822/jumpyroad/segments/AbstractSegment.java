@@ -3,8 +3,14 @@ package se.liu.linbe144_samst822.jumpyroad.segments;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
+import java.awt.*;
 import java.util.Random;
 
+
+
+/**
+ * The segment is represented as a 2D list of tiletypes (a blueprint)
+ */
 public abstract class AbstractSegment
 {
     protected SegmentTypes segmentType = null;
@@ -23,7 +29,7 @@ public abstract class AbstractSegment
 
     protected int segmentWidth = GamePanel.MAX_SCREEN_COL;
 
-    /** A 2D list of tile types (this is returned to LevelGenerator). */
+    /** A 2D list of tile types (this is returned to SegmentGenerator). */
     protected TileTypes[][] segment = null;
 
     protected GamePanel gamePanel;
@@ -44,6 +50,11 @@ public abstract class AbstractSegment
 
     public TileTypes[][] getSegment() {
 	return segment;
+    }
+
+
+    public void draw(Graphics g, int cameraY){
+
     }
 
     @Override public String toString() {
