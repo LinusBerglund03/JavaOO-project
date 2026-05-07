@@ -7,11 +7,14 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.io.IOException;
 
-
 /**
- * Represents the player-controlled character in the game.
+ * Represents the player-controlled character (Duckee) in the game.
  * Handles the logic for grid-based movement (jumping), hitbox
- * management, and rendering the correct directional sprites.
+ * management, rendering the correct directional sprites, and tracking progress.
+ * <p>
+ * Coordinates directly with the {@link LevelManager} to validate movement
+ * intentions against the physical world geometry before executing a jump.
+ * </p>
  */
 public class Player extends AbstractEntity implements Movable
 {
@@ -19,13 +22,22 @@ public class Player extends AbstractEntity implements Movable
     Should be able to move in all directions
      */
 
+    /** Indicates if the player is currently interpolating (sliding) between grid tiles.
+     * Blocks further input until the movement is complete.
+     */
     private boolean isJumping = false;
+
+    /** The exact world coordinates the player is attempting to reach during a jump. */
     private int targetX, targetY;
+
+    /** An internal tick counter used to regulate how fast sprite animation frames swap. */
     private int spriteCounter = 0;
 
-    // For counting highscore
+    /** Tracks the furthest absolute row the player has reached, used to calculate the score. */
     private int highestRow = 0;
-    private int startingY; // Y value where player is spawned
+
+    /** The absolute world-Y coordinate where the player originally spawned, acting as the score baseline. */
+    private int startingY;
 
 
     public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
@@ -63,8 +75,9 @@ public class Player extends AbstractEntity implements Movable
      * {@inheritDoc}
      * <p>
      * The Player's update cycle manages the smooth sliding animation
-     * between grid tiles during a jump. It also synchronizes the hitbox
-     * and includes a fail-safe to prevent grid misalignment.
+     * between grid tiles during a jump. It also synchronizes the hitbox,
+     * updates the player's high score based on forward progression, and includes
+     * a fail-safe to prevent grid misalignment.
      * </p>
      */
     @Override public void update() {
@@ -114,12 +127,13 @@ public class Player extends AbstractEntity implements Movable
     /**
      * {@inheritDoc}
      * <p>
-     * For the Player, this method triggers a grid-based jump animation in update().
-     * It calculates the target X and Y coordinates. Input is ignored
-     * if the player is already mid-jump.
+     * For the Player, this method calculates the intended target X and absolute target
+     * World-Y coordinates. It queries the {@code LevelManager} to ensure the destination
+     * tile is not blocked before initiating the jump. Input is ignored if the player
+     * is already mid-jump.
      * </p>
      *
-     * @param dir {@inheritDoc}
+     * @param dir The Direction the player intends to jump.
      */
     @Override public void move(final Direction dir) {
 	// Initiate movment and start the jump to that tile,

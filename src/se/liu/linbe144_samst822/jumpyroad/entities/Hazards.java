@@ -7,8 +7,8 @@ public class Hazards extends AbstractEntity
 
     /**
      * Represents dangerous obstacles in the game, such as trucks and cars.
-     * Hazards typically move automatically across the screen horizontally
-     * and cause the player to lose upon collision.
+     * Hazards are dynamic entities that typically move autonomously across the
+     * screen horizontally and trigger a game-over state upon collision with the player.
      */
 
     protected Hazards(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
@@ -19,7 +19,7 @@ public class Hazards extends AbstractEntity
      * {@inheritDoc}
      * <p>
      * For Hazards, this handles automatic horizontal movement across the screen
-     * and updates the position of its collision hitbox.
+     * and continuously updates the position of its collision hitbox.
      * </p>
      */
     @Override public void update() {

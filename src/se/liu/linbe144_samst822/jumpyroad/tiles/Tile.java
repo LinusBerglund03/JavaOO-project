@@ -10,23 +10,25 @@ import java.awt.image.BufferedImage;
 public interface Tile
 {
     /**
-     * Retrieves the X-coordinate of the tile on the game screen.
+     * Retrieves the X-coordinate of the tile.
      *
-     * @return The X-coordinate in pixels.
+     * @return The absolute X-coordinate in pixels.
      */
     int getX();
 
     /**
-     * Retrieves the Y-coordinate of the tile on the game screen.
+     * Retrieves the absolute Y-coordinate of the tile in the game world.
      *
-     * @return The Y-coordinate in pixels.
+     * @return The absolute World-Y coordinate in pixels.
      */
     int getWorldY();
 
     /**
      * Renders the tile's visual representation onto the game screen.
      *
-     * @param g The Graphics object used to draw to the panel.
+     * @param g       The Graphics object used to draw to the panel.
+     * @param cameraY The current global camera offset used to translate
+     * world coordinates to screen coordinates.
      */
     void draw(Graphics g, int cameraY);
 
