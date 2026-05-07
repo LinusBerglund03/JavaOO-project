@@ -6,34 +6,47 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 import java.awt.*;
 import java.util.Random;
 
-
-
 /**
- * The segment is represented as a 2D list of tiletypes (a blueprint)
+ * The base blueprint class for all level segments (biomes) in the game.
+ * Generates and stores a 2D array of {@link TileTypes} to represent the layout.
+ * <p>
+ * Segments do not store physical tiles or world coordinates; they act purely
+ * as structural templates that the {@code LevelManager} uses to instantiate
+ * the physical game world.
+ * </p>
  */
 public abstract class AbstractSegment
 {
+
+    /** The metadata definition for this segment type (e.g., Forest, Road). */
     protected SegmentTypes segmentType = null;
 
+    /** Internal random number generator for calculating segment variety and length. */
     private Random rnd = new Random();
 
-
-    /** Minimum length (rows) a segment can be generated as (stored in SegmentTypes). */
+    /** The minimum number of rows this segment is allowed to span. */
     protected int minLength;
 
-    /** Maximum length (rows) a segment can be generated as (stored in SegmentTypes). */
+    /** The maximum number of rows this segment is allowed to span. */
     protected int maxLength;
 
-    /** (Randomised) Actual lenght of a segment within minLenght and maxLength. */
+    /** The actual, randomized number of rows generated for this specific instance. */
     protected int segmentLenght;
 
+    /** The horizontal width of the segment, constrained by the screen's maximum columns. */
     protected int segmentWidth = GamePanel.MAX_SCREEN_COL;
 
-    /** A 2D list of tile types (this is returned to SegmentGenerator). */
+    /** The logical layout of the segment represented as a 2D array of tile types. */
     protected TileTypes[][] segment = null;
 
+    /** Reference to the main game panel for accessing global constants. */
     protected GamePanel gamePanel;
 
+    /**
+     * Initializes the segment's constraints and randomizes its length.
+     * * @param gamePanel   The main game panel.
+     * @param segmentType The type of segment to create.
+     */
     protected AbstractSegment(GamePanel gamePanel, SegmentTypes segmentType) {
 	this.segmentType = segmentType;
 
@@ -46,17 +59,24 @@ public abstract class AbstractSegment
 	segment = new TileTypes[segmentLenght][segmentWidth];
     }
 
+    /**
+     * Populates the 2D {@code segment} array with specific {@code TileTypes}.
+     * Must be implemented by subclasses to define unique geography and obstacle placement.
+     */
     public abstract void generateSegment();
 
+    /**
+     * Returns the generated blueprint array.
+     * * @return A 2D array of TileTypes.
+     */
     public TileTypes[][] getSegment() {
 	return segment;
     }
 
-
-    public void draw(Graphics g, int cameraY){
-
-    }
-
+    /**
+     * Returns a string representation of the segment's grid for debugging.
+     * * @return A string containing characters representing the tile types.
+     */
     @Override public String toString() {
 	StringBuilder builder = new StringBuilder();
 	// Add the squares to the builder

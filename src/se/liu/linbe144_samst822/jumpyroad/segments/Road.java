@@ -3,6 +3,10 @@ package se.liu.linbe144_samst822.jumpyroad.segments;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
+/**
+ * Generates a road biome blueprint.
+ * Fills the segment with asphalt tiles for vehicle traffic.
+ */
 public class Road extends AbstractSegment
 {
     public Road(final GamePanel gamePanel) {

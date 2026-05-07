@@ -3,6 +3,10 @@ package se.liu.linbe144_samst822.jumpyroad.segments;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
+/**
+ * Generates a river biome blueprint.
+ * Currently fills the segment with water and a temporary safe path.
+ */
 public class River extends AbstractSegment
 {
     public River(final GamePanel gamePanel) {

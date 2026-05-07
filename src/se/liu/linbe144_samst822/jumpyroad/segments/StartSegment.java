@@ -3,6 +3,10 @@ package se.liu.linbe144_samst822.jumpyroad.segments;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
+/**
+ * Generates the initial starting area for the player.
+ * Creates a safe grass zone with tree borders, water hazards, and a starting road.
+ */
 public class StartSegment extends AbstractSegment
 {
     public StartSegment(final GamePanel gamePanel) {
@@ -10,6 +14,9 @@ public class StartSegment extends AbstractSegment
 	generateSegment();
     }
 
+    /**
+     * Populates the starting segment with a fixed layout of grass, trees, water, and asphalt.
+     */
     private void fillStartWithTiles(){
 	System.out.println(segmentLenght);
 	for (int row = 0; row < segmentLenght; row++) {
@@ -40,9 +47,5 @@ public class StartSegment extends AbstractSegment
 
     @Override public void generateSegment() {
 	fillStartWithTiles();
-
     }
-
-
-
 }
