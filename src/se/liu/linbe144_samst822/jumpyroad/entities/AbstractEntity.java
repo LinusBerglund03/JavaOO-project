@@ -12,7 +12,7 @@ import java.awt.image.BufferedImage;
  */
 public abstract class AbstractEntity
 {
-    protected int x, worldY, screenY, width, height, speed, tileScale;
+    protected int x, worldY, screenY, width, height, speed, tileSize;
 
     protected Direction direction;
 
@@ -36,7 +36,7 @@ public abstract class AbstractEntity
 	this.speed = speed;
 	this.direction = Direction.RIGHT;
 	this.gamePanel = gamePanel;
-	tileScale = gamePanel.getTileSize();
+	tileSize = gamePanel.getTileSize();
     }
 
     /**
@@ -69,7 +69,7 @@ public abstract class AbstractEntity
 
 	screenY = worldY + cameraY;
 
-	g2.drawImage(currentImage, x, screenY, tileScale, tileScale, null);
+	g2.drawImage(currentImage, x, screenY, tileSize, tileSize, null);
     }
 
     /**
