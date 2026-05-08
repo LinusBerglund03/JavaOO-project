@@ -105,12 +105,6 @@ public class Player extends AbstractEntity implements Movable
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
 
-	// Keep scoring system updated
-	final int currentRow = Math.abs((worldY - startingY)) / tileSize;
-	if (currentRow >= highestRow) {
-	    highestRow = currentRow;
-	}
-
 	// Incase a bug appears
 	if (!isJumping && ((x % tileSize != 0) || (worldY % tileSize != 0))){
 	    System.out.println("Bugg");
@@ -174,7 +168,11 @@ public class Player extends AbstractEntity implements Movable
 	}
     }
 
-    public int getHighestRow() {
-	return highestRow;
+    public int getStartingY() {
+	return startingY;
+    }
+
+    public boolean getIsJumping() {
+	return isJumping;
     }
 }

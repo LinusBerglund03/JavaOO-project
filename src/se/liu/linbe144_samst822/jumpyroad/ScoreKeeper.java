@@ -20,22 +20,35 @@ public class ScoreKeeper
     private GamePanel gamePanel;
     private Player player;
 
+    private int tileSize;
+
     /** The current calculated score. */
     private int score = 0;
+    private int currentRow = 0;
+    private int startingRow;
 
     public ScoreKeeper(final GamePanel gamePanel, final Player player) {
 	this.gamePanel = gamePanel;
 	this.player = player;
 
-	final int tileSize = gamePanel.getTileSize();
-	score = player.getWorldY() / tileSize;
+	tileSize = gamePanel.getTileSize();
+	startingRow = player.getStartingY() / tileSize;
+	currentRow = player.getWorldY() / tileSize - startingRow;
+
     }
 
     /**
-     * Calculates the player's current score based on their highest reached world-Y coordinate.
+     * Calculates the player's current score based on their {@code curretRow} and {@code startingRow}.
+     * <p>
+     * The score is essentially the highest reached row.
      */
     public void update(){
-	score = player.getHighestRow();
+	if(player.getIsJumping()){return;} // Only process when player is standing still
+
+	currentRow = Math.abs(player.getWorldY() / tileSize - startingRow);
+	if (currentRow > score){
+	    score = currentRow;
+	}
     }
 
     /**
