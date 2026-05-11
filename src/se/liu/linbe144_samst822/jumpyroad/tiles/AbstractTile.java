@@ -6,6 +6,8 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 /**
  * The base class for all physical environment tiles in the game.
@@ -19,6 +21,12 @@ import java.io.IOException;
  */
 public abstract class AbstractTile implements Tile
 {
+    /**
+     * A shared, static memory cache storing loaded tile sprites.
+     * To reduse redundant disk reads by loading each image once.
+     */
+    private static final Map<String, BufferedImage> IMAGE_CACHE = new HashMap<>();
+
     /** The absolute X-coordinate of the tile in the game world, measured in pixels. */
     protected int x;
 
@@ -72,10 +80,20 @@ public abstract class AbstractTile implements Tile
 	g2.drawImage(tileImage1, x, screenY, tileScale, tileScale, null);
     }
 
+    /**
+     * {@inheritDoc}
+     */
     @Override public BufferedImage getTileImage(String filePath) {
+	// If not first creation of this tile, read from cache
+	if (IMAGE_CACHE.containsKey(filePath)) {
+	    return IMAGE_CACHE.get(filePath);
+	}
+
+	// Else read from disk and save it in cache
 	BufferedImage image = null;
 	try {
 	    image = ImageIO.read(getClass().getResourceAsStream(filePath));
+	    IMAGE_CACHE.put(filePath, image);
 	} catch(IOException e) {
 	    e.printStackTrace();
 	}

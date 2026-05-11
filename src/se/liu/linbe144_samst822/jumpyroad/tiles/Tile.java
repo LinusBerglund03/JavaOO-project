@@ -35,8 +35,12 @@ public interface Tile
     TileTypes getTileType();
 
     /**
-     * Loads the specific image or sprite required to render this tile.
-     * This should typically be called during the tile's initialization.
+     * Retrieves the visual sprite for the tile from the static memory cache.
+     * If the image has not been loaded yet, it reads the file from disk, caches it,
+     * and then returns the shared reference.
+     *
+     * @param filePath The internal resource path to the sprite image.
+     * @return The cached BufferedImage reference.
      */
     BufferedImage getTileImage(String filePath);
 
