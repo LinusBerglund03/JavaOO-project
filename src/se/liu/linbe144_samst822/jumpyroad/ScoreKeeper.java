@@ -10,12 +10,13 @@ import java.awt.*;
  */
 public class ScoreKeeper
 {
+    /** The referense screen {@code tileSize} used when delveloping */
+    private static final int REFERENCE_SCREEN_TILE_SIZE = 96;
+
     // TEXT SETTINGS
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int SCORE_TEXT_SIZE = 30;
     private static final String TEXT_FONT_NAME = "Cooper Black";
-    private static final Font TEXT_FONT = new Font(TEXT_FONT_NAME, Font.BOLD, SCORE_TEXT_SIZE);
-
 
     private GamePanel gamePanel;
     private Player player;
@@ -24,6 +25,8 @@ public class ScoreKeeper
     private int gameOverTextSize = 0;
     private int gameOverY;
 
+    private Font textFont;
+    private int textScaling = 1;
 
     /** The current calculated score. */
     private int score = 0;
@@ -39,7 +42,8 @@ public class ScoreKeeper
 	gameOverY = tileSize * GamePanel.MAX_SCREEN_ROW / 2;
 	startingRow = player.getStartingY() / tileSize;
 	currentRow = player.getWorldY() / tileSize - startingRow;
-
+	textScaling = tileSize / 96;
+	textFont = new Font(TEXT_FONT_NAME, Font.BOLD, SCORE_TEXT_SIZE * textScaling);
     }
 
     /**
@@ -63,7 +67,7 @@ public class ScoreKeeper
     public void draw(Graphics g){
 	Graphics2D g2 = (Graphics2D) g;
 
-	g.setFont(TEXT_FONT); // Optional: set font
+	g.setFont(textFont); // Optional: set font
 	g.setColor(TEXT_COLOR); // Optional: set color
 
 	g2.drawString(Integer.toString(score), (GamePanel.MAX_SCREEN_COL / 2 * gamePanel.getTileSize()), SCORE_TEXT_SIZE * 2);
