@@ -2,6 +2,7 @@ package se.liu.linbe144_samst822.jumpyroad.entities;
 
 import se.liu.linbe144_samst822.jumpyroad.Direction;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
+import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
 import javax.imageio.ImageIO;
 import java.awt.*;
@@ -102,11 +103,25 @@ public class Player extends AbstractEntity implements Movable
 		    case null, default -> System.out.println("Error: player.update.switch");
 		}
 	    }
+	    // Collision handler for tiles without collision but with events (water)
+	    TileTypes currentTile = gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY);
+	    System.out.println(currentTile);
+	    switch (currentTile){
+		case WATER: {
+		    gamePanel.gameOver("Player jumped in water!");
+		    break;
+		}
+		case null, default:{
+		    break;
+		}
+	    }
 	}
 
 	// Keeping hitbox at players location
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
+
+	//System.out.println(gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY));
 
 	// Incase a bug appears
 	if (!isJumping && ((x % tileSize != 0) || (worldY % tileSize != 0))){

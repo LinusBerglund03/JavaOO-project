@@ -20,7 +20,7 @@ public enum TileTypes
     TREE(true),
 
     /** Represents a water hazard that require floating platforms or lillypads to cross. */
-    WATER(true),
+    WATER(false),
 
     /** Represents a road surface where fast-moving vehicle hazards spawn. */
     ASPHALT(false);

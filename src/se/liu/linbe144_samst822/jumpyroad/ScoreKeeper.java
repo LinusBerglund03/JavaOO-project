@@ -68,6 +68,7 @@ public class ScoreKeeper
 
 	g2.drawString(Integer.toString(score), (GamePanel.MAX_SCREEN_COL / 2 * gamePanel.getTileSize()), SCORE_TEXT_SIZE * 2);
 	if (gamePanel.isGameOver()){
+	    g2.drawString(gamePanel.getGameOverMessage(), tileSize, gameOverY - gameOverTextSize);
 	    g2.drawString("Game Over", tileSize, gameOverY);
 	    g2.drawString("Press ESC to exit game", tileSize, gameOverY + gameOverTextSize );
 	}

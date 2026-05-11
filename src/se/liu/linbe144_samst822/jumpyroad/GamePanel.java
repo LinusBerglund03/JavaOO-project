@@ -32,6 +32,9 @@ public class GamePanel extends JPanel implements Runnable
     /** When true game is stopped and "Game Over" is drawn */
     public boolean gameOver = false;
 
+    /** Game over reason desplayed when game is over and ScoreKepper is drawn */
+    public String gameOverMessage = "";
+
     /** The current scaled size of a tile in pixels, calculated based on screen resolution. */
     private int tileSize;
 
@@ -176,14 +179,14 @@ public class GamePanel extends JPanel implements Runnable
 
 	// Check if player is to slow = Game Oveer
 	if (duckee.getWorldY() + cameraOffset > this.getHeight()){
-	    gameOver();
+	    gameOver("Player was to slow!");
 	}
     }
 
-    public void gameOver(){
+    public void gameOver(String reason){
+	this.gameOverMessage = reason;
 	this.gameOver = true;
 	this.cameraSpeed = 0;
-
     }
 
     /**
@@ -223,6 +226,10 @@ public class GamePanel extends JPanel implements Runnable
 
     public boolean isGameOver() {
 	return gameOver;
+    }
+
+    public String getGameOverMessage() {
+	return gameOverMessage;
     }
 }
 

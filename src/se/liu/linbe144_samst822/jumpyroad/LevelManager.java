@@ -74,7 +74,6 @@ public class LevelManager
 	    }
 
 	    updateViewableBoard();
-
 	}
     }
 
@@ -149,5 +148,22 @@ public class LevelManager
 	}
 
 	return true; // Player is jumping off screen
+    }
+
+    /**
+     * Returns the {@code TileType} at a given world coordinate
+     */
+    public TileTypes getTileTypeAt(int worldX, int worldY){
+	int col = worldX / tileSize;
+
+
+	final int cameraOffset = gamePanel.getCameraOffset();
+	int row = (worldY + cameraOffset) / tileSize;
+
+	// Säkerhetskontroll så vi inte går utanför arrayen
+	if (col < 0 || col >= SCREEN_COLS || row < 0 || row >= cameraOffset) {
+	    return null;
+	}
+	return viewableBoard[row + 1][col].getTileType();
     }
 }
