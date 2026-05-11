@@ -12,15 +12,18 @@ public class ScoreKeeper
 {
     // TEXT SETTINGS
     private static final Color TEXT_COLOR = Color.BLACK;
-    private static final int TEXT_SIZE = 30;
+    private static final int SCORE_TEXT_SIZE = 30;
     private static final String TEXT_FONT_NAME = "Cooper Black";
-    private static final Font TEXT_FONT = new Font(TEXT_FONT_NAME, Font.BOLD, TEXT_SIZE);
+    private static final Font TEXT_FONT = new Font(TEXT_FONT_NAME, Font.BOLD, SCORE_TEXT_SIZE);
 
 
     private GamePanel gamePanel;
     private Player player;
 
     private int tileSize;
+    private int gameOverTextSize = 0;
+    private int gameOverY;
+
 
     /** The current calculated score. */
     private int score = 0;
@@ -32,6 +35,8 @@ public class ScoreKeeper
 	this.player = player;
 
 	tileSize = gamePanel.getTileSize();
+	gameOverTextSize = tileSize;
+	gameOverY = tileSize * GamePanel.MAX_SCREEN_ROW / 2;
 	startingRow = player.getStartingY() / tileSize;
 	currentRow = player.getWorldY() / tileSize - startingRow;
 
@@ -61,6 +66,10 @@ public class ScoreKeeper
 	g.setFont(TEXT_FONT); // Optional: set font
 	g.setColor(TEXT_COLOR); // Optional: set color
 
-	g2.drawString(Integer.toString(score), (GamePanel.MAX_SCREEN_COL / 2 * gamePanel.getTileSize()), TEXT_SIZE * 2);
+	g2.drawString(Integer.toString(score), (GamePanel.MAX_SCREEN_COL / 2 * gamePanel.getTileSize()), SCORE_TEXT_SIZE * 2);
+	if (gamePanel.isGameOver()){
+	    g2.drawString("Game Over", tileSize, gameOverY);
+	    g2.drawString("Press ESC to exit game", tileSize, gameOverY + gameOverTextSize );
+	}
     }
 }

@@ -29,6 +29,9 @@ public class GamePanel extends JPanel implements Runnable
     /** The target Frames Per Second and logic updates per second. */
     public static final int FPS = 60;
 
+    /** When true game is stopped and "Game Over" is drawn */
+    public boolean gameOver = false;
+
     /** The current scaled size of a tile in pixels, calculated based on screen resolution. */
     private int tileSize;
 
@@ -50,6 +53,9 @@ public class GamePanel extends JPanel implements Runnable
     /** The primary execution thread for the game loop. */
     volatile Thread gameTread = null;
 
+    /** The player object of the game */
+    private Player duckee = null;
+
 
     /**
      * Initializes the panel settings, calculates screen scaling, and
@@ -62,7 +68,7 @@ public class GamePanel extends JPanel implements Runnable
 
 	levelManager = new LevelManager(this);
 
-	Player duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
+	duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 12);
 	entities.add(duckee);
 
@@ -131,6 +137,7 @@ public class GamePanel extends JPanel implements Runnable
      * Ensures physics and logic (update) run at a consistent speed regardless of frame rate.
      */
     @Override public void run() {
+	if (gameOver) {return;}
 	double drawInterval = (double) 1000000000 / FPS;
 	double delta = 0;
 	long lastTime = System.nanoTime();
@@ -151,6 +158,7 @@ public class GamePanel extends JPanel implements Runnable
 	}
     }
 
+
     /**
      * Updates the internal logic of the game, including camera progression,
      * level generation, entity states, and score tracking.
@@ -165,6 +173,17 @@ public class GamePanel extends JPanel implements Runnable
 	}
 
 	scoreKeeper.update();
+
+	// Check if player is to slow = Game Oveer
+	if (duckee.getWorldY() + cameraOffset > this.getHeight()){
+	    gameOver();
+	}
+    }
+
+    public void gameOver(){
+	this.gameOver = true;
+	this.cameraSpeed = 0;
+
     }
 
     /**
@@ -200,6 +219,10 @@ public class GamePanel extends JPanel implements Runnable
 
     public LevelManager getLevelManager() {
 	return levelManager;
+    }
+
+    public boolean isGameOver() {
+	return gameOver;
     }
 }
 

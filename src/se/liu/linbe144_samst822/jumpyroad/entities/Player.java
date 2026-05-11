@@ -81,6 +81,9 @@ public class Player extends AbstractEntity implements Movable
      * </p>
      */
     @Override public void update() {
+	if (gamePanel.isGameOver()){
+	    return;
+	}
 	// Movement animation
 	if (isJumping){
 	    // Check if we are close enough to snap to the target grid coordinates
