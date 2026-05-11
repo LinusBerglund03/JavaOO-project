@@ -87,7 +87,6 @@ public class GamePanel extends JPanel implements Runnable
     public void startGameTread(){
 	gameTread = new Thread(this);
 	gameTread.start();
-	System.out.println("Started thread fome GamePanel");
     }
 
     /**

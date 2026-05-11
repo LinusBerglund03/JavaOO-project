@@ -69,7 +69,8 @@ public class ScoreKeeper
 	g.setFont(textFont);
 	g.setColor(TEXT_COLOR);
 
-	g2.drawString(Integer.toString(score), (GamePanel.MAX_SCREEN_COL / 2 * gamePanel.getTileSize()), SCORE_TEXT_SIZE * 2);
+	int xOffset = tileSize / 2;
+       g2.drawString(Integer.toString(score), GamePanel.MAX_SCREEN_COL / 2 * tileSize + xOffset, SCORE_TEXT_SIZE * 2);
 	if (gamePanel.isGameOver()){
 	    g2.drawString(gamePanel.getGameOverMessage(), tileSize, gameOverY - gameOverTextSize);
 	    g2.drawString("Game Over", tileSize, gameOverY);

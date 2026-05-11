@@ -18,7 +18,7 @@ public class StartSegment extends AbstractSegment
      * Populates the starting segment with a fixed layout of grass, trees, water, and asphalt.
      */
     private void fillStartWithTiles(){
-	System.out.println(segmentLenght);
+
 	for (int row = 0; row < segmentLenght; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.GRASS;

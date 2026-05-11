@@ -103,9 +103,9 @@ public class Player extends AbstractEntity implements Movable
 		    case null, default -> System.out.println("Error: player.update.switch");
 		}
 	    }
+
 	    // Collision handler for tiles without collision but with events (water)
 	    TileTypes currentTile = gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY);
-	    System.out.println(currentTile);
 	    switch (currentTile){
 		case WATER: {
 		    gamePanel.gameOver("Player jumped in water!");
@@ -121,7 +121,6 @@ public class Player extends AbstractEntity implements Movable
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
 
-	//System.out.println(gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY));
 
 	// Incase a bug appears
 	if (!isJumping && ((x % tileSize != 0) || (worldY % tileSize != 0))){
