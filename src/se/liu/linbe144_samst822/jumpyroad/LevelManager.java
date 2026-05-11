@@ -66,7 +66,7 @@ public class LevelManager
 	pixelsScrolledSinceLastRow += gamePanel.getCameraSpeed();
 	// Camera has moved one tile (remove and generate new)
 	if (pixelsScrolledSinceLastRow >= tileSize){
-	    pixelsScrolledSinceLastRow = 0;
+	    pixelsScrolledSinceLastRow -= tileSize;
 	    buffredBoard.removeFirst();
 
 	    if (buffredBoard.size() < SCREEN_ROWS + 3){
