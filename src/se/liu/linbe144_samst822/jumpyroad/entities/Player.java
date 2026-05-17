@@ -2,11 +2,11 @@ package se.liu.linbe144_samst822.jumpyroad.entities;
 
 import se.liu.linbe144_samst822.jumpyroad.Direction;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
+import se.liu.linbe144_samst822.jumpyroad.graphics.SpriteSheet;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
-import java.io.IOException;
+import java.awt.image.BufferedImage;
 
 /**
  * Represents the player-controlled character (Duckee) in the game.
@@ -47,30 +47,9 @@ public class Player extends AbstractEntity implements Movable
 
 	this.hitbox = new Rectangle(x, y, tileSize, tileSize); // temporary untill hitbox handling is implemented
 
-	getPlayerImage();
+	loadEntitySprites();
     }
 
-    /**
-     * Loads the visual sprites (images) for all directional movement states
-     * from the project's resource folder.
-     */
-    public void getPlayerImage() {
-
-	try {
-
-	    up1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    up2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    down1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    down2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    right1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    right2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    left1 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-	    left2 = ImageIO.read(getClass().getResourceAsStream("/images/duckee/yellow/packed_animations/png_sequence/duckee_animations1.png"));
-
-	} catch(IOException e) {
-	    e.printStackTrace();
-	}
-    }
 
     /**
      * {@inheritDoc}
@@ -85,6 +64,8 @@ public class Player extends AbstractEntity implements Movable
 	if (gamePanel.isGameOver()){
 	    return;
 	}
+	updateAnimation();
+
 	// Movement animation
 	if (isJumping){
 	    // Check if we are close enough to snap to the target grid coordinates
@@ -106,20 +87,27 @@ public class Player extends AbstractEntity implements Movable
 
 	    // Collision handler for tiles without collision but with events (water)
 	    TileTypes currentTile = gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY);
+
 	    switch (currentTile){
 		case WATER: {
 		    gamePanel.gameOver("Player jumped in water!");
 		    break;
 		}
 		case null, default:{
+
 		    break;
 		}
 	    }
+	} else {
+	    playerAction = Action.IDLE;
 	}
 
 	// Keeping hitbox at players location
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
+
+	System.out.println(playerAction);
+
 
 
 	// Incase a bug appears
@@ -135,6 +123,61 @@ public class Player extends AbstractEntity implements Movable
 	    System.exit(1);
 	}
     }
+
+    @Override protected void loadEntitySprites() {
+	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16/16x16 Idle-Sheet.png", 24);
+	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16/16x16 Jump-Sheet.png", 24);
+
+
+	idleAnimations.put(Direction.DOWN, new BufferedImage[]{
+		playerIdleSheet.getSprite(0, 0), playerIdleSheet.getSprite(1, 0),
+		playerIdleSheet.getSprite(2, 0), playerIdleSheet.getSprite(3, 0),
+	});
+
+	idleAnimations.put(Direction.RIGHT, new BufferedImage[]{
+		playerIdleSheet.getSprite(0, 2), playerIdleSheet.getSprite(1, 2),
+		playerIdleSheet.getSprite(2, 2), playerIdleSheet.getSprite(3, 2),
+	});
+
+	idleAnimations.put(Direction.LEFT, new BufferedImage[]{
+		playerIdleSheet.getSprite(0, 2), playerIdleSheet.getSprite(1, 2),
+		playerIdleSheet.getSprite(2, 2), playerIdleSheet.getSprite(3, 2),
+	});
+
+	idleAnimations.put(Direction.UP, new BufferedImage[]{
+		playerIdleSheet.getSprite(0, 4), playerIdleSheet.getSprite(1, 4),
+		playerIdleSheet.getSprite(2, 4), playerIdleSheet.getSprite(3, 4),
+	});
+
+
+
+
+	jumpAnimations.put(Direction.DOWN, new BufferedImage[]{
+		playerJumpSheet.getSprite(0, 0), playerJumpSheet.getSprite(1, 0),
+		playerJumpSheet.getSprite(2, 0), playerJumpSheet.getSprite(3, 0),
+		playerJumpSheet.getSprite(4, 0)
+	});
+
+	jumpAnimations.put(Direction.RIGHT, new BufferedImage[]{
+		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
+		playerJumpSheet.getSprite(2, 2), playerJumpSheet.getSprite(3, 2),
+		playerJumpSheet.getSprite(4, 2)
+	});
+
+	jumpAnimations.put(Direction.LEFT, new BufferedImage[]{
+		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
+		playerJumpSheet.getSprite(2, 2), playerJumpSheet.getSprite(3, 2),
+		playerJumpSheet.getSprite(4, 2)
+	});
+
+	jumpAnimations.put(Direction.UP, new BufferedImage[]{
+		playerJumpSheet.getSprite(0, 4), playerJumpSheet.getSprite(1, 4),
+		playerJumpSheet.getSprite(2, 4), playerJumpSheet.getSprite(3, 4),
+		playerJumpSheet.getSprite(4, 4)
+	});
+    }
+
+
     /**
      * {@inheritDoc}
      * <p>
@@ -182,6 +225,7 @@ public class Player extends AbstractEntity implements Movable
 	    targetY = nextY;
 	    this.direction = dir;
 	    isJumping = true;
+	    playerAction = Action.JUMP;
 	}
     }
 

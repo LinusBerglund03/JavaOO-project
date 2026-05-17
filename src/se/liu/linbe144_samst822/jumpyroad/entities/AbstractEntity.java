@@ -5,6 +5,9 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.awt.*;
 import java.awt.image.BufferedImage;
+import java.util.EnumMap;
+import java.util.Map;
+
 /**
  * The base class for all physical and movable objects in the game.
  * Provides shared fields such as coordinates, dimensions, speed, and
@@ -41,15 +44,30 @@ public abstract class AbstractEntity
     /** The physical bounding box used to calculate intersections and collisions. */
     protected Rectangle hitbox = null;
 
-    // Sprite animation frames
-    protected BufferedImage up1 = null, up2 = null, down1 = null, down2 = null,
-	    right1 = null, right2 = null, left1 = null, left2 = null;
-
     /** The specific sprite frame currently being rendered to the screen. */
     protected BufferedImage currentImage = null;
 
     /** A reference to the main engine to access global state and managers. */
     protected GamePanel gamePanel;
+
+    // ANIMATIONS STORAGE
+    protected Map<Direction, BufferedImage[]> idleAnimations = new EnumMap<>(Direction.class);
+    protected Map<Direction, BufferedImage[]> jumpAnimations = new EnumMap<>(Direction.class);
+    protected Map<Direction, BufferedImage[]> walkAnimations = new EnumMap<>(Direction.class);
+
+    /** The index of the currently displayed frame in the animation array. */
+    protected int currentFrameIndex = 0;
+
+    /** Internal counter tracking the number of game loop ticks since the last frame change. */
+    protected int spriteTickCounter = 0;
+
+    /** The number of game ticks required before advancing to the next animation frame. */
+    protected int animationSpeed = 32;
+
+    /** The current action of the player */
+    protected Action playerAction = Action.IDLE;
+
+    BufferedImage[] currentAnimation = idleAnimations.get(direction);
 
     /**
      * Initializes the fundamental attributes shared by all entities.
@@ -72,6 +90,32 @@ public abstract class AbstractEntity
      */
     public abstract void update();
 
+    protected abstract void loadEntitySprites();
+
+    /**
+     * Logic to compute sprite amination frames
+     */
+    protected void updateAnimation(){
+
+	switch (playerAction) {
+	    case JUMP -> currentAnimation = jumpAnimations.get(direction);
+	    case null, default -> currentAnimation = idleAnimations.get(direction);
+	}
+
+
+	// Ensure there are frames to animate
+	if (currentAnimation== null || currentAnimation.length <= 1) {
+	    return;
+	}
+
+	spriteTickCounter++;
+	if (spriteTickCounter >= animationSpeed) {
+	    spriteTickCounter = 0;
+	    // Loop back to index 0 if we reach the end of the frame array
+	    currentFrameIndex = (currentFrameIndex + 1) % currentAnimation.length;
+	}
+    }
+
     /**
      * Renders the entity's visual representation onto the game screen.
      * Dynamically translates the entity's absolute {@code worldY} into a relative
@@ -82,24 +126,15 @@ public abstract class AbstractEntity
      */
     public void draw(Graphics g, int cameraY){
 	Graphics2D g2 = (Graphics2D) g;
-	switch(direction){
-	    case UP:
-		currentImage = up1;
-		break;
-	    case DOWN:
-		currentImage = down1;
-		break;
-	    case RIGHT:
-		currentImage = right1;
-		break;
-	    case LEFT:
-		currentImage = left1;
-		break;
-	}
-
 	screenY = worldY + cameraY;
 
-	g2.drawImage(currentImage, x, screenY, tileSize, tileSize, null);
+	BufferedImage[] frames = idleAnimations.get(direction);
+
+	if (currentAnimation != null && currentAnimation.length > 0) {
+	    // Safely fetch the current image from the array
+	    BufferedImage currentImage = currentAnimation[currentFrameIndex];
+	    g2.drawImage(currentImage, x, screenY, width, height, null);
+	}
     }
 
     /**

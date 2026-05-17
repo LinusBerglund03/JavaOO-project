@@ -72,7 +72,7 @@ public class GamePanel extends JPanel implements Runnable
 	levelManager = new LevelManager(this);
 
 	duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
-				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 12);
+				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 8);
 	entities.add(duckee);
 
 	scoreKeeper = new ScoreKeeper(this, duckee);
