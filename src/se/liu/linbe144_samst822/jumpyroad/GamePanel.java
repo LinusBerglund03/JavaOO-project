@@ -30,7 +30,9 @@ public class GamePanel extends JPanel implements Runnable
     /** The target Frames Per Second and logic updates per second. */
     public static final int FPS = 60;
 
+    /** The initial vertical scrolling speed in pixels per frame. */
     public static final int INITIAL_CAMERA_SPEED = 4;
+
     /** The game speed scaling represented sets of rows, when this many is crossed game speed increses */
     public static final int GAME_SPEED_SCALING = 25;
 
@@ -46,7 +48,7 @@ public class GamePanel extends JPanel implements Runnable
     /** The camera's vertical offset in world-space. Used to calculate relative screen positions. */
     private int cameraOffset = 0;
 
-    /** The vertical scrolling speed in pixels per frame. */
+    /** The vertical scrolling speed in pixels per frame. Calculated based on current score */
     private int cameraSpeed = INITIAL_CAMERA_SPEED;
 
     /** List of all active dynamic entities (Player, Hazards, etc.) in the game. */
@@ -65,7 +67,7 @@ public class GamePanel extends JPanel implements Runnable
     volatile Thread gameTread = null;
 
     /** The player object of the game */
-    private Player duckee = null;
+    private Player player = null;
 
 
     /**
@@ -81,13 +83,13 @@ public class GamePanel extends JPanel implements Runnable
 
 	levelManager = new LevelManager(this);
 
-	duckee = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
+	player = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 8);
-	entities.add(duckee);
+	entities.add(player);
 
-	scoreKeeper = new ScoreKeeper(this, duckee);
+	scoreKeeper = new ScoreKeeper(this, player);
 
-	KeyHandler keyHandler = new KeyHandler(this, duckee);
+	KeyHandler keyHandler = new KeyHandler(this, player);
     }
 
 
@@ -188,11 +190,30 @@ public class GamePanel extends JPanel implements Runnable
 
 	scoreKeeper.update();
 
-	cameraSpeed = scoreKeeper.getScore() / 10 + INITIAL_CAMERA_SPEED;
+	cameraSpeed = gameOver ? 0 : scoreKeeper.getScore() / GAME_SPEED_SCALING + INITIAL_CAMERA_SPEED;
 
 	// Check if player is to slow = Game Oveer
-	if (duckee.getWorldY() + cameraOffset > this.getHeight()){
+	if (player.getWorldY() + cameraOffset > this.getHeight()){
 	    gameOver("Player was to slow!");
+	}
+
+	checkCollisions();
+    }
+
+    private void checkCollisions(){
+	Rectangle playerHitbox = player.getHitbox();
+	System.out.println("playerHitbox = " + playerHitbox.y);
+	System.out.println("player.getWorldY() = " + player.getWorldY());
+
+	for (AbstractEntity entity : hazardManager.getHazards()){
+	    System.out.println("playerHitbox = " + playerHitbox.y);
+	    System.out.println("entity = " + entity.getHitbox().y);
+	    if(playerHitbox.intersects(entity.getHitbox())){
+		System.out.println(entity.getClass());
+		System.out.println("!!!!!!!!!!!!!!!!");
+		gameOver("You got run over!");
+		return;
+	    }
 	}
     }
 

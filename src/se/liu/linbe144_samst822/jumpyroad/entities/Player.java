@@ -42,10 +42,8 @@ public class Player extends AbstractEntity implements Movable
 
 
     public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
-	super(gamePanel, x, y, width, height, speed);
+	super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height));
 	startingY = y;
-
-	this.hitbox = new Rectangle(x, y, tileSize, tileSize); // temporary untill hitbox handling is implemented
 
 	loadEntitySprites();
     }

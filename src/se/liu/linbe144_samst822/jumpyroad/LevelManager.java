@@ -108,14 +108,15 @@ public class LevelManager
 	if (rowType == TileTypes.ASPHALT){
 	    if (random.nextInt(100) < 70){
 		boolean startLeft = random.nextBoolean();
-		int startX = startLeft ? -tileSize : gamePanel.getWidth() + tileSize;
+		int xDisplacement = random.nextInt(0,tileSize * 2);
+		int startX = startLeft ? -tileSize  + xDisplacement: gamePanel.getWidth() + tileSize - xDisplacement;
 		Direction dir = startLeft ? Direction.RIGHT : Direction.LEFT;
 
 		System.out.println(startX);
 		System.out.println(dir);
 		int speed = random.nextInt(3, 7);
 
-		gamePanel.getHazardManager().spawnCar(startX, nextRowY + gamePanel.getCameraOffset(), speed, dir);
+		gamePanel.getHazardManager().spawnCar(startX, nextRowY, speed, dir);
 	    }
 	}
 

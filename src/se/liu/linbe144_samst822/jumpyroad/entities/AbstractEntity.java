@@ -73,7 +73,7 @@ public abstract class AbstractEntity
      * Initializes the fundamental attributes shared by all entities.
      * The provided Y-coordinate represents the absolute world coordinate.
      */
-    protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height, final int speed) {
+    protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height, final int speed, Rectangle hitbox) {
 	this.x = x;
 	this.worldY = worldY;
 	this.width = width;
@@ -81,6 +81,7 @@ public abstract class AbstractEntity
 	this.speed = speed;
 	this.direction = Direction.RIGHT;
 	this.gamePanel = gamePanel;
+	this.hitbox = hitbox;
 	tileSize = gamePanel.getTileSize();
     }
 
@@ -184,5 +185,9 @@ public abstract class AbstractEntity
 
     public void setDirection(final Direction direction) {
 	this.direction = direction;
+    }
+
+    public Rectangle getHitbox() {
+	return hitbox;
     }
 }

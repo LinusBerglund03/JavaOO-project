@@ -78,5 +78,7 @@ public class HazardManager
 	hazards.add(car);
     }
 
-
+    public List<AbstractHazard> getHazards() {
+	return hazards;
+    }
 }

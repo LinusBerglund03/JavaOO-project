@@ -25,10 +25,16 @@ public class Car extends AbstractHazard
 	super(gamePanel, x, y, width, height, speed, collision);
     }
 
+    @Override protected void loadEntitySprites() {
+	// Empty for now
+    }
+
     @Override public void draw(final Graphics g, final int cameraY) {
 	Graphics2D g2 = (Graphics2D) g;
 
+
+	screenY = worldY + cameraY;
 	g2.setColor(Color.RED);
-	g2.fillRect(x, worldY, width, height);
+	g2.fillRect(x, screenY, width, height);
     }
 }
