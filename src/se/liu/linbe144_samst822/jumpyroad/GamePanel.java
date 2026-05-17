@@ -30,6 +30,10 @@ public class GamePanel extends JPanel implements Runnable
     /** The target Frames Per Second and logic updates per second. */
     public static final int FPS = 60;
 
+    public static final int INITIAL_CAMERA_SPEED = 4;
+    /** The game speed scaling represented sets of rows, when this many is crossed game speed increses */
+    public static final int GAME_SPEED_SCALING = 25;
+
     /** When true game is stopped and "Game Over" is drawn */
     public boolean gameOver = false;
 
@@ -43,7 +47,7 @@ public class GamePanel extends JPanel implements Runnable
     private int cameraOffset = 0;
 
     /** The vertical scrolling speed in pixels per frame. */
-    private int cameraSpeed = 3;
+    private int cameraSpeed = INITIAL_CAMERA_SPEED;
 
     /** List of all active dynamic entities (Player, Hazards, etc.) in the game. */
     private List<AbstractEntity> entities = new ArrayList<>();
@@ -183,6 +187,8 @@ public class GamePanel extends JPanel implements Runnable
 	}
 
 	scoreKeeper.update();
+
+	cameraSpeed = scoreKeeper.getScore() / 10 + INITIAL_CAMERA_SPEED;
 
 	// Check if player is to slow = Game Oveer
 	if (duckee.getWorldY() + cameraOffset > this.getHeight()){

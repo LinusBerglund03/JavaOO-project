@@ -66,6 +66,9 @@ public class Player extends AbstractEntity implements Movable
 	}
 	updateAnimation();
 
+	speed = (int) Math.pow(gamePanel.getCameraSpeed(), 1.3);
+	System.out.println(speed);
+
 	// Movement animation
 	if (isJumping){
 	    // Check if we are close enough to snap to the target grid coordinates

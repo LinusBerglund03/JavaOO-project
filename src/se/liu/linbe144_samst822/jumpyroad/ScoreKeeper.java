@@ -70,11 +70,15 @@ public class ScoreKeeper
 	g.setColor(TEXT_COLOR);
 
 	int xOffset = tileSize / 2;
-       g2.drawString(Integer.toString(score), GamePanel.MAX_SCREEN_COL / 2 * tileSize + xOffset, SCORE_TEXT_SIZE * 2);
+        g2.drawString(Integer.toString(score), GamePanel.MAX_SCREEN_COL / 2 * tileSize + xOffset, SCORE_TEXT_SIZE * 2);
 	if (gamePanel.isGameOver()){
 	    g2.drawString(gamePanel.getGameOverMessage(), tileSize, gameOverY - gameOverTextSize);
 	    g2.drawString("Game Over", tileSize, gameOverY);
 	    g2.drawString("Press ESC to exit game", tileSize, gameOverY + gameOverTextSize );
 	}
+    }
+
+    public int getScore() {
+	return score;
     }
 }

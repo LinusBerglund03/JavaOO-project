@@ -18,6 +18,7 @@ public abstract class AbstractHazard extends AbstractEntity
     protected AbstractHazard(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed, final boolean collision) {
         super(gamePanel, x, y, width, height, speed);
         this.collision = collision;
+        this.hitbox = new Rectangle(x, y, width, height);
     }
 
     /**
@@ -35,6 +36,8 @@ public abstract class AbstractHazard extends AbstractEntity
 	}
 
         this.worldY += gamePanel.getCameraSpeed();
+        hitbox.x = x;
+        hitbox.y = worldY;
     }
 
     @Override public void draw(final Graphics g, final int cameraY) {
