@@ -92,6 +92,8 @@ public class LevelManager
     public AbstractTile[] blueprintRowToBoard(TileTypes[] rowLayout){
 	AbstractTile[] row = new AbstractTile[SCREEN_COLS];
 
+	TileTypes rowType = rowLayout[0];
+
 	for (int tile = 0; tile < SCREEN_COLS; tile++) {
 	    switch (rowLayout[tile]){
 		case GRASS -> row[tile] = new Grass(gamePanel, tile * tileSize, nextRowY);
@@ -101,6 +103,22 @@ public class LevelManager
 		case null, default -> System.out.println("default/null"); // Placeholder
 	    }
 	}
+
+	// Spawn cars
+	if (rowType == TileTypes.ASPHALT){
+	    if (random.nextInt(100) < 70){
+		boolean startLeft = random.nextBoolean();
+		int startX = startLeft ? -tileSize : gamePanel.getWidth() + tileSize;
+		Direction dir = startLeft ? Direction.RIGHT : Direction.LEFT;
+
+		System.out.println(startX);
+		System.out.println(dir);
+		int speed = random.nextInt(3, 7);
+
+		gamePanel.getHazardManager().spawnCar(startX, nextRowY + gamePanel.getCameraOffset(), speed, dir);
+	    }
+	}
+
 	nextRowY -= tileSize;
 	return row;
     }

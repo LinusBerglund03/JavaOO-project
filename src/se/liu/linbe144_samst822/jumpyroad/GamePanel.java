@@ -1,6 +1,7 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
+import se.liu.linbe144_samst822.jumpyroad.entities.HazardManager;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
 
 import javax.swing.JPanel;
@@ -53,6 +54,9 @@ public class GamePanel extends JPanel implements Runnable
     /** The controller responsible for world generation and spatial logic. */
     private LevelManager levelManager;
 
+    /** The controller responsible for dynamic entities and dangers on the map */
+    private HazardManager hazardManager;
+
     /** The primary execution thread for the game loop. */
     volatile Thread gameTread = null;
 
@@ -68,6 +72,8 @@ public class GamePanel extends JPanel implements Runnable
 	calculateScreenSettings();
 	//this.setBackground(Color.pink);
 	this.setDoubleBuffered(true); // To increse preformance
+
+	hazardManager = new HazardManager(this);
 
 	levelManager = new LevelManager(this);
 
@@ -170,6 +176,8 @@ public class GamePanel extends JPanel implements Runnable
 
 	levelManager.update();
 
+	hazardManager.update();
+
 	for (AbstractEntity entity : entities){
 	    entity.update();
 	}
@@ -201,6 +209,8 @@ public class GamePanel extends JPanel implements Runnable
 
 	levelManager.draw(g2, cameraOffset);
 
+	hazardManager.draw(g2, cameraOffset);
+
 	for (AbstractEntity entity : entities){
 	    entity.draw(g2, cameraOffset);
 	}
@@ -221,6 +231,10 @@ public class GamePanel extends JPanel implements Runnable
 
     public LevelManager getLevelManager() {
 	return levelManager;
+    }
+
+    public HazardManager getHazardManager() {
+	return hazardManager;
     }
 
     public boolean isGameOver() {

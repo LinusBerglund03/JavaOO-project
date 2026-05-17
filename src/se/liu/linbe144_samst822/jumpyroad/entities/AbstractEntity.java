@@ -62,7 +62,7 @@ public abstract class AbstractEntity
     protected int spriteTickCounter = 0;
 
     /** The number of game ticks required before advancing to the next animation frame. */
-    protected int animationSpeed = 32;
+    protected int animationSpeed = 16;
 
     /** The current action of the player */
     protected Action playerAction = Action.IDLE;
@@ -116,6 +116,24 @@ public abstract class AbstractEntity
 	}
     }
 
+    protected void setPlayerAction(Action newAction) {
+	if (this.playerAction != newAction) {
+	    this.playerAction = newAction;
+	    this.currentFrameIndex = 0;
+	    this.spriteTickCounter = 0;
+
+	    if (newAction == Action.JUMP) {
+		currentAnimation = jumpAnimations.get(direction);
+		this.animationSpeed = 6;
+	    } else {
+		currentAnimation = idleAnimations.get(direction);
+		this.animationSpeed = 16;
+	    }
+	}
+    }
+
+
+
     /**
      * Renders the entity's visual representation onto the game screen.
      * Dynamically translates the entity's absolute {@code worldY} into a relative
@@ -128,13 +146,18 @@ public abstract class AbstractEntity
 	Graphics2D g2 = (Graphics2D) g;
 	screenY = worldY + cameraY;
 
-	BufferedImage[] frames = idleAnimations.get(direction);
+	g2.setColor(Color.BLACK);
+
+	int rowOffset = tileSize / 8; // To make entities stand in a row and not "between"
+
+	g2.fillOval(x + tileSize / 4, screenY + height - 6 - rowOffset, width / 2, 16);
 
 	if (currentAnimation != null && currentAnimation.length > 0) {
-	    // Safely fetch the current image from the array
 	    BufferedImage currentImage = currentAnimation[currentFrameIndex];
-	    g2.drawImage(currentImage, x, screenY, width, height, null);
+	    g2.drawImage(currentImage, x, screenY - rowOffset, width, height, null);
 	}
+
+
     }
 
     /**
@@ -146,6 +169,10 @@ public abstract class AbstractEntity
 	return x;
     }
 
+    public void setX(final int x) {
+	this.x = x;
+    }
+
     /**
      * Retrieves the current Y-coordinate of the entity.
      *
@@ -153,5 +180,9 @@ public abstract class AbstractEntity
      */
     public int getWorldY() {
 	return worldY;
+    }
+
+    public void setDirection(final Direction direction) {
+	this.direction = direction;
     }
 }

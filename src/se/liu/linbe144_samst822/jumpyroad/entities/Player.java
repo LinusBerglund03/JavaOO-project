@@ -99,14 +99,13 @@ public class Player extends AbstractEntity implements Movable
 		}
 	    }
 	} else {
-	    playerAction = Action.IDLE;
+	    setPlayerAction(Action.IDLE);
 	}
 
 	// Keeping hitbox at players location
 	hitbox.x = this.x;
 	hitbox.y = this.worldY;
 
-	System.out.println(playerAction);
 
 
 
@@ -135,8 +134,8 @@ public class Player extends AbstractEntity implements Movable
 	});
 
 	idleAnimations.put(Direction.RIGHT, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 2), playerIdleSheet.getSprite(1, 2),
-		playerIdleSheet.getSprite(2, 2), playerIdleSheet.getSprite(3, 2),
+		playerIdleSheet.getSprite(0, 1), playerIdleSheet.getSprite(1, 1),
+		playerIdleSheet.getSprite(2, 1), playerIdleSheet.getSprite(3, 1),
 	});
 
 	idleAnimations.put(Direction.LEFT, new BufferedImage[]{
@@ -145,8 +144,8 @@ public class Player extends AbstractEntity implements Movable
 	});
 
 	idleAnimations.put(Direction.UP, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 4), playerIdleSheet.getSprite(1, 4),
-		playerIdleSheet.getSprite(2, 4), playerIdleSheet.getSprite(3, 4),
+		playerIdleSheet.getSprite(0, 3), playerIdleSheet.getSprite(1, 3),
+		playerIdleSheet.getSprite(2, 3), playerIdleSheet.getSprite(3, 3),
 	});
 
 
@@ -154,26 +153,22 @@ public class Player extends AbstractEntity implements Movable
 
 	jumpAnimations.put(Direction.DOWN, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 0), playerJumpSheet.getSprite(1, 0),
-		playerJumpSheet.getSprite(2, 0), playerJumpSheet.getSprite(3, 0),
-		playerJumpSheet.getSprite(4, 0)
+		playerJumpSheet.getSprite(2, 0)
 	});
 
 	jumpAnimations.put(Direction.RIGHT, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
-		playerJumpSheet.getSprite(2, 2), playerJumpSheet.getSprite(3, 2),
-		playerJumpSheet.getSprite(4, 2)
+		playerJumpSheet.getSprite(0, 1), playerJumpSheet.getSprite(1, 1),
+		playerJumpSheet.getSprite(2, 1)
 	});
 
 	jumpAnimations.put(Direction.LEFT, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
-		playerJumpSheet.getSprite(2, 2), playerJumpSheet.getSprite(3, 2),
-		playerJumpSheet.getSprite(4, 2)
+		playerJumpSheet.getSprite(2, 2)
 	});
 
 	jumpAnimations.put(Direction.UP, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 4), playerJumpSheet.getSprite(1, 4),
-		playerJumpSheet.getSprite(2, 4), playerJumpSheet.getSprite(3, 4),
-		playerJumpSheet.getSprite(4, 4)
+		playerJumpSheet.getSprite(0, 3), playerJumpSheet.getSprite(1, 3),
+		playerJumpSheet.getSprite(2, 3)
 	});
     }
 
@@ -225,7 +220,7 @@ public class Player extends AbstractEntity implements Movable
 	    targetY = nextY;
 	    this.direction = dir;
 	    isJumping = true;
-	    playerAction = Action.JUMP;
+	    setPlayerAction(Action.JUMP);
 	}
     }
 

@@ -40,7 +40,7 @@ public class StartSegment extends AbstractSegment
 
 	for (int row = segmentLenght-2; row < segmentLenght; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
-		segment[row][col] = TileTypes.ASPHALT;
+		segment[row][col] = TileTypes.TREE;
 	    }
 	}
     }
