@@ -41,7 +41,7 @@ public class LevelManager
 
     private int tileSize;
 
-    private static Random random = new Random();
+    private static final Random RANDOM = new Random();
 
     private SegmentGenerator segmentGenerator;
 
@@ -71,7 +71,8 @@ public class LevelManager
 	    bufferedBoard.removeFirst();
 
 	    // Generate new segment if segment is almost over
-	    if (bufferedBoard.size() < SCREEN_ROWS + 3){
+	    final int rowsBuffer = 3;
+	    if (bufferedBoard.size() < SCREEN_ROWS + rowsBuffer){
 		addSegmentLayoutToBuffer(segmentGenerator.generateSegmentLayout().getSegment());
 	    }
 
@@ -109,15 +110,16 @@ public class LevelManager
 
 	// Spawn cars
 	if (rowType == TileTypes.ASPHALT){
-	    if (random.nextInt(100) < 70){
-		boolean startLeft = random.nextBoolean();
-		int xDisplacement = random.nextInt(0,tileSize * 2);
+	    final int procentChance = 70;
+	    if (RANDOM.nextInt(100) < procentChance){
+		boolean startLeft = RANDOM.nextBoolean();
+		int xDisplacement = RANDOM.nextInt(0, tileSize * 2);
 		int startX = startLeft ? -tileSize  + xDisplacement: gamePanel.getWidth() + tileSize - xDisplacement;
 		Direction dir = startLeft ? Direction.RIGHT : Direction.LEFT;
 
-		System.out.println(startX);
-		System.out.println(dir);
-		int speed = random.nextInt(3, 7);
+		final int minSpeed = 3;
+		final int maxSpeed = 7;
+		int speed = RANDOM.nextInt(minSpeed, maxSpeed);
 
 		gamePanel.getHazardManager().spawnCar(startX, nextRowY, speed, dir);
 	    }

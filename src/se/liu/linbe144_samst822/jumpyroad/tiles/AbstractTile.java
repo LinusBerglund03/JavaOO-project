@@ -26,7 +26,7 @@ public abstract class AbstractTile implements Tile
      * A shared, static memory cache storing loaded tile sprites.
      * To reduse redundant disk reads by loading each image once.
      */
-    private static final Map<String, BufferedImage> IMAGE_CACHE = new HashMap<>();
+    private static Map<String, BufferedImage> imageCache = new HashMap<>();
 
     /** The absolute X-coordinate of the tile in the game world, measured in pixels. */
     protected int x;
@@ -86,8 +86,8 @@ public abstract class AbstractTile implements Tile
      */
     @Override public BufferedImage getTileImage(String filePath) {
 	// If not first creation of this tile, read from cache
-	if (IMAGE_CACHE.containsKey(filePath)) {
-	    return IMAGE_CACHE.get(filePath);
+	if (imageCache.containsKey(filePath)) {
+	    return imageCache.get(filePath);
 	}
 
 	// Else read from disk and save it in cache using try-with-resources
@@ -104,7 +104,7 @@ public abstract class AbstractTile implements Tile
 		throw new IllegalArgumentException("Tile resource is not a valid image format: " + filePath);
 	    }
 
-	    IMAGE_CACHE.put(filePath, image);
+	    imageCache.put(filePath, image);
 	    return image;
 
 	} catch(IOException e) {
