@@ -1,6 +1,5 @@
 package se.liu.linbe144_samst822.jumpyroad.segments;
 
-import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
 /**
@@ -9,8 +8,8 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
  */
 public class Road extends AbstractSegment
 {
-    public Road(final GamePanel gamePanel) {
-	super(SegmentTypes.FORREST);
+    public Road() {
+	super(SegmentTypes.FOREST);
 	generateSegment();
     }
 

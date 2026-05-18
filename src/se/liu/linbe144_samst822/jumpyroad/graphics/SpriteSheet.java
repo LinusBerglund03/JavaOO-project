@@ -5,18 +5,29 @@ import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
 
+/**
+ * Loads a master sprite sheet image from disk and provides methods
+ * to extract individual frames or tiles as sub-images, with optional mirroring.
+ * <p>
+ * Ensures memory efficiency by allowing standard sub-images to share the internal
+ * pixel array of the master sheet whenever possible.
+ * </p>
+ */
 public class SpriteSheet
 {
     /** The complete uncropped sprite sheet image loaded into memory. */
-    private BufferedImage sheet = null;
+    private BufferedImage sheet;
 
     /** The uniform width and height of a single grid cell on the sheet in pixels. */
     private final int spriteSize;
 
     /**
-     * Loads the master sprite sheet from the resource folder.
-     * @param filePath   Resource path to the sprite sheet image.
-     * @param spriteSize Native pixel size of each grid frame (e.g., 32).
+     * Loads and validates the master sprite sheet from the resource folder.
+     * Uses a fail-fast approach to immediately crash and report missing or corrupted textures.
+     *
+     * @param filePath   The internal resource path to the sprite sheet image (e.g., "/images/sheet.png").
+     * @param spriteSize The native pixel size of each square grid frame on the sheet.
+     * @throws IllegalArgumentException if the file is missing, cannot be read, or is not a valid image format.
      */
     public SpriteSheet(final String filePath, final int spriteSize) {
 	this.spriteSize = spriteSize;
@@ -41,14 +52,15 @@ public class SpriteSheet
     }
 
     /**
-     * Crops and extracts a specific sub-image from the loaded sheet using grid coordinates.
+     * Extracts a specific sub-image frame without any mirroring.
      * <p>
-     * Note: Sub-images share the same internal pixel array as the master sheet,
-     * making this operation highly memory efficient.
+     * Note: This operation is highly memory-efficient as it creates a sub-image
+     * reference pointing to the original master sheet's pixel buffer.
      * </p>
-     * @param col The zero-indexed column of the target sprite.
-     * @param row The zero-indexed row of the target sprite.
-     * @return A BufferedImage reference to the specific frame.
+     *
+     * @param col The zero-indexed column of the target sprite frame.
+     * @param row The zero-indexed row of the target sprite frame.
+     * @return A standard, unflipped BufferedImage reference to the requested frame.
      */
     public BufferedImage getSprite(int col, int row){
 	int x = col * spriteSize;

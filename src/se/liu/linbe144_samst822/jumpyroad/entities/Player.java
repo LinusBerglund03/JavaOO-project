@@ -17,7 +17,7 @@ import java.awt.image.BufferedImage;
  * intentions against the physical world geometry before executing a jump.
  * </p>
  */
-public class Player extends AbstractEntity implements Movable
+public class Player extends AbstractEntity
 {
     /*
     Should be able to move in all directions
@@ -30,12 +30,6 @@ public class Player extends AbstractEntity implements Movable
 
     /** The exact world coordinates the player is attempting to reach during a jump. */
     private int targetX, targetY;
-
-    /** An internal tick counter used to regulate how fast sprite animation frames swap. */
-    private int spriteCounter = 0;
-
-    /** Tracks the furthest absolute row the player has reached, used to calculate the score. */
-    private int highestRow = 0;
 
     /** The absolute world-Y coordinate where the player originally spawned, acting as the score baseline. */
     private int startingY;
@@ -151,22 +145,22 @@ public class Player extends AbstractEntity implements Movable
 
 
 
-	jumpAnimations.put(Direction.DOWN, new BufferedImage[]{
+	moveAnimations.put(Direction.DOWN, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 0), playerJumpSheet.getSprite(1, 0),
 		playerJumpSheet.getSprite(2, 0)
 	});
 
-	jumpAnimations.put(Direction.RIGHT, new BufferedImage[]{
+	moveAnimations.put(Direction.RIGHT, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 1), playerJumpSheet.getSprite(1, 1),
 		playerJumpSheet.getSprite(2, 1)
 	});
 
-	jumpAnimations.put(Direction.LEFT, new BufferedImage[]{
+	moveAnimations.put(Direction.LEFT, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
 		playerJumpSheet.getSprite(2, 2)
 	});
 
-	jumpAnimations.put(Direction.UP, new BufferedImage[]{
+	moveAnimations.put(Direction.UP, new BufferedImage[]{
 		playerJumpSheet.getSprite(0, 3), playerJumpSheet.getSprite(1, 3),
 		playerJumpSheet.getSprite(2, 3)
 	});
@@ -184,7 +178,7 @@ public class Player extends AbstractEntity implements Movable
      *
      * @param dir The Direction the player intends to jump.
      */
-    @Override public void move(final Direction dir) {
+    public void move(final Direction dir) {
 	// Initiate movment and start the jump to that tile,
 	// calls update to smoothly move it there
 	if (isJumping) {return;}
@@ -220,7 +214,7 @@ public class Player extends AbstractEntity implements Movable
 	    targetY = nextY;
 	    this.direction = dir;
 	    isJumping = true;
-	    setPlayerAction(Action.JUMP);
+	    setPlayerAction(Action.MOVE);
 	}
     }
 

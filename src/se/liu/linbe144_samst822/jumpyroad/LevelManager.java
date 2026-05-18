@@ -45,11 +45,11 @@ public class LevelManager
 
     private SegmentGenerator segmentGenerator;
 
-    public LevelManager(final GamePanel gamePanel) {
+    public LevelManager(final GamePanel gamePanel, final Random random) {
 	this.gamePanel = gamePanel;
 	board = new Board();
 	tileSize = gamePanel.getTileSize();
-	segmentGenerator = new SegmentGenerator(gamePanel);
+	segmentGenerator = new SegmentGenerator(gamePanel, random);
 	nextRowY = SCREEN_ROWS * tileSize; // Bottom of screen
 
 	// Load start screen
@@ -110,11 +110,13 @@ public class LevelManager
 
 	// Spawn cars
 	if (rowType == TileTypes.ASPHALT){
-	    final int procentChance = 70;
-	    if (RANDOM.nextInt(100) < procentChance){
+	    final int percentChance = 70;
+	    if (RANDOM.nextInt(100) < percentChance){
 		boolean startLeft = RANDOM.nextBoolean();
+
 		int xDisplacement = RANDOM.nextInt(0, tileSize * 2);
 		int startX = startLeft ? -tileSize  + xDisplacement: gamePanel.getWidth() + tileSize - xDisplacement;
+
 		Direction dir = startLeft ? Direction.RIGHT : Direction.LEFT;
 
 		final int minSpeed = 3;

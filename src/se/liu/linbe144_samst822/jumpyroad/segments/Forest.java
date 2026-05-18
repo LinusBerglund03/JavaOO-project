@@ -7,12 +7,12 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
  * Generates a dense forest biome blueprint.
  * Fills the segment with trees but ensures a safe grass path through the center.
  */
-public class Forrest extends AbstractSegment
+public class Forest extends AbstractSegment
 {
 
 
-    public Forrest(GamePanel gamePanel) {
-	super(SegmentTypes.FORREST);
+    public Forest(GamePanel gamePanel) {
+	super(SegmentTypes.FOREST);
 	generateSegment();
     }
 

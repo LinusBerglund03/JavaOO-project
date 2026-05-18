@@ -42,15 +42,15 @@ public abstract class AbstractEntity
     protected Direction direction;
 
     /** The physical bounding box used to calculate intersections and collisions. */
-    protected Rectangle hitbox = null;
+    protected Rectangle hitbox;
 
     /** A reference to the main engine to access global state and managers. */
     protected GamePanel gamePanel;
 
     // ANIMATIONS STORAGE
+    
     protected Map<Direction, BufferedImage[]> idleAnimations = new EnumMap<>(Direction.class);
-    protected Map<Direction, BufferedImage[]> jumpAnimations = new EnumMap<>(Direction.class);
-    protected Map<Direction, BufferedImage[]> walkAnimations = new EnumMap<>(Direction.class);
+    protected Map<Direction, BufferedImage[]> moveAnimations = new EnumMap<>(Direction.class);
 
     /** The index of the currently displayed frame in the animation array. */
     protected int currentFrameIndex;
@@ -59,12 +59,12 @@ public abstract class AbstractEntity
     protected int spriteTickCounter;
 
     /** The number of game ticks required before advancing to the next animation frame. */
-    protected int animationSpeed = 16;
+    protected int animationSpeed;
 
     /** The current action of the player */
     protected Action playerAction = Action.IDLE;
 
-    BufferedImage[] currentAnimation = idleAnimations.get(direction);
+    protected BufferedImage[] currentAnimation = idleAnimations.get(direction);
 
     /**
      * Initializes the fundamental attributes shared by all entities.
@@ -80,6 +80,7 @@ public abstract class AbstractEntity
 	this.direction = direction;
 	this.gamePanel = gamePanel;
 	this.hitbox = hitbox;
+	this.animationSpeed = GamePanel.FPS / 4;
 	tileSize = gamePanel.getTileSize();
     }
 
@@ -95,7 +96,7 @@ public abstract class AbstractEntity
     protected void updateAnimation(){
 
 	switch (playerAction) {
-	    case JUMP -> currentAnimation = jumpAnimations.get(direction);
+	    case MOVE -> currentAnimation = moveAnimations.get(direction);
 	    case null, default -> currentAnimation = idleAnimations.get(direction);
 	}
 
@@ -123,14 +124,14 @@ public abstract class AbstractEntity
 
 	// Set correct animation and animation settings
 	switch (newAction){
-	    case JUMP: {
-		currentAnimation = jumpAnimations.get(direction);
-		this.animationSpeed = 6;
+	    case MOVE: {
+		currentAnimation = moveAnimations.get(direction);
+		this.animationSpeed = GamePanel.FPS / 8;
 		break;
 	    }
 	    case null, default:{
 		currentAnimation = idleAnimations.get(direction);
-		this.animationSpeed = 16;
+		this.animationSpeed = GamePanel.FPS / 4;
 	    }
 	}
     }

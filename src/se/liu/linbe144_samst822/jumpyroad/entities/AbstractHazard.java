@@ -14,12 +14,9 @@ import java.awt.*;
 public abstract class AbstractHazard extends AbstractEntity
 {
 
-    private boolean collision;
-
     protected AbstractHazard(GamePanel gamePanel, final int x, final int y, final int width,
                              final int height, final int speed, final boolean collision, Direction direction) {
         super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height), direction);
-        this.collision = collision;
     }
 
     /**
@@ -47,10 +44,4 @@ public abstract class AbstractHazard extends AbstractEntity
 
         g2.fillRect(x, screenY, width, height);
     }
-
-    public boolean isCollision() {
-        return collision;
-    }
-
-
 }
