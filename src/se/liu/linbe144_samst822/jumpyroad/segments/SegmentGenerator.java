@@ -13,22 +13,23 @@ import java.util.Random;
  * */
 public class SegmentGenerator
 {
-    private Random random = new Random();
+    private Random random = null;
     private AbstractSegment segment = null;
     private GamePanel gamePanel;
 
-    public SegmentGenerator(GamePanel gamePanel) {
+    public SegmentGenerator(GamePanel gamePanel, final Random random) {
 	this.gamePanel = gamePanel;
+	this.random = random;
     }
 
     /** Generates a random segment */
     public AbstractSegment generateSegmentLayout(){
 	int randomIndex = random.nextInt(1, SegmentTypes.values().length);
 	switch (SegmentTypes.values()[randomIndex]){
-	    case START -> segment = new StartSegment(gamePanel);
-	    case FORREST -> segment = new Forrest(gamePanel);
-	    case RIVER -> segment = new River(gamePanel);
-	    case ROAD -> segment = new Road(gamePanel);
+	    case START -> segment = new StartSegment();
+	    case FOREST -> segment = new Forest(gamePanel);
+	    case RIVER -> segment = new River();
+	    case ROAD -> segment = new Road();
 	    case null, default -> {
 		System.out.println("Error generate segment layout switch");
 		System.exit(2);
@@ -38,6 +39,6 @@ public class SegmentGenerator
     }
 
     public StartSegment generateStartSegment(){
-	return new StartSegment(gamePanel);
+	return new StartSegment();
     }
 }

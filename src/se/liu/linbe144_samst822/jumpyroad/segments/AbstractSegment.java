@@ -30,7 +30,7 @@ public abstract class AbstractSegment
     protected int segmentWidth = GamePanel.MAX_SCREEN_COL;
 
     /** The logical layout of the segment represented as a 2D array of tile types. */
-    protected TileTypes[][] segment = null;
+    protected TileTypes[][] segment;
 
     /**
      * Initializes the segment's constraints and randomizes its length.
@@ -39,8 +39,8 @@ public abstract class AbstractSegment
      */
     protected AbstractSegment(SegmentTypes segmentType) {
 
-	this.minLength = segmentType.minLength;
-	this.maxLength = segmentType.maxLenth;
+	this.minLength = segmentType.getMinLength();
+	this.maxLength = segmentType.getMaxLength();
 
 	final Random rnd = new Random();
 

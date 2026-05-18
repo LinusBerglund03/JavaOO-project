@@ -14,6 +14,7 @@ public class ScoreKeeper
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int SCORE_TEXT_SIZE = 30;
     private static final String TEXT_FONT_NAME = "Cooper Black";
+    public static final int REFERENCE_DISPLAY_TILE_SIZE = 96;
 
     private GamePanel gamePanel;
     private Player player;
@@ -38,7 +39,7 @@ public class ScoreKeeper
 	gameOverY = tileSize * GamePanel.MAX_SCREEN_ROW / 2;
 	startingRow = player.getStartingY() / tileSize;
 	currentRow = player.getWorldY() / tileSize - startingRow;
-	final float textScaling = (float) tileSize / 96;
+	final float textScaling = (float) tileSize / REFERENCE_DISPLAY_TILE_SIZE;
 	textFont = new Font(TEXT_FONT_NAME, Font.BOLD, (int) (SCORE_TEXT_SIZE * textScaling));
     }
 

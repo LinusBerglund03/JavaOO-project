@@ -8,6 +8,7 @@ import javax.swing.JPanel;
 import java.awt.*;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Random;
 
 /**
  * The central engine and primary display component of the game.
@@ -64,10 +65,12 @@ public class GamePanel extends JPanel implements Runnable
     private HazardManager hazardManager;
 
     /** The primary execution thread for the game loop. */
-    volatile Thread gameTread = null;
+    private volatile Thread gameTread = null;
 
     /** The player object of the game */
     private Player player = null;
+
+    private final static Random RANDOM = new Random();
 
 
     /**
@@ -81,7 +84,7 @@ public class GamePanel extends JPanel implements Runnable
 
 	hazardManager = new HazardManager(this);
 
-	levelManager = new LevelManager(this);
+	levelManager = new LevelManager(this, RANDOM);
 
 	player = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 8);
@@ -89,7 +92,8 @@ public class GamePanel extends JPanel implements Runnable
 
 	scoreKeeper = new ScoreKeeper(this, player);
 
-	KeyHandler keyHandler = new KeyHandler(this, player);
+	KeyHandler keyHandler = new KeyHandler(player);
+	keyHandler.setUpKeyBindings(this);
     }
 
 
@@ -152,7 +156,8 @@ public class GamePanel extends JPanel implements Runnable
      */
     @Override public void run() {
 	if (gameOver) {return;}
-	double drawInterval = (double) 1000000000 / FPS;
+	long oneBillion = 1000000000;
+	double drawInterval = (double) oneBillion / FPS;
 	double delta = 0;
 	long lastTime = System.nanoTime();
 

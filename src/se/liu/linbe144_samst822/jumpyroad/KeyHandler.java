@@ -6,16 +6,17 @@ import javax.swing.*;
 import java.awt.event.ActionEvent;
 
 /**
- * Maps keyboard input to in-game actions using Swing KeyBindings.
- * Decouples physical key presses from the logic of movement and system commands.
+ * Handles keyboard inputs by mapping specific keystrokes to physical action bindings.
+ * Utilizes Swing's InputMap and ActionMap structures to ensure responsive,
+ * focus-independent grid movement commands for the player character.
  */
 public class KeyHandler
 {
+    /** Reference to the player entity controlled by inputs. */
     private Player player;
 
-    public KeyHandler(GamePanel gamePanel, Player player) {
+    public KeyHandler(Player player) {
 	this.player = player;
-	setUpKeyBindings(gamePanel);
     }
 
     /**
@@ -25,7 +26,7 @@ public class KeyHandler
      *
      * @param gamePanel The panel receiving the key focus.
      */
-    private void setUpKeyBindings(GamePanel gamePanel){
+    public void setUpKeyBindings(GamePanel gamePanel){
 
 	final InputMap inputMap = gamePanel.getInputMap();
 	final ActionMap actionMap = gamePanel.getActionMap();

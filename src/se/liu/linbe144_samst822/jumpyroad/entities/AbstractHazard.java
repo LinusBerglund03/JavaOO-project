@@ -47,10 +47,4 @@ public abstract class AbstractHazard extends AbstractEntity
 
         g2.fillRect(x, screenY, width, height);
     }
-
-    public boolean isCollision() {
-        return collision;
-    }
-
-
 }

@@ -1,15 +1,15 @@
 package se.liu.linbe144_samst822.jumpyroad.segments;
 
-import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
 /**
  * Generates the initial starting area for the player.
  * Creates a safe grass zone with tree borders, water hazards, and a starting road.
  */
+@SuppressWarnings("MagicNumberGeneric")
 public class StartSegment extends AbstractSegment
 {
-    public StartSegment(final GamePanel gamePanel) {
+    public StartSegment() {
 	super(SegmentTypes.START);
 	generateSegment();
     }

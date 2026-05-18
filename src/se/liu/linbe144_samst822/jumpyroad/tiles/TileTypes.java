@@ -1,18 +1,15 @@
 package se.liu.linbe144_samst822.jumpyroad.tiles;
 
+/**
+ * Represents the distinct categories of terrain or environmental blocks available in the game world.
+ * <p>
+ * These enumerations are used primarily as lightweight blueprints by the {@code LevelManager}
+ * and {@code SegmentGenerator} to proceduraly design row layouts before instantiating
+ * the actual, memory-heavy physical tile objects.
+ * </p>
+ */
 public enum TileTypes
 {
-    /**
-     * Enumerates the various types of environment biomes or segment building blocks
-     * available in the game. Used strictly as lightweight blueprints for map generation
-     * before the {@code LevelManager} instantiates physical tiles.
-     * <p>
-     * Each type dictates whether the resulting physical tile will act as a solid
-     * obstacle (collision = true) or a walkable path (collision = false).
-     * </p>
-     */
-
-
     /** Represents a safe, walkable grassy area. */
     GRASS(false),
 
@@ -25,10 +22,11 @@ public enum TileTypes
     /** Represents a road surface where fast-moving vehicle hazards spawn. */
     ASPHALT(false);
 
-    /** * Determines the physical solidity of the tile type.
+    /**
+     * Determines the physical solidity of the tile type.
      * If {@code true}, the {@code LevelManager} will treat this tile as an impassable obstacle.
      */
-    final boolean collision;
+    private final boolean collision;
 
     TileTypes(final boolean collision) {
         this.collision = collision;
