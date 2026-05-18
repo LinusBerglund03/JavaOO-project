@@ -14,7 +14,7 @@ public class ScoreKeeper
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int SCORE_TEXT_SIZE = 30;
     private static final String TEXT_FONT_NAME = "Cooper Black";
-    public static final int REFERENCE_DISPLAY_TILE_SIZE = 96;
+    private static final int REFERENCE_DISPLAY_TILE_SIZE = 96;
 
     private GamePanel gamePanel;
     private Player player;
