@@ -42,7 +42,7 @@ public class Player extends AbstractEntity implements Movable
 
 
     public Player(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed) {
-	super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height));
+	super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height), Direction.UP);
 	startingY = y;
 
 	loadEntitySprites();
@@ -123,7 +123,7 @@ public class Player extends AbstractEntity implements Movable
 	}
     }
 
-    @Override protected void loadEntitySprites() {
+    protected void loadEntitySprites() {
 	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16/16x16 Idle-Sheet.png", 24);
 	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16/16x16 Jump-Sheet.png", 24);
 

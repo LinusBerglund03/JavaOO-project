@@ -1,5 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
+import se.liu.linbe144_samst822.jumpyroad.segments.SegmentGenerator;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Asphalt;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Grass;
@@ -21,12 +22,13 @@ public class LevelManager
 {
     private static final int SCREEN_ROWS = GamePanel.MAX_SCREEN_ROW;
     private static final int SCREEN_COLS = GamePanel.MAX_SCREEN_COL;
+    private static final int SCREEN_ROW_BUFFER = 2;
 
     /** A 2D array of instantiated tiles currently eligible for rendering. */
-    private AbstractTile[][] viewableBoard = new AbstractTile[SCREEN_ROWS + 2][SCREEN_COLS];
+    private AbstractTile[][] viewableBoard = new AbstractTile[SCREEN_ROWS + SCREEN_ROW_BUFFER][SCREEN_COLS];
 
     /** A sliding window buffer containing upcoming rows for the infinite map. */
-    private Deque<AbstractTile[]> buffredBoard = new ArrayDeque<>();
+    private Deque<AbstractTile[]> bufferedBoard = new ArrayDeque<>();
 
     /** The Y-coordinate for the next row to be generated in world-space. */
     private int nextRowY;
@@ -34,18 +36,18 @@ public class LevelManager
     /** Tracks vertical movement to determine when a new row should be added to the buffer. */
     private int pixelsScrolledSinceLastRow = 0;
 
-    private GamePanel gamePanel;
+    private final GamePanel gamePanel;
     private Board board;
 
     private int tileSize;
 
-    Random random = new Random();
+    private static Random random = new Random();
 
     private SegmentGenerator segmentGenerator;
 
-    public LevelManager(GamePanel gamePanel) {
+    public LevelManager(final GamePanel gamePanel) {
 	this.gamePanel = gamePanel;
-	board = new Board(gamePanel);
+	board = new Board();
 	tileSize = gamePanel.getTileSize();
 	segmentGenerator = new SegmentGenerator(gamePanel);
 	nextRowY = SCREEN_ROWS * tileSize; // Bottom of screen
@@ -61,15 +63,15 @@ public class LevelManager
      * when the camera has scrolled past a tile's worth of distance.
      */
     public void update(){
-	int cameraY = gamePanel.getCameraOffset();
-
 	pixelsScrolledSinceLastRow += gamePanel.getCameraSpeed();
+
 	// Camera has moved one tile (remove and generate new)
 	if (pixelsScrolledSinceLastRow >= tileSize){
 	    pixelsScrolledSinceLastRow -= tileSize;
-	    buffredBoard.removeFirst();
+	    bufferedBoard.removeFirst();
 
-	    if (buffredBoard.size() < SCREEN_ROWS + 3){
+	    // Generate new segment if segment is almost over
+	    if (bufferedBoard.size() < SCREEN_ROWS + 3){
 		addSegmentLayoutToBuffer(segmentGenerator.generateSegmentLayout().getSegment());
 	    }
 
@@ -100,7 +102,8 @@ public class LevelManager
 		case TREE -> row[tile] = new Tree(gamePanel, tile * tileSize, nextRowY);
 		case WATER -> row[tile] = new Water(gamePanel, tile * tileSize, nextRowY);
 		case ASPHALT -> row[tile] = new Asphalt(gamePanel, tile * tileSize, nextRowY);
-		case null, default -> System.out.println("default/null"); // Placeholder
+		case null, default -> throw new IllegalStateException(
+			"Unexpected or null TileType encountered: " + rowLayout[tile]);
 	    }
 	}
 
@@ -128,14 +131,14 @@ public class LevelManager
     public void addSegmentLayoutToBuffer(TileTypes[][] layout){
 	// Read the blueprint backwards (from bottom row to top row)
 	for (int i = layout.length - 1; i >= 0; i--) {
-	    buffredBoard.add(blueprintRowToBoard(layout[i]));
+	    bufferedBoard.add(blueprintRowToBoard(layout[i]));
 	}
     }
 
     public void updateViewableBoard() {
 	int rowIndex = viewableBoard.length - 1;
 
-	for (AbstractTile[] row : buffredBoard) {
+	for (AbstractTile[] row : bufferedBoard) {
 
 	    if (rowIndex < 0) {
 		break;

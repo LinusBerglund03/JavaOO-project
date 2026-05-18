@@ -44,9 +44,6 @@ public abstract class AbstractEntity
     /** The physical bounding box used to calculate intersections and collisions. */
     protected Rectangle hitbox = null;
 
-    /** The specific sprite frame currently being rendered to the screen. */
-    protected BufferedImage currentImage = null;
-
     /** A reference to the main engine to access global state and managers. */
     protected GamePanel gamePanel;
 
@@ -56,10 +53,10 @@ public abstract class AbstractEntity
     protected Map<Direction, BufferedImage[]> walkAnimations = new EnumMap<>(Direction.class);
 
     /** The index of the currently displayed frame in the animation array. */
-    protected int currentFrameIndex = 0;
+    protected int currentFrameIndex;
 
     /** Internal counter tracking the number of game loop ticks since the last frame change. */
-    protected int spriteTickCounter = 0;
+    protected int spriteTickCounter;
 
     /** The number of game ticks required before advancing to the next animation frame. */
     protected int animationSpeed = 16;
@@ -73,13 +70,14 @@ public abstract class AbstractEntity
      * Initializes the fundamental attributes shared by all entities.
      * The provided Y-coordinate represents the absolute world coordinate.
      */
-    protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height, final int speed, Rectangle hitbox) {
+    protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height,
+			     final int speed, Rectangle hitbox, Direction direction) {
 	this.x = x;
 	this.worldY = worldY;
 	this.width = width;
 	this.height = height;
 	this.speed = speed;
-	this.direction = Direction.RIGHT;
+	this.direction = direction;
 	this.gamePanel = gamePanel;
 	this.hitbox = hitbox;
 	tileSize = gamePanel.getTileSize();
@@ -90,8 +88,6 @@ public abstract class AbstractEntity
      * This method is called once per frame by the main game loop prior to rendering.
      */
     public abstract void update();
-
-    protected abstract void loadEntitySprites();
 
     /**
      * Logic to compute sprite amination frames
@@ -118,15 +114,21 @@ public abstract class AbstractEntity
     }
 
     protected void setPlayerAction(Action newAction) {
-	if (this.playerAction != newAction) {
-	    this.playerAction = newAction;
-	    this.currentFrameIndex = 0;
-	    this.spriteTickCounter = 0;
+	if (this.playerAction == newAction){
+	    return;
+	}
+	this.playerAction = newAction;
+	this.currentFrameIndex = 0;
+	this.spriteTickCounter = 0;
 
-	    if (newAction == Action.JUMP) {
+	// Set correct animation and animation settings
+	switch (newAction){
+	    case JUMP: {
 		currentAnimation = jumpAnimations.get(direction);
 		this.animationSpeed = 6;
-	    } else {
+		break;
+	    }
+	    case null, default:{
 		currentAnimation = idleAnimations.get(direction);
 		this.animationSpeed = 16;
 	    }
@@ -150,8 +152,12 @@ public abstract class AbstractEntity
 	g2.setColor(Color.BLACK);
 
 	int rowOffset = tileSize / 8; // To make entities stand in a row and not "between"
+	int shadeYOffset = rowOffset + 6;
+	int shadeXOffset = tileSize / 4;
+	int shadeWidth = width / 2;
+	int shadeHeight = height / 4;
 
-	g2.fillOval(x + tileSize / 4, screenY + height - 6 - rowOffset, width / 2, 16);
+	g2.fillOval(x + shadeXOffset, screenY + height - shadeYOffset, shadeWidth, shadeHeight);
 
 	if (currentAnimation != null && currentAnimation.length > 0) {
 	    BufferedImage currentImage = currentAnimation[currentFrameIndex];
@@ -168,10 +174,6 @@ public abstract class AbstractEntity
      */
     public int getX() {
 	return x;
-    }
-
-    public void setX(final int x) {
-	this.x = x;
     }
 
     /**

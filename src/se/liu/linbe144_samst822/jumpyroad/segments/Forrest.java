@@ -12,19 +12,19 @@ public class Forrest extends AbstractSegment
 
 
     public Forrest(GamePanel gamePanel) {
-	super(gamePanel, SegmentTypes.FORREST);
+	super(SegmentTypes.FORREST);
 	generateSegment();
     }
 
     @Override public void generateSegment() {
 	// Fill with trees
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.TREE;
 	    }
 	}
 
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    segment[row][segmentWidth/2] = TileTypes.GRASS;
 	}
     }

@@ -15,7 +15,7 @@ public class KeyHandler
 
     public KeyHandler(GamePanel gamePanel, Player player) {
 	this.player = player;
-	setupKeyBindings(gamePanel);
+	setUpKeyBindings(gamePanel);
     }
 
     /**
@@ -25,7 +25,7 @@ public class KeyHandler
      *
      * @param gamePanel The panel receiving the key focus.
      */
-    private void setupKeyBindings(GamePanel gamePanel){
+    private void setUpKeyBindings(GamePanel gamePanel){
 
 	final InputMap inputMap = gamePanel.getInputMap();
 	final ActionMap actionMap = gamePanel.getActionMap();
@@ -33,10 +33,13 @@ public class KeyHandler
 	// Movement maps
 	inputMap.put(KeyStroke.getKeyStroke("LEFT"), "moveLeft");
 	inputMap.put(KeyStroke.getKeyStroke("A"), "moveLeft");
+
 	inputMap.put(KeyStroke.getKeyStroke("RIGHT"), "moveRight");
 	inputMap.put(KeyStroke.getKeyStroke("D"), "moveRight");
+
 	inputMap.put(KeyStroke.getKeyStroke("UP"), "moveUp");
 	inputMap.put(KeyStroke.getKeyStroke("W"), "moveUp");
+
 	inputMap.put(KeyStroke.getKeyStroke("DOWN"), "moveDown");
 	inputMap.put(KeyStroke.getKeyStroke("S"), "moveDown");
 

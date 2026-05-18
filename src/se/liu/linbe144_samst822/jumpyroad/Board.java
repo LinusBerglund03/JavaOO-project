@@ -11,10 +11,7 @@ import java.awt.*;
  */
 public class Board
 {
-    GamePanel gamePanel;
-
-    public Board(GamePanel gamePanel) {
-	this.gamePanel = gamePanel;
+    public Board() {
     }
 
     /**

@@ -10,12 +10,12 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 public class Road extends AbstractSegment
 {
     public Road(final GamePanel gamePanel) {
-	super(gamePanel, SegmentTypes.FORREST);
+	super(SegmentTypes.FORREST);
 	generateSegment();
     }
 
     @Override public void generateSegment() {
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.ASPHALT;
 	    }

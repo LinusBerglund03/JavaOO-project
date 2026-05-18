@@ -10,7 +10,7 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 public class StartSegment extends AbstractSegment
 {
     public StartSegment(final GamePanel gamePanel) {
-	super(gamePanel, SegmentTypes.START);
+	super(SegmentTypes.START);
 	generateSegment();
     }
 
@@ -19,26 +19,26 @@ public class StartSegment extends AbstractSegment
      */
     private void fillStartWithTiles(){
 
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.GRASS;
 	    }
 	}
 
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    segment[row][0] = TileTypes.TREE;
 	    segment[row][segmentWidth-1] = TileTypes.TREE;
 	}
 
 
 
-	for (int row = segmentLenght-5; row < segmentLenght-3; row++) {
+	for (int row = segmentLength - 5; row < segmentLength - 3; row++) {
 	    for (int col = 2; col < segmentWidth-2; col++) {
 		segment[row][col] = TileTypes.WATER;
 	    }
 	}
 
-	for (int row = segmentLenght-2; row < segmentLenght; row++) {
+	for (int row = segmentLength - 2; row < segmentLength; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.TREE;
 	    }

@@ -6,6 +6,7 @@ import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -89,15 +90,26 @@ public abstract class AbstractTile implements Tile
 	    return IMAGE_CACHE.get(filePath);
 	}
 
-	// Else read from disk and save it in cache
-	BufferedImage image = null;
-	try {
-	    image = ImageIO.read(getClass().getResourceAsStream(filePath));
+	// Else read from disk and save it in cache using try-with-resources
+	try (InputStream inputStream = getClass().getResourceAsStream(filePath)) {
+
+
+	    if (inputStream == null) {
+		throw new IllegalArgumentException("Tile resource not found at path: " + filePath);
+	    }
+
+	    BufferedImage image = ImageIO.read(inputStream);
+
+	    if (image == null) {
+		throw new IllegalArgumentException("Tile resource is not a valid image format: " + filePath);
+	    }
+
 	    IMAGE_CACHE.put(filePath, image);
+	    return image;
+
 	} catch(IOException e) {
-	    e.printStackTrace();
+	    throw new IllegalArgumentException("Fatal error: Could not load tile image: " + filePath, e);
 	}
-	return image;
     }
 
     /**

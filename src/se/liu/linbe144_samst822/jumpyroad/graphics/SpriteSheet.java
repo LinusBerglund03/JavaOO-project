@@ -3,6 +3,7 @@ package se.liu.linbe144_samst822.jumpyroad.graphics;
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
+import java.io.InputStream;
 
 public class SpriteSheet
 {
@@ -20,11 +21,22 @@ public class SpriteSheet
     public SpriteSheet(final String filePath, final int spriteSize) {
 	this.spriteSize = spriteSize;
 
-	try{
-	    this.sheet = ImageIO.read(getClass().getResourceAsStream(filePath));
+	try (InputStream inputStream = getClass().getResourceAsStream(filePath)) {
+
+	    // Ensure the file actually exists before reading
+	    if (inputStream == null) {
+		throw new IllegalArgumentException("Resource not found at path: " + filePath);
+	    }
+
+	    this.sheet = ImageIO.read(inputStream);
+
+	    // Ensure the file was a valid, readable image
+	    if (this.sheet == null) {
+		throw new IllegalArgumentException("Resource is not a valid image format: " + filePath);
+	    }
+
 	} catch (IOException e) {
-	    System.err.println("Failed to load sprite sheet: " + filePath);
-	    e.printStackTrace();
+	    throw new IllegalArgumentException("Fatal error: Could not load sprite sheet.", e);
 	}
     }
 

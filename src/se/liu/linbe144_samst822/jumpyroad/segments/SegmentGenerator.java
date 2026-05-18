@@ -1,17 +1,15 @@
-package se.liu.linbe144_samst822.jumpyroad;
+package se.liu.linbe144_samst822.jumpyroad.segments;
 
-import se.liu.linbe144_samst822.jumpyroad.segments.AbstractSegment;
-import se.liu.linbe144_samst822.jumpyroad.segments.Forrest;
-import se.liu.linbe144_samst822.jumpyroad.segments.River;
-import se.liu.linbe144_samst822.jumpyroad.segments.Road;
-import se.liu.linbe144_samst822.jumpyroad.segments.SegmentTypes;
-import se.liu.linbe144_samst822.jumpyroad.segments.StartSegment;
+import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.util.Random;
 
 
 /**
- * Generates a blueprint of Segments
+ * Generator of random or specific segment blueprints.
+ * <p>
+ * Length of segment defined in {@code SegmentTypes} and a random lengt is chosen
+ * between those values.
  * */
 public class SegmentGenerator
 {

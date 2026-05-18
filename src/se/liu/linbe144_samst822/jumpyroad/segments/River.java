@@ -10,18 +10,18 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 public class River extends AbstractSegment
 {
     public River(final GamePanel gamePanel) {
-	super(gamePanel, SegmentTypes.RIVER);
+	super(SegmentTypes.RIVER);
 	generateSegment();
     }
 
     @Override public void generateSegment() {
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
 		segment[row][col] = TileTypes.WATER;
 	    }
 	}
 
-	for (int row = 0; row < segmentLenght; row++) {
+	for (int row = 0; row < segmentLength; row++) {
 	    segment[row][segmentWidth/2] = TileTypes.GRASS;
 	}
     }

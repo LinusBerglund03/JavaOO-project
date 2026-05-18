@@ -1,22 +1,24 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
+import se.liu.linbe144_samst822.jumpyroad.Direction;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.awt.*;
 
+
+/**
+ * Represents dangerous obstacles in the game, such as trucks and cars.
+ * Hazards are dynamic entities that typically autonomously across the
+ * screen horizontally and trigger a game-over state upon collision with the player.
+ */
 public abstract class AbstractHazard extends AbstractEntity
 {
 
     private boolean collision;
 
-    /**
-     * Represents dangerous obstacles in the game, such as trucks and cars.
-     * Hazards are dynamic entities that typically move autonomously across the
-     * screen horizontally and trigger a game-over state upon collision with the player.
-     */
-
-    protected AbstractHazard(GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed, final boolean collision) {
-        super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height));
+    protected AbstractHazard(GamePanel gamePanel, final int x, final int y, final int width,
+                             final int height, final int speed, final boolean collision, Direction direction) {
+        super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height), direction);
         this.collision = collision;
     }
 

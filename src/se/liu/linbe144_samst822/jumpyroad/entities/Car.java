@@ -19,13 +19,13 @@ public class Car extends AbstractHazard
      * @param speed
      * @param collision
      */
-    protected Car(final GamePanel gamePanel, final int x, final int y, final int width, final int height, final int speed,
-		  final boolean collision, Direction dir)
+    protected Car(final GamePanel gamePanel, final int x, final int y, final int width,
+		  final int height, final int speed, final boolean collision, Direction direction)
     {
-	super(gamePanel, x, y, width, height, speed, collision);
+	super(gamePanel, x, y, width, height, speed, collision, direction);
     }
 
-    @Override protected void loadEntitySprites() {
+    protected void loadEntitySprites() {
 	// Empty for now
     }
 

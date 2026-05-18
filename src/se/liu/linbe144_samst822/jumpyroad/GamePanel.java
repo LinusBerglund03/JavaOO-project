@@ -197,10 +197,10 @@ public class GamePanel extends JPanel implements Runnable
 	    gameOver("Player was to slow!");
 	}
 
-	checkCollisions();
+	handleCollisions();
     }
 
-    private void checkCollisions(){
+    private void handleCollisions(){
 	Rectangle playerHitbox = player.getHitbox();
 
 	for (AbstractEntity entity : hazardManager.getHazards()){

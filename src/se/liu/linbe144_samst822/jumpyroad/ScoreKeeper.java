@@ -10,9 +10,6 @@ import java.awt.*;
  */
 public class ScoreKeeper
 {
-    /** The referense screen {@code tileSize} used when delveloping */
-    private static final int REFERENCE_SCREEN_TILE_SIZE = 96;
-
     // TEXT SETTINGS
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int SCORE_TEXT_SIZE = 30;
@@ -22,14 +19,14 @@ public class ScoreKeeper
     private Player player;
 
     private int tileSize;
-    private int gameOverTextSize = 0;
+    private int gameOverTextSize;
     private int gameOverY;
 
     private Font textFont;
 
     /** The current calculated score. */
-    private int score = 0;
-    private int currentRow = 0;
+    private int score;
+    private int currentRow;
     private int startingRow;
 
     public ScoreKeeper(final GamePanel gamePanel, final Player player) {
