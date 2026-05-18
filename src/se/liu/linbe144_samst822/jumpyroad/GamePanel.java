@@ -25,16 +25,16 @@ public class GamePanel extends JPanel implements Runnable
     public static final int MAX_SCREEN_COL = 7;
 
     /** The maximum number of tiles visible vertically across the screen. */
-    public static final int MAX_SCREEN_ROW = 12;
+    public static final int MAX_SCREEN_ROW = 18;
 
     /** The target Frames Per Second and logic updates per second. */
     public static final int FPS = 60;
 
     /** The initial vertical scrolling speed in pixels per frame. */
-    public static final int INITIAL_CAMERA_SPEED = 4;
+    public static final int INITIAL_CAMERA_SPEED = 3;
 
     /** The game speed scaling represented sets of rows, when this many is crossed game speed increses */
-    public static final int GAME_SPEED_SCALING = 25;
+    public static final int GAME_SPEED_SCALING = 30;
 
     /** When true game is stopped and "Game Over" is drawn */
     public boolean gameOver = false;
@@ -202,15 +202,10 @@ public class GamePanel extends JPanel implements Runnable
 
     private void checkCollisions(){
 	Rectangle playerHitbox = player.getHitbox();
-	System.out.println("playerHitbox = " + playerHitbox.y);
-	System.out.println("player.getWorldY() = " + player.getWorldY());
 
 	for (AbstractEntity entity : hazardManager.getHazards()){
-	    System.out.println("playerHitbox = " + playerHitbox.y);
-	    System.out.println("entity = " + entity.getHitbox().y);
 	    if(playerHitbox.intersects(entity.getHitbox())){
-		System.out.println(entity.getClass());
-		System.out.println("!!!!!!!!!!!!!!!!");
+		entity.setDirection(null);
 		gameOver("You got run over!");
 		return;
 	    }

@@ -31,7 +31,7 @@ public abstract class AbstractHazard extends AbstractEntity
         switch (direction){
             case LEFT 	-> x -= speed;
             case RIGHT 	-> x += speed;
-            case null, default -> System.out.println("Error: AbstractHazard.update.switch");
+            case null, default -> speed = 0;
 	}
 
         //this.worldY += gamePanel.getCameraSpeed();
