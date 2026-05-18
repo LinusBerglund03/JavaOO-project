@@ -1,6 +1,7 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
 import se.liu.linbe144_samst822.jumpyroad.Direction;
+import se.liu.linbe144_samst822.jumpyroad.GameLogger;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import java.awt.*;
@@ -43,6 +44,7 @@ public class HazardManager
 
 	    if(isBelowScreen(hazard)){
 		iterator.remove();
+		GameLogger.LOGGER.info("Removed a car below the screen.");
 	    }
 
 	    if(isOutsideScreen(hazard)){
@@ -120,6 +122,8 @@ public class HazardManager
 	Car car = new Car(gamePanel, x, worldY + (tileSize / 8), (int) (tileSize * 0.75), tileSize / 2, speed, true, dir);
 
 	hazards.add(car);
+
+	GameLogger.LOGGER.info("Spawned a car at worldY: " + worldY + " with direction: " + dir);
     }
 
     /**

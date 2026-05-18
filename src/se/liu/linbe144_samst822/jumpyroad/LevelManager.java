@@ -1,5 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad;
 
+import se.liu.linbe144_samst822.jumpyroad.segments.AbstractSegment;
 import se.liu.linbe144_samst822.jumpyroad.segments.SegmentGenerator;
 import se.liu.linbe144_samst822.jumpyroad.tiles.AbstractTile;
 import se.liu.linbe144_samst822.jumpyroad.tiles.Asphalt;
@@ -54,6 +55,7 @@ public class LevelManager
 
 	// Load start screen
 	addSegmentLayoutToBuffer(segmentGenerator.generateStartSegment().getSegment());
+	GameLogger.LOGGER.info("Start segment loaded and buffred.");
 
 	updateViewableBoard();
     }
@@ -73,7 +75,10 @@ public class LevelManager
 	    // Generate new segment if segment is almost over
 	    final int rowsBuffer = 3;
 	    if (bufferedBoard.size() < SCREEN_ROWS + rowsBuffer){
-		addSegmentLayoutToBuffer(segmentGenerator.generateSegmentLayout().getSegment());
+		AbstractSegment segment = segmentGenerator.generateSegmentLayout();
+		addSegmentLayoutToBuffer(segment.getSegment());
+
+		GameLogger.LOGGER.info("Added new segment of type: " + segment.getClass().getSimpleName());
 	    }
 
 	    updateViewableBoard();
@@ -92,7 +97,7 @@ public class LevelManager
      * @param rowLayout An array of tile types defining the row's structure.
      * @return An array of physical Tile objects.
      */
-    public AbstractTile[] blueprintRowToBoard(TileTypes[] rowLayout){
+    public AbstractTile[] addBlueprintRowToBoard(TileTypes[] rowLayout){
 	AbstractTile[] row = new AbstractTile[SCREEN_COLS];
 
 	TileTypes rowType = rowLayout[0];
@@ -128,6 +133,7 @@ public class LevelManager
 	}
 
 	nextRowY -= tileSize;
+
 	return row;
     }
 
@@ -135,7 +141,7 @@ public class LevelManager
     public void addSegmentLayoutToBuffer(TileTypes[][] layout){
 	// Read the blueprint backwards (from bottom row to top row)
 	for (int i = layout.length - 1; i >= 0; i--) {
-	    bufferedBoard.add(blueprintRowToBoard(layout[i]));
+	    bufferedBoard.add(addBlueprintRowToBoard(layout[i]));
 	}
     }
 

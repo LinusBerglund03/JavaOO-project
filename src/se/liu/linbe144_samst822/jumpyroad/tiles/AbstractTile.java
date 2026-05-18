@@ -1,5 +1,6 @@
 package se.liu.linbe144_samst822.jumpyroad.tiles;
 
+import se.liu.linbe144_samst822.jumpyroad.GameLogger;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
 import javax.imageio.ImageIO;
@@ -9,6 +10,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.util.HashMap;
 import java.util.Map;
+import java.util.logging.Level;
 
 /**
  * The base class for all physical environment tiles in the game.
@@ -91,12 +93,14 @@ public abstract class AbstractTile implements Tile
 
 
 	    if (inputStream == null) {
+		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource not found at path: " + filePath);
 		throw new IllegalArgumentException("Tile resource not found at path: " + filePath);
 	    }
 
 	    BufferedImage image = ImageIO.read(inputStream);
 
 	    if (image == null) {
+		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource is not a valid image format: " + filePath);
 		throw new IllegalArgumentException("Tile resource is not a valid image format: " + filePath);
 	    }
 
@@ -104,6 +108,7 @@ public abstract class AbstractTile implements Tile
 	    return image;
 
 	} catch(IOException e) {
+	    GameLogger.LOGGER.log(Level.SEVERE, "Caught IOException when reading: " + filePath, e);
 	    throw new IllegalArgumentException("Fatal error: Could not load tile image: " + filePath, e);
 	}
     }

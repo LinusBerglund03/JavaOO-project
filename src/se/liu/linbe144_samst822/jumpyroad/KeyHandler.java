@@ -82,5 +82,7 @@ public class KeyHandler
 		System.exit(0);
 	    }
 	});
+
+	GameLogger.LOGGER.info("Keybindnings set up successfully.");
     }
 }

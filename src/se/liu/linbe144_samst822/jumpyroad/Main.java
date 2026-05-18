@@ -15,6 +15,9 @@ public class Main
      * and initializing the core GamePanel.
      */
     public static void main(String[] args) {
+	GameLogger.setup();
+	GameLogger.LOGGER.info("Game started.");
+
 
 	JFrame frame = new JFrame();
 	frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

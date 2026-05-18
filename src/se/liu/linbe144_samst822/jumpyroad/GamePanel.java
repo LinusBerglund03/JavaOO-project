@@ -92,6 +92,8 @@ public class GamePanel extends JPanel implements Runnable
 
 	scoreKeeper = new ScoreKeeper(this, player);
 
+	GameLogger.LOGGER.info("GamePanel created, resolution calculated. Tilezise: " + tileSize);
+
 	KeyHandler keyHandler = new KeyHandler(player);
 	keyHandler.setUpKeyBindings(this);
     }
@@ -103,6 +105,7 @@ public class GamePanel extends JPanel implements Runnable
     public void startGameTread(){
 	gameTread = new Thread(this);
 	gameTread.start();
+	GameLogger.LOGGER.info("Main loop (GameThread) started.");
     }
 
     /**
@@ -211,6 +214,7 @@ public class GamePanel extends JPanel implements Runnable
 	for (AbstractEntity entity : hazardManager.getHazards()){
 	    if(playerHitbox.intersects(entity.getHitbox())){
 		entity.setDirection(null);
+		GameLogger.LOGGER.info("Collission detected with: " + entity.getClass().getSimpleName());
 		gameOver("You got run over!");
 		return;
 	    }
@@ -219,6 +223,9 @@ public class GamePanel extends JPanel implements Runnable
 
     public void gameOver(String reason){
 	this.gameOverMessage = reason;
+	if (!gameOver){
+	    GameLogger.LOGGER.info("Game Over! Reason: " + reason);
+	}
 	this.gameOver = true;
 	this.cameraSpeed = 0;
     }

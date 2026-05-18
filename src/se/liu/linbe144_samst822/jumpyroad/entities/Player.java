@@ -1,6 +1,7 @@
 package se.liu.linbe144_samst822.jumpyroad.entities;
 
 import se.liu.linbe144_samst822.jumpyroad.Direction;
+import se.liu.linbe144_samst822.jumpyroad.GameLogger;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.graphics.SpriteSheet;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
@@ -118,8 +119,8 @@ public class Player extends AbstractEntity
     }
 
     protected void loadEntitySprites() {
-	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16/16x16 Idle-Sheet.png", 24);
-	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16/16x16 Jump-Sheet.png", 24);
+	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16 Idle-Sheet.png", 24);
+	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16 Jump-Sheet.png", 24);
 
 
 	idleAnimations.put(Direction.DOWN, new BufferedImage[]{
@@ -209,12 +210,14 @@ public class Player extends AbstractEntity
 	// Tile is blocked
 	if (gamePanel.getLevelManager().isTileBlocked(nextX,nextY)){
 	    this.direction = dir;
+	    GameLogger.LOGGER.info("Player tried to jump towards blocked tile: " + dir);
 	} else{
 	    targetX = nextX;
 	    targetY = nextY;
 	    this.direction = dir;
 	    isJumping = true;
 	    setPlayerAction(Action.MOVE);
+	    GameLogger.LOGGER.info("Player jumped towards direction: " + dir);
 	}
     }
 

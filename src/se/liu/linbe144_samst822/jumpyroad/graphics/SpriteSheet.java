@@ -1,9 +1,12 @@
 package se.liu.linbe144_samst822.jumpyroad.graphics;
 
+import se.liu.linbe144_samst822.jumpyroad.GameLogger;
+
 import javax.imageio.ImageIO;
 import java.awt.image.BufferedImage;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.logging.Level;
 
 /**
  * Loads a master sprite sheet image from disk and provides methods
@@ -36,6 +39,7 @@ public class SpriteSheet
 
 	    // Ensure the file actually exists before reading
 	    if (inputStream == null) {
+		GameLogger.LOGGER.log(Level.SEVERE, "Resource not found at path: " + filePath);
 		throw new IllegalArgumentException("Resource not found at path: " + filePath);
 	    }
 
@@ -43,10 +47,12 @@ public class SpriteSheet
 
 	    // Ensure the file was a valid, readable image
 	    if (this.sheet == null) {
+		GameLogger.LOGGER.log(Level.SEVERE, "Resource is not a valid image format: " + filePath);
 		throw new IllegalArgumentException("Resource is not a valid image format: " + filePath);
 	    }
 
 	} catch (IOException e) {
+	    GameLogger.LOGGER.log(Level.SEVERE, "Caught IOException when reading: " + filePath, e);
 	    throw new IllegalArgumentException("Fatal error: Could not load sprite sheet.", e);
 	}
     }
