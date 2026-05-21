@@ -91,4 +91,5 @@ public abstract class AbstractTile implements Tile
     @Override public boolean isCollision() {
 	return tileType.isCollision();
     }
+
 }
