@@ -1,16 +1,10 @@
 package se.liu.linbe144_samst822.jumpyroad.tiles;
 
-import se.liu.linbe144_samst822.jumpyroad.GameLogger;
 import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 
-import javax.imageio.ImageIO;
 import java.awt.*;
 import java.awt.image.BufferedImage;
-import java.io.IOException;
-import java.io.InputStream;
-import java.util.HashMap;
-import java.util.Map;
-import java.util.logging.Level;
+
 
 /**
  * The base class for all physical environment tiles in the game.
@@ -24,11 +18,6 @@ import java.util.logging.Level;
  */
 public abstract class AbstractTile implements Tile
 {
-    /**
-     * A shared, static memory cache storing loaded tile sprites.
-     * To reduse redundant disk reads by loading each image once.
-     */
-    private static Map<String, BufferedImage> imageCache = new HashMap<>();
 
     /** The absolute X-coordinate of the tile in the game world, measured in pixels. */
     protected int x;
@@ -59,7 +48,7 @@ public abstract class AbstractTile implements Tile
 	this.x = x;
 	this.worldY = worldY;
 	this.tileType = tileType;
-	this.tileImage1 = getTileImage(filePath);
+	this.tileImage1 = gamePanel.getTextureManager().getImage(filePath);
     }
 
     /**
@@ -77,40 +66,6 @@ public abstract class AbstractTile implements Tile
 	screenY = worldY + cameraY;
 
 	g2.drawImage(tileImage1, x, screenY, tileScale, tileScale, null);
-    }
-
-    /**
-     * {@inheritDoc}
-     */
-    @Override public BufferedImage getTileImage(String filePath) {
-	// If not first creation of this tile, read from cache
-	if (imageCache.containsKey(filePath)) {
-	    return imageCache.get(filePath);
-	}
-
-	// Else read from disk and save it in cache using try-with-resources
-	try (InputStream inputStream = getClass().getResourceAsStream(filePath)) {
-
-
-	    if (inputStream == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource not found at path: " + filePath);
-		throw new IllegalArgumentException("Tile resource not found at path: " + filePath);
-	    }
-
-	    BufferedImage image = ImageIO.read(inputStream);
-
-	    if (image == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource is not a valid image format: " + filePath);
-		throw new IllegalArgumentException("Tile resource is not a valid image format: " + filePath);
-	    }
-
-	    imageCache.put(filePath, image);
-	    return image;
-
-	} catch(IOException e) {
-	    GameLogger.LOGGER.log(Level.SEVERE, "Caught IOException when reading: " + filePath, e);
-	    throw new IllegalArgumentException("Fatal error: Could not load tile image: " + filePath, e);
-	}
     }
 
     /**

@@ -3,6 +3,7 @@ package se.liu.linbe144_samst822.jumpyroad;
 import se.liu.linbe144_samst822.jumpyroad.entities.AbstractEntity;
 import se.liu.linbe144_samst822.jumpyroad.entities.HazardManager;
 import se.liu.linbe144_samst822.jumpyroad.entities.Player;
+import se.liu.linbe144_samst822.jumpyroad.graphics.TextureManager;
 
 import javax.swing.JPanel;
 import java.awt.*;
@@ -63,6 +64,9 @@ public class GamePanel extends JPanel implements Runnable
 
     /** The controller responsible for dynamic entities and dangers on the map */
     private HazardManager hazardManager;
+
+    /** The controller responsible for all tile textures to reduse lag */
+    private TextureManager textureManager = new TextureManager();
 
     /** The primary execution thread for the game loop. */
     private volatile Thread gameTread = null;
@@ -269,6 +273,10 @@ public class GamePanel extends JPanel implements Runnable
 
     public HazardManager getHazardManager() {
 	return hazardManager;
+    }
+
+    public TextureManager getTextureManager() {
+	return textureManager;
     }
 
     public boolean isGameOver() {
