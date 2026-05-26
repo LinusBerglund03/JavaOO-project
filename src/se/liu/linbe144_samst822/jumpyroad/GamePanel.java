@@ -88,7 +88,7 @@ public class GamePanel extends JPanel implements Runnable
 
 	hazardManager = new HazardManager(this);
 
-	levelManager = new LevelManager(this, RANDOM);
+	levelManager = new LevelManager(this);
 
 	player = new Player(this, tileSize * (MAX_SCREEN_COL / 2),
 				   tileSize * (MAX_SCREEN_ROW / 2 - 1), tileSize, tileSize, 8);

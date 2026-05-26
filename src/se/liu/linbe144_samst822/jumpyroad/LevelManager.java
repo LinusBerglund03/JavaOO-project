@@ -46,7 +46,7 @@ public class LevelManager
 
     private SegmentGenerator segmentGenerator;
 
-    public LevelManager(final GamePanel gamePanel, final Random random) {
+    public LevelManager(final GamePanel gamePanel) {
 	this.gamePanel = gamePanel;
 	board = new Board();
 	tileSize = gamePanel.getTileSize();
