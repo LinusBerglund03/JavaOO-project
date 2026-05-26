@@ -28,9 +28,9 @@ public class Car extends AbstractHazard
      * @param dir       The horizontal direction (LEFT or RIGHT) the car drives toward.
      */
     protected Car(final GamePanel gamePanel, final int x, final int y, final int width,
-		  final int height, final int speed, final boolean collision, Direction direction)
+		  final int height, final int speed, Direction direction)
     {
-	super(gamePanel, x, y, width, height, speed, collision, direction);
+	super(gamePanel, x, y, width, height, speed, direction);
     }
 
     /**
@@ -43,8 +43,8 @@ public class Car extends AbstractHazard
     @Override public void draw(final Graphics g, final int cameraY) {
 	Graphics2D g2 = (Graphics2D) g;
 
-	screenY = worldY + cameraY;
+	screenY = worldCoordinate.y + cameraY;
 	g2.setColor(Color.RED);
-	g2.fillRect(x, screenY, width, height);
+	g2.fillRect(worldCoordinate.x, screenY, width, height);
     }
 }

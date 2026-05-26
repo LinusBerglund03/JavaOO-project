@@ -58,30 +58,31 @@ public class Player extends AbstractEntity
 	    return;
 	}
 	updateAnimation();
+	final double speedScaling = 1.3;
 
-	speed = 1 + (int) Math.pow(gamePanel.getCameraSpeed(), 1.3);
+	speed = 1 + (int) Math.pow(gamePanel.getCameraSpeed(), speedScaling);
 
 	// Movement animation
 	if (isJumping){
 	    // Check if we are close enough to snap to the target grid coordinates
-	    if (Math.abs(worldY - targetY) <= speed && Math.abs(x - targetX) <= speed){
-		worldY = targetY;
-		x = targetX;
+	    if (Math.abs(worldCoordinate.y - targetY) <= speed && Math.abs(worldCoordinate.x - targetX) <= speed){
+		worldCoordinate.y = targetY;
+		worldCoordinate.x = targetX;
 		isJumping = false;
 	    }
 	    // Otherwise move as normal
 	    else{
 		switch (direction){
-		    case UP 	-> worldY -= speed;
-		    case DOWN 	-> worldY += speed;
-		    case LEFT 	-> x -= speed;
-		    case RIGHT 	-> x += speed;
+		    case UP 	-> worldCoordinate.y -= speed;
+		    case DOWN 	-> worldCoordinate.y += speed;
+		    case LEFT 	-> worldCoordinate.x -= speed;
+		    case RIGHT 	-> worldCoordinate.x += speed;
 		    case null, default -> System.out.println("Error: player.update.switch");
 		}
 	    }
 
 	    // Collision handler for tiles without collision but with events (water)
-	    TileTypes currentTile = gamePanel.getLevelManager().getTileTypeAt(this.x, this.worldY);
+	    TileTypes currentTile = gamePanel.getLevelManager().getTileTypeAt(this.worldCoordinate.x, this.worldCoordinate.y);
 
 	    switch (currentTile){
 		case WATER: {
@@ -98,26 +99,28 @@ public class Player extends AbstractEntity
 	}
 
 	// Keeping hitbox at players location
-	hitbox.x = this.x;
-	hitbox.y = this.worldY;
+	hitbox.x = this.worldCoordinate.x;
+	hitbox.y = this.worldCoordinate.y;
 
 
 
 
 	// Incase a bug appears
-	if (!isJumping && ((x % tileSize != 0) || (worldY % tileSize != 0))){
+	if (!isJumping && ((worldCoordinate.x % tileSize != 0) || (worldCoordinate.y % tileSize != 0))){
 	    System.out.println("Bugg");
 	    System.out.println("tileScale = " + tileSize);
 	    System.out.println("isJumping = " + isJumping);
-	    System.out.println("x = " + x);
+	    System.out.println("x = " + worldCoordinate.x);
 	    System.out.println("targetX = " + targetX);
-	    System.out.println("y = " + worldY);
+	    System.out.println("y = " + worldCoordinate.y);
 	    System.out.println("targetY = " + targetY);
 	    System.out.println("speed = " + speed);
 	    System.exit(1);
 	}
     }
 
+    // ------ Suppressed warning since file path and numbers are final
+    @SuppressWarnings({ "PathSeparatorCombination", "MagicNumber" })
     protected void loadEntitySprites() {
 	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16 Idle-Sheet.png", 24);
 	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16 Jump-Sheet.png", 24);
@@ -184,25 +187,25 @@ public class Player extends AbstractEntity
 	// calls update to smoothly move it there
 	if (isJumping) {return;}
 
-	int nextX = x;
-	int nextY = worldY;
+	int nextX = worldCoordinate.x;
+	int nextY = worldCoordinate.y;
 
 	switch (dir){
 
 	    case LEFT:{
-		nextX = x - tileSize;
+		nextX = worldCoordinate.x - tileSize;
 		break;
 	    }
 	    case RIGHT: {
-		nextX = x + tileSize;
+		nextX = worldCoordinate.x + tileSize;
 		break;
 	    }
 	    case UP: {
-		nextY = worldY - tileSize;
+		nextY = worldCoordinate.y - tileSize;
 		break;
 	    }
 	    case DOWN: {
-		nextY = worldY + tileSize;
+		nextY = worldCoordinate.y + tileSize;
 		break;
 	    }
 	}

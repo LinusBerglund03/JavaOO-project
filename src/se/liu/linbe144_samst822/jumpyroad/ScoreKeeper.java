@@ -10,7 +10,8 @@ import java.awt.*;
  */
 public class ScoreKeeper
 {
-    // TEXT SETTINGS
+    // ------ TEXT SETTINGS
+
     private static final Color TEXT_COLOR = Color.BLACK;
     private static final int SCORE_TEXT_SIZE = 30;
     private static final String TEXT_FONT_NAME = "Cooper Black";

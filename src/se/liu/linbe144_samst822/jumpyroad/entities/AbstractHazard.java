@@ -15,7 +15,7 @@ public abstract class AbstractHazard extends AbstractEntity
 {
 
     protected AbstractHazard(GamePanel gamePanel, final int x, final int y, final int width,
-                             final int height, final int speed, final boolean collision, Direction direction) {
+                             final int height, final int speed, Direction direction) {
         super(gamePanel, x, y, width, height, speed, new Rectangle(x, y, width, height), direction);
     }
 
@@ -28,20 +28,20 @@ public abstract class AbstractHazard extends AbstractEntity
      */
     @Override public void update() {
         switch (direction){
-            case LEFT 	-> x -= speed;
-            case RIGHT 	-> x += speed;
+            case LEFT 	-> worldCoordinate.x -= speed;
+            case RIGHT 	-> worldCoordinate.x += speed;
             case null, default -> speed = 0;
 	}
 
         //this.worldY += gamePanel.getCameraSpeed();
-        hitbox.x = x;
-        hitbox.y = worldY;
+        hitbox.x = worldCoordinate.x;
+        hitbox.y = worldCoordinate.y;
     }
 
     @Override public void draw(final Graphics g, final int cameraY) {
         Graphics2D g2 = (Graphics2D) g;
-        screenY = worldY + cameraY;
+        screenY = worldCoordinate.y + cameraY;
 
-        g2.fillRect(x, screenY, width, height);
+        g2.fillRect(worldCoordinate.x, screenY, width, height);
     }
 }

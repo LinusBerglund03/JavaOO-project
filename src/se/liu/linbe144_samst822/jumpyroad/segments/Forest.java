@@ -1,6 +1,5 @@
 package se.liu.linbe144_samst822.jumpyroad.segments;
 
-import se.liu.linbe144_samst822.jumpyroad.GamePanel;
 import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
 
 import java.util.Random;
@@ -11,22 +10,28 @@ import java.util.Random;
  */
 public class Forest extends AbstractSegment
 {
+    /** Procent chance a tree spawns on a tile in forest segment, else a grass tile spawns */
     public static final int TREE_SPREAD_CHANCE = 20;
 
-    private Random random = new Random();
+    private static Random random = new Random();
 
 
-    public Forest(GamePanel gamePanel) {
+    public Forest() {
 	super(SegmentTypes.FOREST);
 	generateSegment();
     }
 
     @Override public void generateSegment() {
-	for (int row = 0; row < segmentLength; row++) {
+	for (int col = 0; col < segmentWidth; col++) {
+	    segment[segmentLength-1][col] = TileTypes.GRASS;
+	}
+
+	for (int row = 0; row < segmentLength - 1; row++) {
 	    for (int col = 0; col < segmentWidth; col++) {
-		segment[row][col] = TileTypes.GRASS;
 		if (random.nextInt(100) < TREE_SPREAD_CHANCE){
 		    segment[row][col] = TileTypes.TREE;
+		} else {
+		    segment[row][col] = TileTypes.GRASS;
 		}
 	    }
 	    segment[row][0] = TileTypes.TREE;

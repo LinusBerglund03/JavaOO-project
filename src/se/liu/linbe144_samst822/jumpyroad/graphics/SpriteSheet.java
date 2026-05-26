@@ -39,16 +39,18 @@ public class SpriteSheet
 
 	    // Ensure the file actually exists before reading
 	    if (inputStream == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Resource not found at path: " + filePath);
-		throw new IllegalArgumentException("Resource not found at path: " + filePath);
+		final String message = "Resource not found at path: " + filePath;
+		GameLogger.LOGGER.log(Level.SEVERE, message);
+		throw new IllegalArgumentException(message);
 	    }
 
 	    this.sheet = ImageIO.read(inputStream);
 
 	    // Ensure the file was a valid, readable image
 	    if (this.sheet == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Resource is not a valid image format: " + filePath);
-		throw new IllegalArgumentException("Resource is not a valid image format: " + filePath);
+		final String message = "Resource is not a valid image format: " + filePath;
+		GameLogger.LOGGER.log(Level.SEVERE, message);
+		throw new IllegalArgumentException(message);
 	    }
 
 	} catch (IOException e) {
@@ -73,13 +75,5 @@ public class SpriteSheet
 	int y = row * spriteSize;
 
 	return sheet.getSubimage(x, y, spriteSize, spriteSize);
-    }
-
-    public int getSpriteCols(){
-	return sheet.getWidth() / spriteSize;
-    }
-
-    public int getSpriteRows(){
-	return sheet.getHeight() / spriteSize;
     }
 }

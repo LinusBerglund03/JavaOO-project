@@ -34,15 +34,17 @@ public class TextureManager
 
 
 	    if (inputStream == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource not found at path: " + filePath);
-		throw new IllegalArgumentException("Tile resource not found at path: " + filePath);
+		final String message = "Tile resource not found at path: " + filePath;
+		GameLogger.LOGGER.log(Level.SEVERE, message);
+		throw new IllegalArgumentException(message);
 	    }
 
 	    BufferedImage image = ImageIO.read(inputStream);
 
 	    if (image == null) {
-		GameLogger.LOGGER.log(Level.SEVERE, "Tile resource is not a valid image format: " + filePath);
-		throw new IllegalArgumentException("Tile resource is not a valid image format: " + filePath);
+		final String message = "Tile resource is not a valid image format: " + filePath;
+			GameLogger.LOGGER.log(Level.SEVERE, message);
+		throw new IllegalArgumentException(message);
 	    }
 
 	    imageCache.put(filePath, image);

@@ -1,7 +1,5 @@
 package se.liu.linbe144_samst822.jumpyroad.segments;
 
-import se.liu.linbe144_samst822.jumpyroad.GamePanel;
-
 import java.util.Random;
 
 
@@ -13,13 +11,11 @@ import java.util.Random;
  * */
 public class SegmentGenerator
 {
-    private Random random = null;
+    private static Random random = new Random();
     private AbstractSegment segment = null;
-    private GamePanel gamePanel;
 
-    public SegmentGenerator(GamePanel gamePanel, final Random random) {
-	this.gamePanel = gamePanel;
-	this.random = random;
+    public SegmentGenerator() {
+
     }
 
     /** Generates a random segment */
@@ -27,7 +23,7 @@ public class SegmentGenerator
 	int randomIndex = random.nextInt(1, SegmentTypes.values().length);
 	switch (SegmentTypes.values()[randomIndex]){
 	    case START -> segment = new StartSegment();
-	    case FOREST -> segment = new Forest(gamePanel);
+	    case FOREST -> segment = new Forest();
 	    case RIVER -> segment = new River();
 	    case ROAD -> segment = new Road();
 	    case null, default -> {

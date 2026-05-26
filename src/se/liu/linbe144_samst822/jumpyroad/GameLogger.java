@@ -7,13 +7,15 @@ import java.util.logging.SimpleFormatter;
 
 /**
  * Global logger for Jumpyroad.
+ * <p>
+ * Writes to file jumpyroad.log in root file
  */
 public class GameLogger
 {
     /** Global logger to write loggs to text file */
     public static final Logger LOGGER = Logger.getLogger("JumpyRoadLogger");
 
-    public static void setup(){
+    public static void setUp(){
 	try{
 	    FileHandler fileHandler = new FileHandler("jumpyroad.log", false);
 

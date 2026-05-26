@@ -100,7 +100,7 @@ public class HazardManager
 	int tileSize = gamePanel.getTileSize();
 
 	// Scrolled passed hazard entity
-	int hazardScreenY = hazard.worldY - gamePanel.getCameraOffset();
+	int hazardScreenY = hazard.worldCoordinate.y - gamePanel.getCameraOffset();
 	if (hazardScreenY > screenHeight + 2*tileSize){
 	    return true;
 	}
@@ -119,7 +119,7 @@ public class HazardManager
      */
     public void spawnCar(int x, int worldY, int speed, Direction dir){
 	int tileSize = gamePanel.getTileSize();
-	Car car = new Car(gamePanel, x, worldY + (tileSize / 8), (int) (tileSize * 0.75), tileSize / 2, speed, true, dir);
+	Car car = new Car(gamePanel, x, worldY + (tileSize / 8), (int) (tileSize * 0.75), tileSize / 2, speed, dir);
 
 	hazards.add(car);
 

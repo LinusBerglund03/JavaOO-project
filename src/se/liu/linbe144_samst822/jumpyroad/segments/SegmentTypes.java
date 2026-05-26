@@ -13,13 +13,13 @@ public enum SegmentTypes
     START(GamePanel.MAX_SCREEN_ROW + 2, GamePanel.MAX_SCREEN_ROW + 2),
 
     /** A forest biome with trees. */
-    FOREST(3, 7),
+    FOREST(5, 11),
 
     /** A water-filled biome. */
     RIVER(3, 7),
 
     /** A road biome for vehicle hazards. */
-    ROAD(5, 5);
+    ROAD(3, 5);
 
     /** The minimum number of rows required for this specific biome. */
     private final int minLength;
@@ -30,11 +30,11 @@ public enum SegmentTypes
     /**
      * Initializes the segment type with length constraints.
      * * @param minLength Minimum row count.
-     * @param maxLenth  Maximum row count.
+     * @param maxLength  Maximum row count.
      */
-    SegmentTypes(final int minLength, final int maxLenth) {
+    SegmentTypes(final int minLength, final int maxLength) {
 	this.minLength = minLength;
-	this.maxLength = maxLenth;
+	this.maxLength = maxLength;
     }
 
     /** @return The minimum row count. */

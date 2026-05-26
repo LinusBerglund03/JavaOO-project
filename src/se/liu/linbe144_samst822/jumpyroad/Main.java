@@ -15,7 +15,7 @@ public class Main
      * and initializing the core GamePanel.
      */
     public static void main(String[] args) {
-	GameLogger.setup();
+	GameLogger.setUp();
 	GameLogger.LOGGER.info("Game started.");
 
 

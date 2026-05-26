@@ -35,7 +35,7 @@ public abstract class AbstractTile implements Tile
     protected TileTypes tileType;
 
     /** The primary sprite or image used to visually represent this tile. */
-    protected BufferedImage tileImage1 = null;
+    protected BufferedImage tileImage1;
 
 
     /**

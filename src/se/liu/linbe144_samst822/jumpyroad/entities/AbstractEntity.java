@@ -14,17 +14,15 @@ import java.util.Map;
  * sprite animations to be inherited by all specific entities.
  * <p>
  * Crucially, it separates logic from rendering by maintaining an absolute
- * {@code worldY} coordinate for physics and game logic, while calculating a relative
+ * {@code worldCoordinate.y} coordinate for physics and game logic, while calculating a relative
  * {@code screenY} coordinate during the rendering phase based on the camera offset.
  * </p>
  */
 public abstract class AbstractEntity
 {
-    /** The absolute X-coordinate used for internal logic, physics, and collision. */
-    protected int x;
 
-    /** The absolute Y-coordinate used for internal logic, physics, and collision. */
-    protected int worldY;
+    /** The absolute coordinate used for internal logic, physics, and collision. */
+    protected Point worldCoordinate;
 
     /** The relative Y-coordinate calculated dynamically for rendering on the screen. */
     protected int screenY;
@@ -47,7 +45,7 @@ public abstract class AbstractEntity
     /** A reference to the main engine to access global state and managers. */
     protected GamePanel gamePanel;
 
-    // ANIMATIONS STORAGE
+    // ------ ANIMATIONS STORAGE
     
     protected Map<Direction, BufferedImage[]> idleAnimations = new EnumMap<>(Direction.class);
     protected Map<Direction, BufferedImage[]> moveAnimations = new EnumMap<>(Direction.class);
@@ -72,8 +70,8 @@ public abstract class AbstractEntity
      */
     protected AbstractEntity(GamePanel gamePanel, int x, int worldY, final int width, final int height,
 			     final int speed, Rectangle hitbox, Direction direction) {
-	this.x = x;
-	this.worldY = worldY;
+	this.worldCoordinate = new Point(x, worldY);
+
 	this.width = width;
 	this.height = height;
 	this.speed = speed;
@@ -148,21 +146,21 @@ public abstract class AbstractEntity
      */
     public void draw(Graphics g, int cameraY){
 	Graphics2D g2 = (Graphics2D) g;
-	screenY = worldY + cameraY;
+	screenY = worldCoordinate.y + cameraY;
 
 	g2.setColor(Color.BLACK);
 
-	int rowOffset = tileSize / 8; // To make entities stand in a row and not "between"
-	int shadeYOffset = rowOffset + 6;
-	int shadeXOffset = tileSize / 4;
-	int shadeWidth = width / 2;
-	int shadeHeight = height / 4;
+	final int rowOffset = tileSize / 8; // To make entities stand in a row and not "between"
+	final int shadeYOffset = rowOffset + 6;
+	final int shadeXOffset = tileSize / 4;
+	final int shadeWidth = width / 2;
+	final int shadeHeight = height / 4;
 
-	g2.fillOval(x + shadeXOffset, screenY + height - shadeYOffset, shadeWidth, shadeHeight);
+	g2.fillOval(worldCoordinate.x + shadeXOffset, screenY + height - shadeYOffset, shadeWidth, shadeHeight);
 
 	if (currentAnimation != null && currentAnimation.length > 0) {
 	    BufferedImage currentImage = currentAnimation[currentFrameIndex];
-	    g2.drawImage(currentImage, x, screenY - rowOffset, width, height, null);
+	    g2.drawImage(currentImage, worldCoordinate.x, screenY - rowOffset, width, height, null);
 	}
 
 
@@ -174,7 +172,7 @@ public abstract class AbstractEntity
      * @return The X-coordinate in pixels.
      */
     public int getX() {
-	return x;
+	return worldCoordinate.x;
     }
 
     /**
@@ -183,7 +181,7 @@ public abstract class AbstractEntity
      * @return The Y-coordinate in pixels.
      */
     public int getWorldY() {
-	return worldY;
+	return worldCoordinate.y;
     }
 
     public void setDirection(final Direction direction) {

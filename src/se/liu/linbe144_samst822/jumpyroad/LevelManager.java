@@ -34,8 +34,8 @@ public class LevelManager
     /** The Y-coordinate for the next row to be generated in world-space. */
     private int nextRowY;
 
-    /** Tracks vertical movement to determine when a new row should be added to the buffer. */
-    private int pixelsScrolledSinceLastRow = 0;
+    /** Tracks vertical camera movement to determine when a new row should be added to the buffer. */
+    private int pixelsSinceLastRow = 0;
 
     private final GamePanel gamePanel;
     private Board board;
@@ -50,7 +50,7 @@ public class LevelManager
 	this.gamePanel = gamePanel;
 	board = new Board();
 	tileSize = gamePanel.getTileSize();
-	segmentGenerator = new SegmentGenerator(gamePanel, random);
+	segmentGenerator = new SegmentGenerator();
 	nextRowY = SCREEN_ROWS * tileSize; // Bottom of screen
 
 	// Load start screen
@@ -65,11 +65,11 @@ public class LevelManager
      * when the camera has scrolled past a tile's worth of distance.
      */
     public void update(){
-	pixelsScrolledSinceLastRow += gamePanel.getCameraSpeed();
+	pixelsSinceLastRow += gamePanel.getCameraSpeed();
 
 	// Camera has moved one tile (remove and generate new)
-	if (pixelsScrolledSinceLastRow >= tileSize){
-	    pixelsScrolledSinceLastRow -= tileSize;
+	if (pixelsSinceLastRow >= tileSize){
+	    pixelsSinceLastRow -= tileSize;
 	    bufferedBoard.removeFirst();
 
 	    // Generate new segment if segment is almost over
