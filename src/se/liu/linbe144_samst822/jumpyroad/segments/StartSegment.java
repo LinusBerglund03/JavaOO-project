@@ -29,9 +29,7 @@ public class StartSegment extends AbstractSegment
 	    segment[row][0] = TileTypes.TREE;
 	    segment[row][segmentWidth-1] = TileTypes.TREE;
 	}
-
-
-
+	
 	for (int row = segmentLength - 5; row < segmentLength - 3; row++) {
 	    for (int col = 2; col < segmentWidth-2; col++) {
 		segment[row][col] = TileTypes.WATER;

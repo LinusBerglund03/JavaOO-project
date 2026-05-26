@@ -136,14 +136,14 @@ public class Player extends AbstractEntity
 
 
 
-	for (int row = 0; row < 4; row++) {
+	for (int row = 0; row < Direction.values().length; row++) {
 	    idleAnimations.put(Direction.values()[row],
 			       extractFrames(playerIdleSheet, row, IDLE_FRAME_COUNT));
 	}
 
 
 
-	for (int row = 0; row < 4; row++) {
+	for (int row = 0; row < Direction.values().length; row++) {
 	    moveAnimations.put(Direction.values()[row],
 			       extractFrames(playerJumpSheet, row, MOVE_FRAME_COUNT));
 	}
