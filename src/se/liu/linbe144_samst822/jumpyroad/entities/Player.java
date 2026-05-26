@@ -59,7 +59,7 @@ public class Player extends AbstractEntity
 	}
 	updateAnimation();
 
-	speed = (int) Math.pow(gamePanel.getCameraSpeed(), 1.3);
+	speed = 1 + (int) Math.pow(gamePanel.getCameraSpeed(), 1.3);
 
 	// Movement animation
 	if (isJumping){

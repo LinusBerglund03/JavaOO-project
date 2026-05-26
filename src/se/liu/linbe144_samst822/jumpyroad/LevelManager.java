@@ -124,9 +124,9 @@ public class LevelManager
 
 		Direction dir = startLeft ? Direction.RIGHT : Direction.LEFT;
 
-		final int minSpeed = 3;
-		final int maxSpeed = 7;
-		int speed = RANDOM.nextInt(minSpeed, maxSpeed);
+		final int minCarSpeed = 1;
+		final int maxCarSpeed = 3;
+		int speed = RANDOM.nextInt(minCarSpeed, maxCarSpeed);
 
 		gamePanel.getHazardManager().spawnCar(startX, nextRowY, speed, dir);
 	    }
