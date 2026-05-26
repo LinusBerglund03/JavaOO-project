@@ -9,7 +9,9 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
  */
 public class Asphalt extends AbstractTile
 {
+    private static final String IMAGE_FILE_PATH = "/images/tiles/Asphalt.png";
+
     public Asphalt(final GamePanel gamePanel, final int x, final int worldY) {
-	super(gamePanel, x, worldY, TileTypes.ASPHALT, "/images/tiles/Asphalt.png");
+	super(gamePanel, x, worldY, TileTypes.ASPHALT, IMAGE_FILE_PATH);
     }
 }

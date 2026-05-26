@@ -11,7 +11,7 @@ import java.util.Random;
  * */
 public class SegmentGenerator
 {
-    private static Random random = new Random();
+    private static final Random RANDOM = new Random();
     private AbstractSegment segment = null;
 
     public SegmentGenerator() {
@@ -20,7 +20,7 @@ public class SegmentGenerator
 
     /** Generates a random segment */
     public AbstractSegment generateSegmentLayout(){
-	int randomIndex = random.nextInt(1, SegmentTypes.values().length);
+	int randomIndex = RANDOM.nextInt(1, SegmentTypes.values().length);
 	switch (SegmentTypes.values()[randomIndex]){
 	    case START -> segment = new StartSegment();
 	    case FOREST -> segment = new Forest();

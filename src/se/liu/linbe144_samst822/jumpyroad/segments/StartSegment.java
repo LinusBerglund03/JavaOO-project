@@ -6,7 +6,7 @@ import se.liu.linbe144_samst822.jumpyroad.tiles.TileTypes;
  * Generates the initial starting area for the player.
  * Creates a safe grass zone with tree borders, water hazards, and a starting road.
  */
-@SuppressWarnings("MagicNumber")
+
 public class StartSegment extends AbstractSegment
 {
     public StartSegment() {

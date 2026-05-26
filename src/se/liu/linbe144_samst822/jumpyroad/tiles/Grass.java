@@ -9,8 +9,9 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
  */
 public class Grass extends AbstractTile
 {
+    private static final String IMAGE_FILE_PATH = "/images/tiles/Grass.png";
 
     public Grass(final GamePanel gamePanel, final int x, final int worldY) {
-        super(gamePanel, x, worldY, TileTypes.GRASS, "/images/tiles/Grass.png");
+        super(gamePanel, x, worldY, TileTypes.GRASS, IMAGE_FILE_PATH);
     }
 }

@@ -163,7 +163,7 @@ public class GamePanel extends JPanel implements Runnable
      */
     @Override public void run() {
 	if (gameOver) {return;}
-	long oneBillion = 1000000000;
+	final long oneBillion = 1000000000;
 	double drawInterval = (double) oneBillion / FPS;
 	double delta = 0;
 	long lastTime = System.nanoTime();

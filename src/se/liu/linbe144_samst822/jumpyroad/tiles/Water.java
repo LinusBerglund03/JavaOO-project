@@ -9,7 +9,9 @@ import se.liu.linbe144_samst822.jumpyroad.GamePanel;
  */
 public class Water extends AbstractTile
 {
+    private static final String IMAGE_FILE_PATH = "/images/tiles/Water.png";
+
     public Water(final GamePanel gamePanel, final int x, final int worldY) {
-	super(gamePanel, x, worldY, TileTypes.WATER, "/images/tiles/Water.png");
+	super(gamePanel, x, worldY, TileTypes.WATER, IMAGE_FILE_PATH);
     }
 }
