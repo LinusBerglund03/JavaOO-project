@@ -20,9 +20,17 @@ import java.awt.image.BufferedImage;
  */
 public class Player extends AbstractEntity
 {
-    /*
-    Should be able to move in all directions
-     */
+    private static final String IDLE_SHEET_PATH = "/images/player/16x16 Idle-Sheet.png";
+    private static final String JUMP_SHEET_PATH = "/images/player/16x16 Jump-Sheet.png";
+    private static final int SPRITE_SIZE = 24;
+
+    /** The number of frames in the idle animation sequence. */
+    private static final int IDLE_FRAME_COUNT = 4;
+
+    /** The number of frames in the jumping/moving animation sequence. */
+    private static final int MOVE_FRAME_COUNT = 3;
+
+
 
     /** Indicates if the player is currently interpolating (sliding) between grid tiles.
      * Blocks further input until the movement is complete.
@@ -119,55 +127,45 @@ public class Player extends AbstractEntity
 	}
     }
 
-    // ------ Suppressed warning since file path and numbers are final
-    @SuppressWarnings({ "PathSeparatorCombination", "MagicNumber" })
+    /**
+     * Initializes and loads the sprite animations for the entity.
+     */
     protected void loadEntitySprites() {
-	SpriteSheet playerIdleSheet = new SpriteSheet("/images/player/16x16 Idle-Sheet.png", 24);
-	SpriteSheet playerJumpSheet = new SpriteSheet("/images/player/16x16 Jump-Sheet.png", 24);
-
-
-	idleAnimations.put(Direction.DOWN, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 0), playerIdleSheet.getSprite(1, 0),
-		playerIdleSheet.getSprite(2, 0), playerIdleSheet.getSprite(3, 0),
-	});
-
-	idleAnimations.put(Direction.RIGHT, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 1), playerIdleSheet.getSprite(1, 1),
-		playerIdleSheet.getSprite(2, 1), playerIdleSheet.getSprite(3, 1),
-	});
-
-	idleAnimations.put(Direction.LEFT, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 2), playerIdleSheet.getSprite(1, 2),
-		playerIdleSheet.getSprite(2, 2), playerIdleSheet.getSprite(3, 2),
-	});
-
-	idleAnimations.put(Direction.UP, new BufferedImage[]{
-		playerIdleSheet.getSprite(0, 3), playerIdleSheet.getSprite(1, 3),
-		playerIdleSheet.getSprite(2, 3), playerIdleSheet.getSprite(3, 3),
-	});
+	SpriteSheet playerIdleSheet = new SpriteSheet(IDLE_SHEET_PATH, SPRITE_SIZE);
+	SpriteSheet playerJumpSheet = new SpriteSheet(JUMP_SHEET_PATH, SPRITE_SIZE);
 
 
 
+	for (int row = 0; row < 4; row++) {
+	    idleAnimations.put(Direction.values()[row],
+			       extractFrames(playerIdleSheet, row, IDLE_FRAME_COUNT));
+	}
 
-	moveAnimations.put(Direction.DOWN, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 0), playerJumpSheet.getSprite(1, 0),
-		playerJumpSheet.getSprite(2, 0)
-	});
 
-	moveAnimations.put(Direction.RIGHT, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 1), playerJumpSheet.getSprite(1, 1),
-		playerJumpSheet.getSprite(2, 1)
-	});
 
-	moveAnimations.put(Direction.LEFT, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 2), playerJumpSheet.getSprite(1, 2),
-		playerJumpSheet.getSprite(2, 2)
-	});
+	for (int row = 0; row < 4; row++) {
+	    moveAnimations.put(Direction.values()[row],
+			       extractFrames(playerJumpSheet, row, MOVE_FRAME_COUNT));
+	}
 
-	moveAnimations.put(Direction.UP, new BufferedImage[]{
-		playerJumpSheet.getSprite(0, 3), playerJumpSheet.getSprite(1, 3),
-		playerJumpSheet.getSprite(2, 3)
-	});
+    }
+
+    /**
+     * Helper method to extract a sequence of animation frames from a specific row.
+     *
+     * @param sheet      The SpriteSheet to extract from.
+     * @param row        The row index on the sprite sheet.
+     * @param frameCount The number of frames to extract from left to right.
+     * @return An array of BufferedImages representing the animation sequence.
+     */
+    private BufferedImage[] extractFrames(SpriteSheet sheet, int row, int frameCount) {
+	BufferedImage[] frames = new BufferedImage[frameCount];
+
+	for (int col = 0; col < frameCount; col++) {
+	    frames[col] = sheet.getSprite(col, row);
+	}
+
+	return frames;
     }
 
 
