@@ -36,7 +36,7 @@ public class GamePanel extends JPanel implements Runnable
     public static final int INITIAL_CAMERA_SPEED = 1;
 
     /** The game speed scaling represented sets of rows, when this many is crossed game speed increses */
-    public static final int GAME_SPEED_SCALING = 30;
+    public static final int GAME_SPEED_SCALING = 20;
 
     /** When true game is stopped and "Game Over" is drawn */
     public boolean gameOver = false;
