@@ -25,6 +25,10 @@ public class LevelManager
     private static final int SCREEN_COLS = GamePanel.MAX_SCREEN_COL;
     private static final int SCREEN_ROW_BUFFER = 2;
 
+    private static final Random RANDOM = new Random();
+
+    private static final int PERCENTAGE_MAX = 100;
+
     /** A 2D array of instantiated tiles currently eligible for rendering. */
     private AbstractTile[][] viewableBoard = new AbstractTile[SCREEN_ROWS + SCREEN_ROW_BUFFER][SCREEN_COLS];
 
@@ -41,8 +45,6 @@ public class LevelManager
     private Board board;
 
     private int tileSize;
-
-    private static final Random RANDOM = new Random();
 
     private SegmentGenerator segmentGenerator;
 
@@ -116,7 +118,7 @@ public class LevelManager
 	// Spawn cars
 	if (rowType == TileTypes.ASPHALT){
 	    final int percentChance = 70;
-	    if (RANDOM.nextInt(100) < percentChance){
+	    if (RANDOM.nextInt(PERCENTAGE_MAX) < percentChance){
 		boolean startLeft = RANDOM.nextBoolean();
 
 		int xDisplacement = RANDOM.nextInt(0, tileSize * 2);

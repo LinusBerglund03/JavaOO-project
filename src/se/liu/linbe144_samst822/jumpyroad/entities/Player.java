@@ -111,19 +111,9 @@ public class Player extends AbstractEntity
 	hitbox.y = this.worldCoordinate.y;
 
 
-
-
-	// Incase a bug appears
 	if (!isJumping && ((worldCoordinate.x % tileSize != 0) || (worldCoordinate.y % tileSize != 0))){
-	    System.out.println("Bugg");
-	    System.out.println("tileScale = " + tileSize);
-	    System.out.println("isJumping = " + isJumping);
-	    System.out.println("x = " + worldCoordinate.x);
-	    System.out.println("targetX = " + targetX);
-	    System.out.println("y = " + worldCoordinate.y);
-	    System.out.println("targetY = " + targetY);
-	    System.out.println("speed = " + speed);
-	    System.exit(1);
+	    GameLogger.LOGGER.severe("Grid misalignment detected! Player coordinates off-grid.");
+	    throw new IllegalStateException("Player entity became detached from the grid system.");
 	}
     }
 
